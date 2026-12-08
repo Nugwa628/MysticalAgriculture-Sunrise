@@ -1,0 +1,116 @@
+== mysticalagriculture in game: suite ingame-ma-1, commit 9ab5fea, Sunrise 814d486, 2026-12-08T12:27Z
+== world mysticalagriculture-ingame-ma-1 in ~/code/mysticalagriculture-sunrise/.worktrees/ma-1-run/target/ingame/ingame-ma-1, socket /run/user/1000/mysticalagriculture-ingame-ma-1-763332444.sock, with: nothing, modes: none
+== registry, outline and collision
+PASS 1C1 mysticalagriculture:inferium_crop[age=0] reads back (=mysticalagriculture:inferium_crop[age=0])
+PASS 1C1 mysticalagriculture:inferium_crop[age=1] reads back (=mysticalagriculture:inferium_crop[age=1])
+PASS 1C1 mysticalagriculture:inferium_crop[age=2] reads back (=mysticalagriculture:inferium_crop[age=2])
+PASS 1C1 mysticalagriculture:inferium_crop[age=3] reads back (=mysticalagriculture:inferium_crop[age=3])
+PASS 1C1 mysticalagriculture:inferium_crop[age=4] reads back (=mysticalagriculture:inferium_crop[age=4])
+PASS 1C1 mysticalagriculture:inferium_crop[age=5] reads back (=mysticalagriculture:inferium_crop[age=5])
+PASS 1C1 mysticalagriculture:inferium_crop[age=6] reads back (=mysticalagriculture:inferium_crop[age=6])
+PASS 1C1 mysticalagriculture:inferium_crop[age=7] reads back (=mysticalagriculture:inferium_crop[age=7])
+PASS 1C1 age=8 is refused and the block stays air
+PASS 1C1 the crop's outline at age 0 is 4 px (=0.2500, want 0.25±0.001)
+PASS 1C1 the crop's outline at age 7 is 4 px (=0.2500, want 0.25±0.001)
+PASS 1C1 control: the wheat outline at age 7 is 16 px (=1.0000, want 1.0±0.001)
+PASS 1C1 control: the wheat outline at age 0 is 2 px (=0.1250, want 0.125±0.001)
+  dropped onto the ripe crop: on_ground=yes feet=99.9375
+PASS 1C1 the player falls through the crop onto the farmland (=yes)
+PASS 1C1 the player's feet rest on the farmland top (=99.9375, want 99.9375±0.001)
+PASS 1C1 the farmland under the crop is still farmland
+PASS 1C1 the crop still stands after the player fell through it (=mysticalagriculture:inferium_crop[age=7])
+== unknown ids
+PASS 1C1 setblock of an unknown mysticalagriculture block is refused
+PASS 1I1 give of an unknown mysticalagriculture item is refused
+PASS 1C1 give of the crop is refused (the crop has no item)
+== items
+PASS 1I1 give inferium_essence 5 (=5)
+PASS 1I2 give inferium_ingot 5 (=5)
+PASS 1I3 give prosperity_ingot 5 (=5)
+== planting
+PASS 1C2 give inferium_seeds 5 (=5)
+PASS 1C2 seeds on farmland plant the crop at age 0 (=mysticalagriculture:inferium_crop[age=0])
+PASS 1C2 control: a stick on farmland places nothing
+PASS 1C2 control: seeds over plain dirt place nothing (=yes)
+== growth (water at 0 99 12)
+PASS 1G1 random_tick_speed 0 holds the age-0 crop for 300 ticks (=0)
+PASS 1G1 random_tick_speed 0 holds the age-3 crop for 300 ticks (=3)
+  after 180 ticks at speed 400: ages 3 and 7, wheat 2
+PASS 1G1 the age-0 crop grows under random ticks (=3, want 1..7)
+PASS 1G1 the age-3 crop grows under random ticks (=7, want 4..7)
+PASS 1G1 control: wheat in the same plot grows under the same ticks (=2, want 1..7)
+PASS 1G1 the first crop reaches age 7 and stays there (=7)
+PASS 1G1 the second crop reaches age 7 and stays there (=7)
+== bone meal (survival)
+PASS 1G2 bone meal leaves the young crop at age 0 (=0)
+PASS 1G2 the meal is spent on the young crop (8 -> 7) (=7)
+PASS 1G2 bone meal leaves the ripe crop at age 7 (=7)
+PASS 1G2 the ripe crop takes no meal (stays 8) (=8)
+PASS 1G2 control: bone meal grows wheat (=5, want 1..7)
+PASS 1G2 control: the meal is spent on wheat (8 -> 7) (=7)
+== harvest by hand (survival)
+  break 24 100 12: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":1,"mysticalagriculture:inferium_seeds":1},"held":{"count":1,"item":"mysticalagriculture:inferium_essence"},"items_left_on_ground":1,"ok":true,"on_ground":[{"count":1,"id
+PASS 1D2 the ripe crop drops 1 essence (=1)
+PASS 1D2 the ripe crop drops 1 seed (=1)
+  break 26 100 12: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=0]","drops":{"mysticalagriculture:inferium_seeds":1},"held":{"count":1,"item":"mysticalagriculture:inferium_essence"},"items_left_on_ground":0,"ok":true,"on_ground":[],"picked_up":{"mysticalagriculture:inferium_seeds":1},
+PASS 1D2 the young crop drops no essence (=0)
+PASS 1D2 the young crop drops 1 seed (=1)
+  break 28 100 12: {"block":"minecraft:air","block_before":"minecraft:wheat[age=7]","drops":{"minecraft:wheat":1,"minecraft:wheat_seeds":2},"held":{"count":1,"item":"mysticalagriculture:inferium_essence"},"items_left_on_ground":1,"ok":true,"on_ground":[{"count":2,"id":20,"item":"minecraft:wheat_seeds","pos":[28.338224
+PASS 1D2 control: ripe wheat drops wheat (=1, want 1..64)
+PASS 1D2 control: ripe wheat drops no mysticalagriculture item (=0)
+== gamerule block_drops false (survival)
+PASS 1D2 gamerule block_drops false is accepted (=true)
+  break 36 100 12: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{},"held":{"count":1,"item":"mysticalagriculture:inferium_essence"},"items_left_on_ground":0,"ok":true,"on_ground":[],"picked_up":{},"pos":[36,100,12],"ticks":1}
+PASS 1D2 control: with block_drops off the ripe crop drops no essence (=0)
+PASS 1D2 control: with block_drops off the ripe crop drops no seed (=0)
+== the carried loot table (/loot spawn ... mine ...)
+PASS 1D1 loot spawn mine of the ripe crop runs (=true)
+PASS 1D1 the table gives the ripe crop 1 essence (=1)
+PASS 1D1 the table gives the ripe crop 1 seed (=1)
+PASS 1D1 loot spawn mine of the young crop runs (=true)
+PASS 1D1 the table gives the young crop no essence (=0)
+PASS 1D1 the table gives the young crop 1 seed (=1)
+== harvest by a piston (level side)
+PASS 1D2 the piston removed the ripe crop
+PASS 1D2 the piston-broken ripe crop drops 1 essence (=1)
+PASS 1D2 the piston-broken ripe crop drops 1 seed (=1)
+== harvest by an explosion
+  after the blast, items within 10: {"entities":[{"distance":6.98449956303737,"id":30,"item":{"count":1,"item":"mysticalagriculture:inferium_seeds"},"kind":"item","pos":[37.00500486910241,99.0,35.39407022217297],"type":"minecraft:item"},{"distance":7.00328510923828,"id":28,"item":{"count":16,"item":"minecraft:dirt"},"kind":"item","pos
+PASS 1D2 the explosion removed the ripe crop
+PASS 1D2 the exploded ripe crop drops 1 essence (once) (=1)
+PASS 1D2 the exploded ripe crop drops 1 seed (once) (=1)
+== recipes
+PASS 1R1 8 essence round 1 wheat seed make inferium_seeds (=mysticalagriculture:inferium_seeds x1)
+PASS 1R1 the crafted seed reaches the inventory (=1)
+PASS 1R1 the 8 essence are consumed (=0)
+PASS 1R1 the wheat seed is consumed (=0)
+PASS 1R1 control: a stick in the centre makes nothing (=empty)
+PASS 1R2 1 prosperity ingot + 2 essence make inferium_ingot (=mysticalagriculture:inferium_ingot x1)
+PASS 1R2 the crafted ingot reaches the inventory (=1)
+PASS 1R2 the prosperity ingot is consumed (=0)
+PASS 1R2 the 2 essence are consumed (=0)
+PASS 1R2 control: prosperity ingot + 2 wheat seeds make nothing (=empty)
+== English names
+PASS 1A2 give mysticalagriculture:inferium_essence names it "Inferium Essence"
+PASS 1A2 give mysticalagriculture:inferium_seeds names it "Inferium Seeds"
+PASS 1A2 give mysticalagriculture:inferium_ingot names it "Inferium Ingot"
+PASS 1A2 give mysticalagriculture:prosperity_ingot names it "Prosperity Ingot"
+PASS 1A2 control: give minecraft:stick names it "Stick"
+== assets (game log scan after quit)
+PASS 1A1 control: the game log names the mod as started (=1, want 1..99)
+PASS 1A1 no missing model, texture or blockstate line names the mod (=0)
+== rows (## Slice 1:)
+ROW 1C1    ok       pass=19 fail=0 skip=0
+ROW 1C2    ok       pass=4 fail=0 skip=0
+ROW 1I1    ok       pass=2 fail=0 skip=0
+ROW 1I2    ok       pass=1 fail=0 skip=0
+ROW 1I3    ok       pass=1 fail=0 skip=0
+ROW 1R1    ok       pass=5 fail=0 skip=0
+ROW 1R2    ok       pass=5 fail=0 skip=0
+ROW 1D1    ok       pass=6 fail=0 skip=0
+ROW 1D2    ok       pass=15 fail=0 skip=0
+ROW 1G1    ok       pass=7 fail=0 skip=0
+ROW 1G2    ok       pass=6 fail=0 skip=0
+ROW 1A1    ok       pass=2 fail=0 skip=0
+ROW 1A2    ok       pass=5 fail=0 skip=0
+RESULT pass=78 fail=0 skip=0

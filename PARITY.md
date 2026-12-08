@@ -1,8 +1,8 @@
 # Parity audit: Mystical Agriculture
 
-**Parity: 0%** (0 of 118 rows are Same). This is the skeleton, written before any Sunrise audit: every row starts Missing or Untested and nothing is claimed Same. Rows are filled in, split per crop, item and recipe from the 9.0.12 registry, and re-counted as each slice lands.
+**Parity: 11%** (13 of 118 rows are Same). Slice 1 rests on the MA-1 in-game run; every other row is still Missing or Untested. Rows are filled in, split per crop, item and recipe from the 9.0.12 registry, and re-counted as each slice lands.
 
-Same 0 · Differs 0 · Missing 106 · Untested 12 · Engine-blocked 0
+Same 13 · Differs 0 · Missing 103 · Untested 2 · Engine-blocked 0
 
 Original: Mystical Agriculture 9.0.12 (Minecraft 26.1.2, MIT, [BlakeBr0/MysticalAgriculture](https://github.com/BlakeBr0/MysticalAgriculture)). Port: Sunrise Dev 814d486, `sunrise-mod.toml` 0.1.0-alpha.1. The parity baseline is 9.0.12 and only 9.0.12.
 
@@ -17,7 +17,8 @@ against it.
 
 ## Evidence
 
-- Build: Sunrise Dev `814d486` (the pin in `sunrise-mod.toml`). No in-game suite exists for this port yet; `tools/parity_counts.py --check` keeps the header and the table in step.
+- Build: Sunrise Dev `814d486` (the pin in `sunrise-mod.toml`). `tools/parity_counts.py --check` keeps the header and the table in step.
+- In game: `tests/ingame-ma-1.sh` (Slice 1), one offscreen singleplayer client on the shared harness `tests/lib/ingame-common.sh`. Evidence log `tests/results/ingame-ma-1-9ab5fea.log`: exit 0, every Slice 1 `ROW` line `ok`. Its fail-capable modes ran on the same commit (logs not kept): `SELFTEST=1` exit 1, `INJECT SELFTEST=1 armed=6 failed=6`, `RESULT pass=72 fail=6 skip=0`; `NEGATIVE=1` exit 1, `INJECT NEGATIVE=1 armed=1 failed=1`, `RESULT pass=77 fail=1 skip=0`.
 - Horizon-era evidence (`docs/horizon/notes.md`, `VALIDATION.md`) ran on the retired Horizon engine against the 8.0.29 jar. It is history, not Sunrise evidence, and no row rests on it.
 - Engine rows rest on the engine audit of Sunrise `814d486` (`docs/engine-checks.md` in the coordination repository), whose family numbers the notes quote.
 - Unit tests: the nine rules tests in `src/runtime.rs` run with `cargo test`; they cover the drop and growth logic only and do not make a hook row Same.
@@ -26,23 +27,23 @@ against it.
 
 ## Slice 1: Horizon parity
 
-The inferium crop and essence loop the Horizon port carried: data and assets exist, the game logic is not wired.
+The inferium crop and essence loop the Horizon port carried, wired to Sunrise in MA-1 (`docs/slices/ma-1.md` in the coordination repository). Every row cites `tests/results/ingame-ma-1-9ab5fea.log` (Sunrise Dev 814d486, commit `9ab5fea`, `tests/ingame-ma-1.sh` offscreen singleplayer, `RESULT pass=78 fail=0 skip=0` at line 116).
 
 | ID | Area | Feature | Status | Notes |
 |---|---|---|---|---|
-| 1C1 | Crops | Inferium Crop block (ages 0-7, flower outline, empty collision) | Untested | `data/mysticalagriculture/sunrise/block/inferium_crop.json`, carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| 1C2 | Crops | Inferium Seeds place the crop at age 0 | Untested | `inferium_seeds.json` with `block`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| 1I1 | Items | Inferium Essence | Untested | `inferium_essence.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| 1I2 | Items | Inferium Ingot | Untested | `inferium_ingot.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| 1I3 | Items | Prosperity Ingot (carried as a recipe input only) | Untested | `prosperity_ingot.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. Prosperity Shard and the rest of the prosperity chain are Slice 2. |
-| 1R1 | Recipes | Inferium Seeds recipe | Untested | `data/mysticalagriculture/recipe/inferium_seeds.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| 1R2 | Recipes | Inferium Ingot recipe | Untested | `recipe/inferium_ingot.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| 1D1 | Drops | Carried crop loot table in the 26.3 dialect | Untested | `loot_table/blocks/inferium_crop.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| 1D2 | Drops | Ripe-crop harvest counts (`runtime::harvest`) | Untested | Rules and nine unit tests in `src/runtime.rs`, carried from Horizon; no Sunrise run exists. |
-| 1G1 | Growth | Crop growth at vanilla speed on farmland | Untested | Template crop random tick; not run on Sunrise. |
-| 1G2 | Growth | Bone-meal refusal on mystical crops (`is_valid_bonemeal_target`) | Missing | No hook is registered in `src/lib.rs`. |
-| 1A1 | Assets | Textures, models and block state load with no missing-texture line | Untested | `assets/mysticalagriculture/`; no game log read. |
-| 1A2 | Assets | English language file | Untested | `assets/mysticalagriculture/lang/`; carries five keys. |
+| 1C1 | Crops | Inferium Crop block (ages 0-7, flower outline, empty collision) | Same | `ROW 1C1 ok pass=19` (line 103): ages 0-7 read back and `age=8` is refused (lines 4-12); 4-px outline at ages 0 and 7 against wheat's 16 px and 2 px (lines 13-16); the player falls through the ripe crop onto the farmland top, 99.9375, with farmland and crop intact (lines 18-21); unknown ids and `give` of the crop are refused (lines 23, 25). |
+| 1C2 | Crops | Inferium Seeds place the crop at age 0 | Same | `ROW 1C2 ok pass=4` (line 104): seeds on farmland plant `inferium_crop[age=0]`; a stick on farmland and seeds over plain dirt place nothing (lines 31-34). |
+| 1I1 | Items | Inferium Essence | Same | `ROW 1I1 ok pass=2` (line 105): `give` 5 counts 5 (line 27); an unknown `mysticalagriculture:` item is refused (line 24). |
+| 1I2 | Items | Inferium Ingot | Same | `ROW 1I2 ok pass=1` (line 106): `give` 5 counts 5 (line 28). |
+| 1I3 | Items | Prosperity Ingot (carried as a recipe input only) | Same | `ROW 1I3 ok pass=1` (line 107): `give` 5 counts 5 (line 29). Prosperity Shard and the rest of the prosperity chain are Slice 2. |
+| 1R1 | Recipes | Inferium Seeds recipe | Same | `ROW 1R1 ok pass=5` (line 108): 8 essence round 1 wheat seed craft 1 seed, all inputs consumed (lines 83-86); a stick in the centre makes nothing (line 87). |
+| 1R2 | Recipes | Inferium Ingot recipe | Same | `ROW 1R2 ok pass=5` (line 109): 1 prosperity ingot + 2 essence craft 1 ingot, all inputs consumed (lines 88-91); 2 wheat seeds in place of the essence make nothing (line 92). |
+| 1D1 | Drops | Carried crop loot table in the 26.3 dialect | Same | `ROW 1D1 ok pass=6` (line 110): `/loot spawn … mine …` rolls the carried table: age 7 gives 1 essence + 1 seed, age 0 gives 1 seed (lines 67-72). |
+| 1D2 | Drops | Ripe-crop harvest counts (`runtime::harvest`) | Same | `ROW 1D2 ok pass=15` (line 111). Plain farmland in game; tiers by the nine unit tests in `src/runtime.rs`. Hand break: ripe 1 essence + 1 seed, young 1 seed (lines 53-57); piston 1 + 1 (lines 74-76); TNT 1 + 1, once (lines 79-81); wheat control (lines 59-60); `block_drops false` drops nothing (lines 62-65). |
+| 1G1 | Growth | Crop growth at vanilla speed on farmland | Same | `ROW 1G1 ok pass=7` (line 112). The rate is the wheat template's; not measured. `random_tick_speed 0` holds ages 0 and 3 for 300 ticks (lines 36-37); under ticks both grow, wheat in the same plot grows, both reach 7 and stay (lines 39-43). |
+| 1G2 | Growth | Bone-meal refusal on mystical crops (`is_valid_bonemeal_target`) | Same | `ROW 1G2 ok pass=6` (line 113): a young crop stays at age 0 and the meal is spent (8 → 7); a ripe crop takes no meal (stays 8); wheat grows and spends it (lines 45-50). |
+| 1A1 | Assets | Textures, models and block state load with no missing-texture line | Same | `ROW 1A1 ok pass=2` (line 114): no missing model, texture or blockstate line names the mod in the game log, which names the mod as started (lines 100-101). |
+| 1A2 | Assets | English language file | Same | `ROW 1A2 ok pass=5` (line 115): `give` feedback names Inferium Essence, Inferium Seeds, Inferium Ingot and Prosperity Ingot, with a `Stick` control (lines 94-98). The block key is file-checked only: no vanilla UI shows it. |
 
 ## Slice 2: Foundations and ores
 
@@ -96,8 +97,8 @@ Everything the second and third tier add on top of inferium.
 | Blocks | Prudentium and Tertium farmland | Missing | `minecraft:farmland` template; engine-checks family 3: `is_fertile` lets the farmland count as moist. |
 | Blocks | Prudentium and Tertium storage blocks | Missing | As in Slice 2. |
 | Growth | Farmland-tier growth speed | Missing | `crop_grow_pre` or `random_tick`; engine-checks family 3. |
-| Drops | Farmland-tier bonus seed chance | Missing | `block_drops` plus `loot_drops` for explosions (engine-checks family 1). |
-| Drops | Secondary seed drop | Missing | Tier rule from the original's crop settings. |
+| Drops | Farmland-tier bonus seed chance | Untested | Wired in MA-1: `block_drops` plus `loot_drops` for explosions (engine-checks family 1) call `runtime::harvest`; no essence farmland exists yet to test it in game. |
+| Drops | Secondary seed drop | Untested | Wired in MA-1 through `runtime::harvest` with the tier rule from the original's crop settings; no essence farmland exists yet to test it in game. |
 | Recipes | Seed and crux recipes for tiers 2 and 3 | Missing | Altar-made; needs Slice 3. |
 | Crops | Crux gate for tiers 2 and 3 | Missing | `random_tick` returns `Flow::Cancel` without the crux (engine-checks family 3). |
 | Items | Essence apples, tiers 2 and 3 | Missing | `minecraft:food` and `minecraft:consumable` components (engine-checks family 7). |
