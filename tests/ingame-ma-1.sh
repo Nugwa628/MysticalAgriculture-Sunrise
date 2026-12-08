@@ -247,8 +247,8 @@ rule random_tick_speed 400
 t=0
 while [ "$t" -lt 400 ]; do
   w 20; t=$((t + 20))
-  a=$(age_of "$CROP" 1 12); b=$(age_of "$CROP" 2 12)
-  if isnum "$a" && isnum "$b" && [ "$a" -gt 0 ] && [ "$b" -gt 3 ]; then break; fi
+  a=$(age_of "$CROP" 1 12); b=$(age_of "$CROP" 2 12); wh=$(age_of "$WHEAT" 3 12)
+  if isnum "$a" && isnum "$b" && isnum "$wh" && [ "$a" -gt 0 ] && [ "$b" -gt 3 ] && [ "$wh" -gt 0 ]; then break; fi
 done
 echo "  after $t ticks at speed 400: ages $(age_of "$CROP" 1 12) and $(age_of "$CROP" 2 12), wheat $(age_of "$WHEAT" 3 12)"
 between "1G1 the age-0 crop grows under random ticks" "$(age_of "$CROP" 1 12)" 1 7
