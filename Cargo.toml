@@ -1,0 +1,13 @@
+[package]
+name = "mod-mysticalagriculture"
+version = "0.1.0-alpha.1"
+edition = "2024"
+license = "MIT"
+publish = false
+# Repo-only files the .smod does not carry.
+exclude = ["/docs/", "/tests/", "/tools/", "/PARITY.md"]
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .sunrise/sdk/ by any `cargo sunrise-mod` command. The sunrise-mods
+# registry scanner allows no other path dependency under `.sunrise/sdk`.
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }

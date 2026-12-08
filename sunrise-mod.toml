@@ -1,0 +1,18 @@
+id = "mysticalagriculture"
+name = "Mystical Agriculture"
+version = "0.1.0-alpha.1"
+description = "Mystical Agriculture on Sunrise (scaffold): the inferium crop, its seeds, essence and ingots as carried content, with the drop rules in a unit-tested runtime not yet wired to the game. A port of AdLf0208's Horizon port of Mystical Agriculture by BlakeBr0."
+authors = ["Sunrise port: nugwa", "Horizon port: AdLf0208", "BlakeBr0"]
+license = "MIT"
+license_url = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise/blob/main/LICENSE"
+homepage = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise"
+issues = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise/issues"
+credits = "Mystical Agriculture was created by BlakeBr0 (github.com/BlakeBr0/MysticalAgriculture, MIT). This is a Sunrise port of AdLf0208's Horizon port (github.com/AdLf0208/mystical_agriculture, 0.2.1, MIT); parity target Mystical Agriculture 9.0.12. Not endorsed by the original author. LICENSE and LICENSE-NOTICE.md say where each part came from."
+# side = "both": the crop, items, models and textures must exist on the client too.
+# A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.
+side = "both"
+
+[native]
+game = "26.3"
+# Pinned to Sunrise Dev 2026-12-02 (814d486), the pin the Botania and Avaritia ports use.
+sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
