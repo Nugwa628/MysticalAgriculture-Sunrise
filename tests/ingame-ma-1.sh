@@ -99,18 +99,25 @@ g = find(d, "on_ground")
 p = find(d, "position")
 print(("yes" if g and g["on_ground"] else "no"), ("%.4f" % vec(p["position"])[1]) if p else "none")' 2>/dev/null
 }
-BRK=
-brk(){ stand "$1" "$2"; BRK=$(c break "$1" "$Y" "$2" 2>&1); w 5; echo "  break $1 $Y $2: $(printf '%s' "$BRK" | head -c 300)"; } # X Z
-broke(){ # ITEM|NAMESPACE: how many of ITEM (or of every item in NAMESPACE:) the last `brk` dropped
-  printf '%s' "$BRK" | python3 -c '
+BRK='' INV0='' INV1='' GROUND=''
+brk(){ # X Z: break as the player, then let the drops settle (the reply's `drops` misses an item spawned 3+ ticks after the break)
+  stand "$1" "$2"
+  INV0=$(c inventory)
+  BRK=$(c break "$1" "$Y" "$2" 2>&1); w 20
+  INV1=$(c inventory); GROUND=$(c entities 6 item)
+  echo "  break $1 $Y $2: $(printf '%s' "$BRK" | head -c 300)"
+}
+broke(){ # ITEM|NAMESPACE: how many of ITEM (or of every item in NAMESPACE:) the last `brk` left on the ground or put in the inventory
+  python3 -c '
 import json, sys
-d = json.load(sys.stdin).get("drops") or {}
-if isinstance(d, list):
-    pairs = [(e.get("item"), e.get("count", 0)) for e in d]
-else:
-    pairs = list(d.items())
 w = sys.argv[1]
-print(sum(n for k, n in pairs if k == w or (w.endswith(":") and str(k).startswith(w))))' "$1" 2>/dev/null || echo NaN
+def want(k):
+    return k == w or (w.endswith(":") and str(k).startswith(w))
+inv0 = json.loads(sys.argv[2]).get("counts", {})
+inv1 = json.loads(sys.argv[3]).get("counts", {})
+ground = json.loads(sys.argv[4]).get("entities", [])
+picked = sum(inv1.get(k, 0) - inv0.get(k, 0) for k in set(inv0) | set(inv1) if want(k))
+print(picked + sum(e["item"]["count"] for e in ground if want(e.get("item", {}).get("item"))))' "$1" "$INV0" "$INV1" "$GROUND" 2>/dev/null || echo NaN
 }
 
 # ---- Crafting, ported from the cases of tools/craft_check.py: grid 100-108 at a crafting table, result 200.
