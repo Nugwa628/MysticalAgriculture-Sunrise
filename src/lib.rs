@@ -1,11 +1,51 @@
-//! Mystical Agriculture for Sunrise: scaffold with no hooks yet; the drop rules are in [`runtime`], the add-on ids in [`seam`].
+//! Mystical Agriculture for Sunrise: the inferium crop, its farmland-aware harvest and its bone-meal answers.
+//!
+//! The rules (the harvest formula, the secondary-seed chance per farmland tier, ripeness) live in [`runtime`], a plain
+//! module with no `mod_api` types, so `cargo test` exercises them without the game. `support` is the glue: the crop's
+//! block Part, the two drop hooks and the harvest's random source. The add-on ids are in [`seam`].
+//!
+//! # Where Horizon 0.2.1's hooks went
+//!
+//! | Horizon 0.2.1 | here |
+//! |---|---|
+//! | `#[mod_api::horizon_mod] impl Hooks` | `#[mod_api::sunrise_mod] impl Hooks` |
+//! | `Hooks::loot_drops` for every break | [`Hooks::block_drops`] for every non-explosion break, [`Hooks::loot_drops`] for explosion breaks only (`context.explosion`); each replaces the crop's drop list, so a break is counted once |
+//! | the two harvest rolls from the level's random | one mod-owned process-global source, as upstream's `Math.random()` |
+//! | `#[mod_api::horizon_part] impl BlockPart`: `is_valid_bonemeal_target` | `#[mod_api::sunrise_part] impl BlockPart`, the same answer: a young crop takes the meal, a ripe one does not |
+//! | `BlockPart::is_bonemeal_success` | the same Part: the meal never grows the crop |
+//! | `r.block_part(r.block_key(id), Part)` | same |
+//! | `pub mod runtime` / `mod support` | same |
+//!
+//! `register` resolves the crop, the essence and the seeds by id and attaches the Part; a missing id refuses the mod at
+//! load instead of failing silently at the first break. Where the hooks do not act (`/loot … mine`), the carried loot
+//! table rolls as it stands.
 pub mod runtime;
 pub mod seam;
+mod support;
 
-use mod_api::{self, Hooks};
+use mod_api::{
+    self, BlockDropsEvent, Flow, Hooks, LevelHost, LootDropsEvent, Registrar, RegistrationContext,
+    ServerHost,
+};
 
 #[derive(Default)]
 struct Mod;
 
 #[mod_api::sunrise_mod]
-impl Hooks for Mod {}
+impl Hooks for Mod {
+    /// Resolve the ids the hooks compare and attach the crop's bone-meal Part.
+    fn register(&self, r: &mut dyn Registrar, _: &RegistrationContext) {
+        support::register(r);
+    }
+
+    /// A player, mob or level-side break: an inferium crop drops its harvest, rolled from the farmland under it.
+    fn block_drops(&self, level: &dyn LevelHost, event: &mut BlockDropsEvent<'_>) -> Flow {
+        support::on_block_drops(level, event);
+        Flow::Continue
+    }
+
+    /// An explosion break of an inferium crop drops the same harvest; other loot is left alone.
+    fn loot_drops(&self, host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_, '_>) {
+        support::on_loot_drops(host, event);
+    }
+}

@@ -1,7 +1,7 @@
 id = "mysticalagriculture"
 name = "Mystical Agriculture"
 version = "0.1.0-alpha.1"
-description = "Mystical Agriculture on Sunrise (scaffold): the inferium crop, its seeds, essence and ingots as carried content, with the drop rules in a unit-tested runtime not yet wired to the game. A port of AdLf0208's Horizon port of Mystical Agriculture by BlakeBr0."
+description = "Mystical Agriculture on Sunrise (early alpha): the inferium crop, its seeds, essence and ingots, with growth, the bone-meal refusal and a farmland-aware harvest wired to the game. A port of AdLf0208's Horizon port of Mystical Agriculture by BlakeBr0."
 authors = ["Sunrise port: nugwa", "Horizon port: AdLf0208", "BlakeBr0"]
 license = "MIT"
 license_url = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise/blob/main/LICENSE"
