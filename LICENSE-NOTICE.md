@@ -17,7 +17,7 @@ This mod is MIT. [LICENSE](LICENSE) carries the MIT permission text and the orig
   port read them from the Mystical Agriculture 8.0.29 jar, which declares `license="MIT"`.
 - `src/runtime.rs` is the Horizon port's clean-room Rust rewrite of the inferium crop's drop rules, unchanged.
 - `tools/` and `docs/horizon/` are the Horizon port's tooling and notes, kept in the repository only.
-- The Sunrise glue in `src/lib.rs`, the manifest and the build setup are the Sunrise port's.
+- The Sunrise glue and seam in `src/lib.rs`, `src/support.rs`, and `src/seam.rs`, the manifest and the build setup are the Sunrise port's.
 
 ## Cucumber
 

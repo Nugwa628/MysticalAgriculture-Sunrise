@@ -23,7 +23,7 @@ data is used in game:
 * a **recipe ingredient** written as `{"item": "…"}` / `{"tag": "…"}` where 26.3
   takes a bare string (`"minecraft:iron_ingot"`, `"#minecraft:arrows"`).
 
-    python3 tools/data_shape.py <package.hmod> [more.hmod]
+    python3 tools/data_shape.py <package.smod> [more.smod]
     python3 tools/data_shape.py --data data [more dirs/files]
 
 Exit 0 when every carried recipe and loot table is in the 26.3 dialect, 1
@@ -38,10 +38,9 @@ from pathlib import Path
 
 CRAFTING = ("minecraft:crafting_shaped", "minecraft:crafting_shapeless")
 
-# The vanilla tables this file insists the shape of:
-#   /home/adlf/Desktop/horizon/.local/horizon-client/26.3/data/minecraft/
-#   loot_table/blocks/acacia_button.json   (a pool condition)
-#   .../blocks/wheat.json                  (an entry condition, match_block)
+# The vanilla tables this file insists the shape of (in prepared 26.3 resources):
+#   data/minecraft/loot_table/blocks/acacia_button.json   (a pool condition)
+#   data/minecraft/loot_table/blocks/wheat.json           (an entry condition, match_block)
 VANILLA_EXAMPLE = (
     "data/minecraft/loot_table/blocks/{acacia_button,wheat}.json in the prepared 26.3 resources"
 )
@@ -156,7 +155,7 @@ def check_loot(name: str, parsed, bad: list[str]) -> None:
 def read(name: str) -> list[tuple[str, str]]:
     """(path, text) for every recipe and loot table under a package or a data dir."""
     found: list[tuple[str, str]] = []
-    if name.endswith(".hmod"):
+    if name.endswith((".smod", ".hmod")):
         with zipfile.ZipFile(name) as archive:
             for entry in sorted(archive.namelist()):
                 if entry.startswith("data/") and entry.endswith(".json") \
@@ -198,6 +197,9 @@ def main(argv: list[str]) -> int:
             print(f"  FAIL {problem}")
         print(f"data shape: {files} file(s) checked, {len(bad)} 1.21.1 problem(s); "
               f"the shape to copy is {VANILLA_EXAMPLE}")
+        return 1
+    if files == 0:
+        print("data shape: 0 recipe/loot file(s) found (refusing vacuous pass)", file=sys.stderr)
         return 1
     print(f"data shape: {files} recipe/loot file(s), every one in the 26.3 dialect")
     return 0

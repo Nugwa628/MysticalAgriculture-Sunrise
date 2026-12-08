@@ -18,7 +18,7 @@ against it.
 ## Evidence
 
 - Build: Sunrise Dev `814d486` (the pin in `sunrise-mod.toml`). `tools/parity_counts.py --check` keeps the header and the table in step.
-- In game: `tests/ingame-ma-1.sh` (Slice 1), one offscreen singleplayer client on the shared harness `tests/lib/ingame-common.sh`. Evidence log `tests/results/ingame-ma-1-9ab5fea.log`: exit 0, every Slice 1 `ROW` line `ok`. Its fail-capable modes ran on the same commit (logs not kept): `SELFTEST=1` exit 1, `INJECT SELFTEST=1 armed=6 failed=6`, `RESULT pass=72 fail=6 skip=0`; `NEGATIVE=1` exit 1, `INJECT NEGATIVE=1 armed=1 failed=1`, `RESULT pass=77 fail=1 skip=0`.
+- In game: `tests/ingame-ma-1.sh` (Slice 1), one offscreen singleplayer client on the shared harness `tests/lib/ingame-common.sh`. Evidence log `tests/results/ingame-ma-1-9ab5fea.log`: exit 0, every Slice 1 `ROW` line `ok`. Its fail-capable modes ran on the same commit: `tests/results/ingame-ma-1-9ab5fea-selftest.log` (`SELFTEST=1`, exit 1, `INJECT SELFTEST=1 armed=6 failed=6`, `RESULT pass=72 fail=6 skip=0`) and `tests/results/ingame-ma-1-9ab5fea-negative.log` (`NEGATIVE=1`, exit 1, `INJECT NEGATIVE=1 armed=1 failed=1`, `RESULT pass=77 fail=1 skip=0`).
 - Horizon-era evidence (`docs/horizon/notes.md`, `VALIDATION.md`) ran on the retired Horizon engine against the 8.0.29 jar. It is history, not Sunrise evidence, and no row rests on it.
 - Engine rows rest on the engine audit of Sunrise `814d486` (`docs/engine-checks.md` in the coordination repository), whose family numbers the notes quote.
 - Unit tests: the nine rules tests in `src/runtime.rs` run with `cargo test`; they cover the drop and growth logic only and do not make a hook row Same.

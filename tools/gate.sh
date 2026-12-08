@@ -2,7 +2,7 @@
 # Fail-fast pre-merge gate for the Sunrise ports of Mystical Agriculture and Mystical Agradditions.
 set -uo pipefail
 
-readonly COORD="${SUNRISE_COORD:-/home/sirus/code/mysticalagriculture-sunrise}"
+readonly COORD="${SUNRISE_COORD:-$HOME/code/mysticalagriculture-sunrise}"
 readonly SCANNER_DEFAULT="$HOME/code/sunrise-mods/scanner/scan.py"
 
 usage() {
@@ -27,7 +27,7 @@ Runs, in order, stopping at the first failure:
   --ship          run the ship-only steps; fails closed if the scanner is missing
 
 Scanner: $SUNRISE_SCANNER, else ~/code/sunrise-mods/scanner/scan.py.
-Shared gate scripts: <repo>/tools/, else $SUNRISE_COORD/tools/ (default /home/sirus/code/mysticalagriculture-sunrise).
+Shared gate scripts: <repo>/tools/, else $SUNRISE_COORD/tools/ (default ~/code/mysticalagriculture-sunrise).
 
 Exit codes: 0 every step passed, 1 a step failed, 2 usage or configuration error (fail closed).
 EOF

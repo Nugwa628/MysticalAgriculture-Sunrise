@@ -7,12 +7,13 @@ that 26.3 spells differently (item definitions, recipes, loot) are written from
 the jar's own values, and the block/item declarations name vanilla templates.
 
 Since the SDK format (2026-11-18) the content lives at the package root
-(`assets/`, `data/`) beside `src/`: one flat `.hmod` carries both halves, so
+(`assets/`, `data/`) beside `src/`: one flat `.smod` carries both halves, so
 there is no `content/` folder and no second manifest any more.
 
 Run: python3 tools/carry_content.py [--jar PATH] [--check]
-  --check  compare the files on disk with what the carry would write, exit 1
-           on a difference (no writes).
+  --check  compare generated files on disk and verify carried verbatim assets
+           (pass --jar PATH to also verify verbatim bytes against the jar),
+           exit 1 on a difference (no writes).
 """
 from __future__ import annotations
 
@@ -24,10 +25,6 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_JAR = (
-    ROOT.parent / "_shared/carry-work/mysticalagriculture"
-    / "MysticalAgriculture-1.21.1-8.0.29.jar"
-)
 JAR_SHA1 = "4a774506f65899683aa40b92fec972ddcc4fdc4f"
 MOD = "mysticalagriculture"
 
@@ -57,7 +54,7 @@ VERBATIM = [
 ITEMS = ["inferium_seeds", "inferium_essence", "inferium_ingot", "prosperity_ingot"]
 
 # Items the jar's own models/lang name, with the template each copies. Seeds use
-# a plain item template and place their crop through `place_block`; the two
+# a plain item template and place their crop through `block`; the two
 # materials are plain 64-stack items.
 ITEM_DECLS = {
     "inferium_seeds": {
@@ -116,8 +113,8 @@ INFERIUM_INGOT_RECIPE = {
 # entry and on the pool — where 1.21.1 wrote an array of `block_state_property`,
 # and a pool has no `bonus_rolls` and spells its integral roll `1`. Compare
 # `data/minecraft/loot_table/blocks/wheat.json` (the crop) and
-# `acacia_button.json` (the pool) in the prepared 26.3 resources; with the old
-# array form the block dropped nothing at all. `tools/data_shape.py` is the check.
+# `acacia_button.json` (the pool) in the prepared 26.3 resources; `tools/data_shape.py`
+# verifies every carried recipe and loot table stays in the 26.3 dialect.
 RIPE = {
     "type": "minecraft:match_block",
     "blocks": f"{MOD}:inferium_crop",
@@ -176,37 +173,58 @@ def _json(value: object) -> bytes:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--jar", type=Path, default=DEFAULT_JAR)
+    parser.add_argument("--jar", type=Path, default=None)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
-    digest = hashlib.sha1(args.jar.read_bytes()).hexdigest()
-    if digest != JAR_SHA1:
-        print(f"{args.jar}: SHA-1 {digest} is not the ATM10 file {JAR_SHA1}", file=sys.stderr)
-        return 1
-
     wanted = {**generated()}
-    with zipfile.ZipFile(args.jar) as jar:
-        for name in VERBATIM:
-            wanted[name] = jar.read(name)
+    if args.jar is not None:
+        if not args.jar.exists():
+            print(f"{args.jar}: file not found", file=sys.stderr)
+            return 2
+        digest = hashlib.sha1(args.jar.read_bytes()).hexdigest()
+        if digest != JAR_SHA1:
+            print(f"{args.jar}: SHA-1 {digest} is not the ATM10 file {JAR_SHA1}", file=sys.stderr)
+            return 1
+        with zipfile.ZipFile(args.jar) as jar:
+            for name in VERBATIM:
+                wanted[name] = jar.read(name)
+        changed = 0
+        for name, data in sorted(wanted.items()):
+            path = ROOT / name
+            current = path.read_bytes() if path.exists() else None
+            if current == data:
+                continue
+            changed += 1
+            print(("would write " if args.check else "write ") + name)
+            if not args.check:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+        print(
+            f"{len(wanted)} files, {changed} {'pending' if args.check else 'written'}"
+            f" (jar sha1 {digest})"
+        )
+        return 1 if args.check and changed else 0
+
+    if not args.check:
+        print("carry_content.py: --jar PATH is required without --check", file=sys.stderr)
+        return 2
 
     changed = 0
     for name, data in sorted(wanted.items()):
         path = ROOT / name
         current = path.read_bytes() if path.exists() else None
-        if current == data:
-            continue
-        changed += 1
-        print(("would write " if args.check else "write ") + name)
-        if not args.check:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(data)
-
-    print(
-        f"{len(wanted)} files, {changed} {'pending' if args.check else 'written'}"
-        f" (jar sha1 {digest})"
-    )
-    return 1 if args.check and changed else 0
+        if current != data:
+            changed += 1
+            print("would write " + name)
+    for name in sorted(VERBATIM):
+        path = ROOT / name
+        if not path.is_file() or path.stat().st_size == 0:
+            changed += 1
+            print("missing asset " + name)
+    total = len(wanted) + len(VERBATIM)
+    print(f"{total} files, {changed} pending (generated checked, verbatim presence checked)")
+    return 1 if changed else 0
 
 
 if __name__ == "__main__":
