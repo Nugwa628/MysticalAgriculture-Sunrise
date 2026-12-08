@@ -351,11 +351,13 @@ same "1D2 the piston-broken ripe crop drops 1 seed" "$(dropped "$SEEDS" 6)" 1
 clear_items
 
 echo "== harvest by an explosion"
+cmd "fill 33 $((FARM - 1)) 33 39 $((FARM - 1)) 39 minecraft:bedrock" # the platform is one block thick over open air: keep blast-scattered drops in range
 plant "${CROP}[age=7]" 36 36
 c tp 36.5 "$Y" 28.5 >/dev/null; w 3
 clear_items
 cmd "summon minecraft:tnt 36.5 $((Y + 1)) 36.5 {fuse:0}"
 w 20
+echo "  after the blast, items within 10: $(c entities 10 item | head -c 300)"
 nocheck "1D2 the explosion removed the ripe crop" "$(block_state 36 "$Y" 36)" "$CROP"
 same "1D2 the exploded ripe crop drops 1 essence (once)" "$(dropped "$ESS" 10)" 1
 same "1D2 the exploded ripe crop drops 1 seed (once)" "$(dropped "$SEEDS" 10)" 1
