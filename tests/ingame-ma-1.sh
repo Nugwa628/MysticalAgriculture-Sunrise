@@ -29,7 +29,12 @@ age_of(){ block_state "$2" "$Y" "$3" | sed -nE "s/^$1\[(.*,)?age=([0-9]+).*/\2/p
 is_air(){ case $(block_state "$1" "$2" "$3") in minecraft:air*) echo yes ;; *) echo no ;; esac; } # X Y Z
 yes_if(){ if "$@"; then echo yes; else echo no; fi; } # TEST...: `yes` when the test holds
 success_of(){ say "$*" | python3 -c 'import json, sys; print(str(json.load(sys.stdin).get("success")).lower())' 2>/dev/null; } # COMMAND: true when it ran
-rule(){ local r; r=$(success_of "gamerule $1 $2"); [ "$r" = true ] || no "SETUP gamerule $1 $2" "success=$r"; } # NAME VALUE
+rule(){ # NAME VALUE: set, then read back (setting the current value is an "already set" error, mod_server.rs:474)
+  local r
+  cmd "gamerule $1 $2"
+  r=$(say "gamerule $1")
+  case $r in *"Game rule $1 is currently set to $2"*) ;; *) no "SETUP gamerule $1 $2" "reads back: $r" ;; esac
+}
 try(){ OUT=$(c "$@" 2>&1); RC=$?; } # CTL-ARGS: the reply in OUT, the exit status in RC
 refused(){ # true when the last `try` reply is an error
   [ "$RC" -ne 0 ] && return 0
@@ -78,7 +83,10 @@ if h is None or "pos" not in h or [int(round(v)) for v in vec(h["pos"])] != want
 else:
     print("%.4f" % (vec(h["point"])[1] - want[1]))' "$1" "$2" "$3" 2>/dev/null || echo "off: no reply"
 }
-outline(){ stand "$1" "$2"; c look-at block "$1" "$Y" "$2" up >/dev/null; w 2; target "$1" "$Y" "$2"; } # X Z: the outline height read from the top face
+outline(){ # X Z: the outline height read from the top face, aimed from one block south so the ray is steep enough to land on a 2-px top
+  c tp "$1.5" "$Y" "$(($2 + 1)).5" >/dev/null; w 3
+  c look-at block "$1" "$Y" "$2" up >/dev/null; w 2; target "$1" "$Y" "$2"
+}
 aim_low(){ # X Z: the crosshair on the low point the meal must hit (X+.5 Y+.1 Z+.5); a FAIL SETUP and false when it is not on X Y Z
   local t
   stand "$1" "$2"; c look-at "$1.5" "$Y.1" "$2.5" >/dev/null; w 2
@@ -177,11 +185,13 @@ set_at 0 "$Y" 0 minecraft:air
 
 plant "${CROP}[age=7]" 12 0
 mode survival
-c tp 12.5 $((Y + 2)) 0.5 >/dev/null; w 40
+c tp 12.5 "$Y.3" 0.5 >/dev/null; w 40 # above the 4-px outline; a fall under 0.5 cannot trample the farmland
 read -r grounded feet <<< "$(player_rest)"
 echo "  dropped onto the ripe crop: on_ground=$grounded feet=$feet"
 same "1C1 the player falls through the crop onto the farmland" "$grounded" yes
 near "1C1 the player's feet rest on the farmland top" "$feet" "$FARM.9375" 0.001
+check "1C1 the farmland under the crop is still farmland" "$(block_state 12 $FARM 0)" '^minecraft:farmland'
+same "1C1 the crop still stands after the player fell through it" "$(block_state 12 "$Y" 0)" "${CROP}[age=7]"
 mode creative
 
 echo "== unknown ids"
