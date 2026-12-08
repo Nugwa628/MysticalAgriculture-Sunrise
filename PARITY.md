@@ -28,23 +28,21 @@ against it.
 
 The inferium crop and essence loop the Horizon port carried: data and assets exist, the game logic is not wired.
 
-| Area | Feature | Status | Notes |
-|---|---|---|---|
-| Crops | Inferium Crop block (ages 0-7, flower outline, empty collision) | Untested | `data/mysticalagriculture/sunrise/block/inferium_crop.json`, carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| Crops | Inferium Seeds place the crop at age 0 | Untested | `inferium_seeds.json` with `place_block`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| Items | Inferium Essence | Untested | `inferium_essence.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| Items | Inferium Ingot | Untested | `inferium_ingot.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| Items | Prosperity Ingot (carried as a recipe input only) | Untested | `prosperity_ingot.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. Prosperity Shard and the rest of the prosperity chain are Slice 2. |
-| Recipes | Inferium Seeds recipe | Untested | `data/mysticalagriculture/recipe/inferium_seeds.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| Recipes | Inferium Ingot recipe | Untested | `recipe/inferium_ingot.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| Drops | Carried crop loot table in the 26.3 dialect | Untested | `loot_table/blocks/inferium_crop.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
-| Drops | Ripe-crop harvest counts (`runtime::harvest`) | Untested | Rules and nine unit tests in `src/runtime.rs`, unchanged from Horizon and not wired to a hook, so no Sunrise run exists. |
-| Growth | Crop growth at vanilla speed on farmland | Untested | Template crop random tick; not run on Sunrise. |
-| Growth | Bone-meal refusal on mystical crops (`is_valid_bonemeal_target`) | Missing | No hook is registered in `src/lib.rs`. |
-| Assets | Textures, models and block state load with no missing-texture line | Untested | `assets/mysticalagriculture/`; no game log read. |
-| Assets | English language file | Untested | `assets/mysticalagriculture/lang/`; carries five keys. |
-| Client | Crop flower tint | Missing | Needs `register_block_tint_sources` (engine-checks family 14: available). |
-| Creative | Creative tab with the mod's items | Missing | Needs `data/<ns>/sunrise/creative_tab/*.json` (engine-checks family 15: available). |
+| ID | Area | Feature | Status | Notes |
+|---|---|---|---|---|
+| 1C1 | Crops | Inferium Crop block (ages 0-7, flower outline, empty collision) | Untested | `data/mysticalagriculture/sunrise/block/inferium_crop.json`, carried from the Horizon 0.2.1 port; no Sunrise check has run. |
+| 1C2 | Crops | Inferium Seeds place the crop at age 0 | Untested | `inferium_seeds.json` with `block`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
+| 1I1 | Items | Inferium Essence | Untested | `inferium_essence.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
+| 1I2 | Items | Inferium Ingot | Untested | `inferium_ingot.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
+| 1I3 | Items | Prosperity Ingot (carried as a recipe input only) | Untested | `prosperity_ingot.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. Prosperity Shard and the rest of the prosperity chain are Slice 2. |
+| 1R1 | Recipes | Inferium Seeds recipe | Untested | `data/mysticalagriculture/recipe/inferium_seeds.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
+| 1R2 | Recipes | Inferium Ingot recipe | Untested | `recipe/inferium_ingot.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
+| 1D1 | Drops | Carried crop loot table in the 26.3 dialect | Untested | `loot_table/blocks/inferium_crop.json`; carried from the Horizon 0.2.1 port; no Sunrise check has run. |
+| 1D2 | Drops | Ripe-crop harvest counts (`runtime::harvest`) | Untested | Rules and nine unit tests in `src/runtime.rs`, carried from Horizon; no Sunrise run exists. |
+| 1G1 | Growth | Crop growth at vanilla speed on farmland | Untested | Template crop random tick; not run on Sunrise. |
+| 1G2 | Growth | Bone-meal refusal on mystical crops (`is_valid_bonemeal_target`) | Missing | No hook is registered in `src/lib.rs`. |
+| 1A1 | Assets | Textures, models and block state load with no missing-texture line | Untested | `assets/mysticalagriculture/`; no game log read. |
+| 1A2 | Assets | English language file | Untested | `assets/mysticalagriculture/lang/`; carries five keys. |
 
 ## Slice 2: Foundations and ores
 
@@ -66,6 +64,8 @@ Raw materials, storage blocks, ores and the worldgen that places them.
 | Items | Mystical Fertilizer | Missing | Not carried by the Horizon port. |
 | Tags | Mineable and tool-tier block tags for ores | Missing | Not carried by the Horizon port. |
 | Tags | Item and block tags the original ships (`c:` ore and ingot tags) | Missing | Tags ignore top-level load conditions (engine-checks family 11, limit 3). |
+| Client | Crop flower tint | Missing | Needs `register_block_tint_sources` (engine-checks family 14: available). |
+| Creative | Creative tab with the mod's items | Missing | Needs `data/<ns>/sunrise/creative_tab/*.json` (engine-checks family 15: available). |
 
 ## Slice 3: Infusion Altar
 
