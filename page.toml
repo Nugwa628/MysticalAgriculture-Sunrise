@@ -30,3 +30,10 @@ port is MIT. Not endorsed by the original author.
 
 # Up to eight ids from registry/categories.toml in sunrise-mods.
 categories = ["game-mechanics", "magic"]
+
+# Screenshots: taken in game offscreen (`--offscreen`, 1600x900, HUD hidden) on Sunrise Dev 814d486 by tests/page-shot.sh,
+# as PNG under page/ (at most 5 MiB each). The first is the page's lead image.
+
+[[screenshots]]
+path = "page/inferium-crop.png"
+caption = "A patch of Inferium crops on watered farmland, ripe and still growing, on Sunrise Dev 814d486 (offscreen capture)"
