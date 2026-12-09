@@ -288,7 +288,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "red until ma-4-content merges; the fan-in commit removes this"]
     fn every_shipped_tier_ships_its_farmland_and_essence() {
         for tier in TIERS {
             let shipped = tier.level <= SHIPPED_MAX_TIER;
