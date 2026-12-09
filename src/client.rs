@@ -6,8 +6,6 @@ use mod_api::{
     Tag, VanillaTint,
 };
 
-/// `CropTier.ONE`'s colour, which tints the inferium farmland block and its item.
-pub(crate) const INFERIUM_TIER_COLOR: u32 = 0x74_8E_00;
 /// The colour of a crystal with every use left; one with none left is its grey.
 pub(crate) const INFUSION_CRYSTAL_COLOR: u32 = 0x00_D9_D9;
 /// The item tint source the crystal's item model names.
@@ -18,7 +16,7 @@ const OPAQUE: u32 = 0xFF00_0000;
 /// No registry content of its own: the tints are client hooks and the creative tab is data.
 pub(crate) fn register(_: &mut dyn Registrar) {}
 
-/// The inferium farmland's single tint layer, the tier colour.
+/// Each shipped tier farmland's single tint layer, the tier colour.
 pub(crate) fn register_block_tint_sources(
     _: &RegistrationContext,
     event: &mut RegisterBlockTintSourcesEvent<'_>,
@@ -45,10 +43,17 @@ pub(crate) fn register_item_tint_sources(
 }
 
 fn farmland_tints(sources: &mut dyn BlockTintSources) {
-    sources.register(
-        vec![VanillaTint::Constant(OPAQUE | INFERIUM_TIER_COLOR).into()],
-        vec![seam::TIERS[0].farmland.to_owned()],
-    );
+    for tier in seam::shipped_tiers() {
+        sources.register(
+            vec![VanillaTint::Constant(farmland_tint(tier)).into()],
+            vec![tier.farmland.to_owned()],
+        );
+    }
+}
+
+/// The opaque ARGB tint of a tier's farmland block and item.
+fn farmland_tint(tier: seam::Tier) -> u32 {
+    OPAQUE | tier.color
 }
 
 fn component(id: &str) -> Result<ComponentId, String> {
@@ -148,18 +153,31 @@ mod tests {
     }
 
     #[test]
-    fn the_farmland_has_one_constant_layer_of_the_tier_one_colour() {
+    fn each_shipped_farmland_has_one_constant_layer_of_its_tier_colour() {
         let mut sources = Recorded::default();
         farmland_tints(&mut sources);
-        assert_eq!(sources.0.len(), 1);
-        let (layers, blocks) = &sources.0[0];
-        assert_eq!(blocks, &["mysticalagriculture:inferium_farmland"]);
-        assert_eq!(layers.len(), 1);
-        assert!(matches!(
-            layers[0],
-            TintLayer::Vanilla(VanillaTint::Constant(0xFF74_8E00))
-        ));
-        assert_eq!(INFERIUM_TIER_COLOR, 0x748E00);
+        let want = [
+            ("mysticalagriculture:inferium_farmland", 0xFF74_8E00),
+            ("mysticalagriculture:prudentium_farmland", 0xFF00_8C23),
+            ("mysticalagriculture:tertium_farmland", 0xFFB7_4900),
+        ];
+        assert_eq!(sources.0.len(), want.len());
+        for ((layers, blocks), (block, color)) in sources.0.iter().zip(want) {
+            assert_eq!(blocks, &[block]);
+            assert_eq!(layers.len(), 1);
+            assert!(
+                matches!(layers[0], TintLayer::Vanilla(VanillaTint::Constant(c)) if c == color),
+                "{block}"
+            );
+        }
+    }
+
+    #[test]
+    fn the_farmland_tint_is_the_opaque_tier_colour() {
+        let tint = |level| farmland_tint(seam::Tier::by_level(level).unwrap());
+        assert_eq!(tint(1), 0xFF74_8E00);
+        assert_eq!(tint(2), 0xFF00_8C23);
+        assert_eq!(tint(3), 0xFFB7_4900);
     }
 
     #[test]
