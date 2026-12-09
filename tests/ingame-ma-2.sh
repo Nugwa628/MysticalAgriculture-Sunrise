@@ -69,7 +69,7 @@ row_of(){ # ID: the PARITY row of a block or item id of this slice
 # ---- Suite helpers (the MA-1 ones this suite reuses, plus its own).
 mode(){ cmd "gamemode $1 @s"; w 2; }
 clear_items(){ cmd "kill @e[type=minecraft:item]"; cmd "kill @e[type=minecraft:experience_orb]"; w 5; }
-stand(){ c tp "$1.5" "$Y" "$(($2 + 2)).5" >/dev/null; w 3; } # X Z: the player two blocks south of X Z
+stand(){ cmd "tp @s $1.5 $Y $(($2 + 2)).5"; c --timeout 180 wait-ready >/dev/null; w 3; } # X Z: the player two blocks south of X Z (a server teleport: a survival client's long move can be refused), its chunks on the client
 set_at(){ c setblock "$1" "$2" "$3" "$4" >/dev/null; w 2; } # X Y Z STATE
 plant(){ # STATE X Z [GROUND]: GROUND (vanilla farmland) under X Y Z and STATE on it; a FAIL SETUP when it does not read back
   local got
@@ -357,7 +357,16 @@ o = s[2] if len(s) > 2 else None
 print("%s x%s" % (o["item"], o["count"]) if o else "empty")' 2>/dev/null
 }
 
-# ---- The creative screen (ui: tabs are unlabelled `tab` widgets; an item tab shows its list in slots 900-944, creative.rs:247).
+# ---- The creative screen (ui lists no tab widgets, so tabs are clicked by position; an item tab shows its list in slots 900-944, creative.rs:247).
+tab_points(){ # `X,Y` GUI points of the six top and six bottom tabs (CreativeModeInventoryScreen: 195x136, tabs 26x32 every 27)
+  c ui | python3 -c '
+import json, sys
+gw, gh = json.load(sys.stdin)["gui_size"]
+left, top = int((gw - 195) / 2), int((gh - 136) / 2)
+for y in (top - 28 + 16, top + 136 - 4 + 16):
+    for col in range(6):
+        print("%d,%d" % (left + 27 * col + 13, y))' 2>/dev/null
+}
 ui_ids(){ # KIND [LABEL]: the ids of the enabled widgets of KIND (and LABEL) on the open screen
   c ui | python3 -c '
 import json, sys
@@ -390,6 +399,14 @@ x, y = w["bounds"][0], w["bounds"][1]
 px = lambda v: str(int(v * s))
 print(" ".join(px(v) for v in (x + 3, y + 3, x + 13, y + 13, x + 2, y + 13, x + 15, y + 15)))' "$1" "$size" "$3" 2>/dev/null
 }
+tint_of(){ # TINTED-RGB PLAIN-RGB: `yes` when TINTED / PLAIN per channel is 0x748E00 / 255 (R, G within 0.10; B at most 0.15), else the ratios
+  python3 -c '
+import sys
+t, p = [float(v) for v in sys.argv[1:4]], [max(float(v), 1.0) for v in sys.argv[4:7]]
+r = [a / b for a, b in zip(t, p)]
+ok = abs(r[0] - 0x74 / 255) <= 0.10 and abs(r[1] - 0x8E / 255) <= 0.10 and r[2] <= 0.15
+print("yes" if ok else "no %.3f %.3f %.3f" % tuple(r))' "$@" 2>/dev/null || echo NaN
+}
 cyan_of(){ awk -v r="$1" -v g="$2" -v b="$3" 'BEGIN{printf "%d", (g + b) / 2 - r}'; } # R G B: (G+B)/2 - R
 
 # ---- Plots on one platform (dirt at y 99, Y = 100), each at least 8 blocks from the next.
@@ -399,9 +416,12 @@ launch fresh
 ingame_platform -2 -2 92 100 50 104
 rule random_tick_speed 0
 rule block_drops true
+rule advance_weather false
+cmd "weather clear"
 mode creative
 
 echo "== bind: blocks, states and items (z 0)"
+c tp 23.5 "$Y" 4.5 >/dev/null; c --timeout 180 wait-ready >/dev/null; w 5 # `block` reads the client: the row must be within render distance
 declare -A POS=()
 x=0
 for b in "${BLOCKS[@]}"; do
@@ -438,11 +458,10 @@ same "2I7 the crystal reports max_damage 999" "$(c inventory | python3 -c '
 import json, sys
 h = json.load(sys.stdin).get("held") or {}
 print(h.get("max_damage", "none"))' 2>/dev/null)" 999
-same "2I7 the crystal has max_damage 999 and max_stack_size 1" \
-  "$(test_count "items entity @s weapon.mainhand ${CRYSTAL}[minecraft:max_damage=999,minecraft:max_stack_size=1]")" 1
+# Sunrise's item predicates match only a component's presence for template components, not its value: values come from `inventory`.
+same "2I7 the crystal has no enchantment_glint_override" "$(test_count "items entity @s weapon.mainhand *[minecraft:enchantment_glint_override]")" 0
 hand "$MASTER"
-same "2I8 the master crystal has enchantment_glint_override true" \
-  "$(test_count "items entity @s weapon.mainhand ${MASTER}[minecraft:enchantment_glint_override=true]")" 1
+same "2I8 the master crystal has enchantment_glint_override" "$(test_count "items entity @s weapon.mainhand *[minecraft:enchantment_glint_override]")" 1
 same "2I8 the master crystal is not damageable" "$(c inventory | python3 -c '
 import json, sys
 h = json.load(sys.stdin).get("held") or {}
@@ -611,6 +630,7 @@ same "2F4 80 broken inferium farmland drop 80 dirt" "$(broke minecraft:dirt)" 80
 between "2F4 80 broken inferium farmland drop 6..36 essence (p 0.25)" "$(broke "$ESS")" 6 36
 same "2F4 broken inferium farmland drop no farmland" "$(broke "$FARMLAND")" 0
 clear_items
+set_at 90 $((FARM - 1)) 50 minecraft:stone
 set_at 90 $FARM 50 "${FARMLAND}[moisture=7]"
 cmd "fill 90 $Y 50 90 $Y 50 minecraft:air"
 mode survival
@@ -630,6 +650,7 @@ cmd "fill 0 $FARM 70 19 $FARM 79 ${FARMLAND}[moisture=7]"
 cmd "fill 0 $Y 70 19 $Y 79 ${CROP}[age=7]"
 cmd "fill 30 $FARM 70 49 $FARM 79 minecraft:farmland[moisture=7]"
 cmd "fill 30 $Y 70 49 $Y 79 ${CROP}[age=7]"
+c tp 25.5 "$Y" 75.5 >/dev/null; c --timeout 180 wait-ready >/dev/null; w 5
 need "200 ripe crops on inferium farmland" "$(of "$(census 0 "$Y" 70 19 "$Y" 79)" "$CROP")" 200
 need "200 ripe crops on vanilla farmland" "$(of "$(census 30 "$Y" 70 49 "$Y" 79)" "$CROP")" 200
 c tp 10.5 "$Y" 75.5 >/dev/null; w 5
@@ -986,7 +1007,8 @@ if read -r pw ph < <("${PROBE[@]}" size "$PNG" 2>/dev/null); then
   echo "  vanilla farmland patch mean RGB $vr $vg $vb; inferium farmland patch mean RGB $ir $ig $ib"
   same "2K1 control: the vanilla farmland patch is brown (R > G)" "$(yes_if [ "${vr:-0}" -gt "${vg:-0}" ])" yes
   if inject SELFTEST; then want=no; else want=yes; fi # S11
-  same "2K1 the inferium farmland patch is tinted green (G > R)" "$(yes_if [ "${ig:-0}" -gt "${ir:-0}" ])" "$want"
+  same "2K1 the inferium farmland patch is the vanilla patch times 0x748E00" "$(tint_of "$ir" "$ig" "$ib" "$vr" "$vg" "$vb" | cut -d' ' -f1)" "$want"
+  echo "  inferium / vanilla patch per channel: $(tint_of "$ir" "$ig" "$ib" "$vr" "$vg" "$vb")"
 else
   no "2K1 the farmland screenshot decodes" "tests/png_probe.py size $PNG failed"
 fi
@@ -1017,7 +1039,7 @@ if [ "${#s0[@]}" -eq 8 ] && [ "${#s1[@]}" -eq 8 ] && [ "${#s2[@]}" -eq 8 ] && [ 
   echo "  inferium farmland item RGB $ar $ag $ab; vanilla farmland item RGB $vr $vg $vb"
   same "2K2 a fresh crystal is cyan ((G+B)/2 - R > 60)" "$(yes_if [ "$fresh" -gt 60 ])" yes
   same "2K2 a crystal at damage 900 is greyer than a fresh one" "$(yes_if [ "$worn" -lt "$fresh" ])" yes
-  same "2K1 the inferium farmland item is tinted green (G > R)" "$(yes_if [ "${ag:-0}" -gt "${ar:-0}" ])" yes
+  same "2K1 the inferium farmland item is the vanilla item times 0x748E00" "$(tint_of "$ar" "$ag" "$ab" "$vr" "$vg" "$vb")" yes
   same "2K1 control: the vanilla farmland item is brown (R > G)" "$(yes_if [ "${vr:-0}" -gt "${vg:-0}" ])" yes
   pick_bar=$("${PROBE[@]}" bar "$PNG" "${s2[@]:4:4}")
   crys_bar=$("${PROBE[@]}" bar "$PNG" "${s1[@]:4:4}")
@@ -1035,11 +1057,11 @@ echo "== creative tab"
 c open-inventory >/dev/null; w 10
 tab_list="" building=no
 for page in 1 2 3 4 5; do
-  for t in $(ui_ids tab); do
-    c click "$t" >/dev/null; w 3
+  for t in $(tab_points); do
+    c click-at "${t%,*}" "${t#*,}" >/dev/null; w 3
     shown=$(ui_display)
     case $shown in "minecraft:oak_log "*) building=yes ;; esac
-    case $shown in "$MA:"*) tab_list=$shown; echo "  the $MA tab is $t on page $page"; break 2 ;; esac
+    case $shown in "$MA:"*) tab_list=$shown; echo "  the $MA tab is at $t on page $page"; break 2 ;; esac
   done
   nxt=$(ui_ids button ">" | head -1)
   [ -n "$nxt" ] || break
@@ -1057,21 +1079,26 @@ check "2N1 the tab title key itemGroup.$MA reads \"Mystical Agriculture\"" "$(sa
 echo "== features, deterministic (9-cubes at z 18 and x 40..84, a 21-cube at x 40 z 28, the control at x 70 z 30)"
 cmd "fill 40 $((Y + 9)) 28 60 $((Y + 22)) 48 minecraft:air"
 cube(){ cmd "fill $1 $Y $2 $(($1 + $3 - 1)) $((Y + $3 - 1)) $(($2 + $3 - 1)) $4"; w 5; } # X Z SIZE BLOCK: a solid cube from X Y Z
-cube_count(){ census "$1" "$Y" "$2" $(($1 + $3 - 1)) $((Y + $3 - 1)) $(($2 + $3 - 1)); } # X Z SIZE
+# The client never sees a `minecraft:ore` feature's writes, so the cubes are counted on the server: each counted block is replaced by FILLER.
+srv_count(){ # X Z SIZE BLOCK FILLER: how many BLOCK the server holds in the cube at X Y Z
+  say "fill $1 $Y $2 $(($1 + $3 - 1)) $((Y + $3 - 1)) $(($2 + $3 - 1)) $5 replace $4" | python3 -c '
+import json, sys
+print(json.load(sys.stdin).get("result", "NaN"))' 2>/dev/null || echo NaN
+}
 place_feature(){ success_of "place feature $MA:$1 $2 $3 $4"; } # FEATURE X Y Z
 for f in inferium prosperity; do
   case $f in inferium) bx=40 ;; *) bx=64 ;; esac
   row=2W1; [ "$f" = prosperity ] && row=2W2
   cube "$bx" 18 9 minecraft:stone
   same "$row place feature $MA:${f}_ore in a stone cube runs" "$(place_feature "${f}_ore" $((bx + 4)) $((Y + 4)) 22)" true
-  cen=$(cube_count "$bx" 18 9)
-  between "$row the stone cube holds 1..30 ${f}_ore" "$(of "$cen" "$MA:${f}_ore")" 1 30
-  same "$row the stone cube holds no deepslate_${f}_ore" "$(of "$cen" "$MA:deepslate_${f}_ore")" 0
+  w 5
+  between "$row the stone cube holds 1..30 ${f}_ore" "$(srv_count "$bx" 18 9 "$MA:${f}_ore" minecraft:stone)" 1 30
+  same "$row the stone cube holds no deepslate_${f}_ore" "$(srv_count "$bx" 18 9 "$MA:deepslate_${f}_ore" minecraft:stone)" 0
   cube $((bx + 12)) 18 9 minecraft:deepslate
   same "$row place feature $MA:${f}_ore in a deepslate cube runs" "$(place_feature "${f}_ore" $((bx + 16)) $((Y + 4)) 22)" true
-  cen=$(cube_count $((bx + 12)) 18 9)
-  between "$row the deepslate cube holds 1..30 deepslate_${f}_ore" "$(of "$cen" "$MA:deepslate_${f}_ore")" 1 30
-  same "$row the deepslate cube holds no ${f}_ore" "$(of "$cen" "$MA:${f}_ore")" 0
+  w 5
+  between "$row the deepslate cube holds 1..30 deepslate_${f}_ore" "$(srv_count $((bx + 12)) 18 9 "$MA:deepslate_${f}_ore" minecraft:deepslate)" 1 30
+  same "$row the deepslate cube holds no ${f}_ore" "$(srv_count $((bx + 12)) 18 9 "$MA:${f}_ore" minecraft:deepslate)" 0
 done
 soul_ratio(){ # LABEL SOULSTONE SOULIUM: soulium / (soulstone + soulium) within 2%..9%, when the total is at least 300
   local total=$(($2 + $3))
@@ -1082,16 +1109,17 @@ cube 40 28 21 minecraft:netherrack
 for n in 1 2 3 4 5 6 7 8 9 10; do
   [ "$(place_feature soulstone 50 $((Y + 10)) 38)" = true ] || no "2W3 place feature $MA:soulstone run $n"
 done
-cen=$(cube_count 40 28 21)
-ss=$(of "$cen" "$MA:soulstone"); su=$(of "$cen" "$MA:soulium_ore")
-echo "  netherrack cube after 10 soulstone features: soulstone $ss, soulium ore $su, netherrack $(of "$cen" minecraft:netherrack)"
+w 5
+ss=$(srv_count 40 28 21 "$MA:soulstone" minecraft:netherrack); su=$(srv_count 40 28 21 "$MA:soulium_ore" minecraft:netherrack)
+echo "  netherrack cube after 10 soulstone features: soulstone $ss, soulium ore $su"
 if inject SELFTEST; then lo=0; hi=0; else lo=1; hi=9261; fi # S8
 between "2W3 the netherrack cube holds soulstone" "$ss" "$lo" "$hi"
 soul_ratio "2W3 soulium ore is 2%..9% of the placed soulstone blocks" "${ss:-0}" "${su:-0}"
 cube 70 30 9 minecraft:stone
 place_feature soulstone 74 $((Y + 4)) 34 >/dev/null
-cen=$(cube_count 70 30 9)
-same "2W3 control: the soulstone feature writes nothing into a stone cube" "$(of "$cen" "$MA:soulstone" "$MA:soulium_ore")" 0
+w 5
+same "2W3 control: the soulstone feature writes nothing into a stone cube" \
+  "$(srv_count 70 30 9 "$MA:soulstone" minecraft:stone) $(srv_count 70 30 9 "$MA:soulium_ore" minecraft:stone)" "0 0"
 
 echo "== nether (4x4 chunks at 0 0, y 0..127)"
 cmd "execute in minecraft:the_nether run forceload add -32 -32 31 31"
