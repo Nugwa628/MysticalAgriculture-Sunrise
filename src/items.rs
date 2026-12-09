@@ -59,8 +59,10 @@ pub(crate) fn register(r: &mut dyn Registrar) {
     );
     let master = r.item_key(MASTER_INFUSION_CRYSTAL);
     r.item_part(master, Crystal { uses: 0 });
-    let farmland = r.item_key(seam::TIERS[0].farmland);
-    r.item_part(farmland, FarmlandTooltip);
+    for tier in seam::shipped_tiers() {
+        let farmland = r.item_key(tier.farmland);
+        r.item_part(farmland, FarmlandTooltip { tier: tier.level });
+    }
 }
 
 /// Both fertilizers' `useOn` and `appendHoverText`.
@@ -250,17 +252,17 @@ impl ItemPart for Crystal {
 }
 
 /// `InfusedFarmlandBlock.appendHoverText` on the farmland's block item: the tier, its name in the tier colour.
-struct FarmlandTooltip;
+struct FarmlandTooltip {
+    tier: u8,
+}
 
 #[mod_api::sunrise_part]
 impl ItemPart for FarmlandTooltip {
     fn tooltip(&self, _: &dyn ClientHost, event: &mut TooltipEvent<'_, '_>) {
-        let tier = seam::TIERS[0];
-        let name = Text::translate(
-            format!("cropTier.{}.{}", seam::NAMESPACE, tier.level),
-            vec![],
-        )
-        .with_style(colored("yellow"));
+        let Some((key, color)) = item_rules::tier_tooltip(self.tier) else {
+            return;
+        };
+        let name = Text::translate(key, vec![]).with_style(colored(color));
         let line = gray("tooltip.mysticalagriculture.tier", vec![name]);
         let _ = event.lines.push((line, u32::MAX));
     }
