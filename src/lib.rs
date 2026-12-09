@@ -33,7 +33,7 @@ mod worldgen;
 use mod_api::{
     self, BlockDropsEvent, FarmlandTrampleEvent, Flow, Hooks, LevelHost, LootDropsEvent,
     RegisterBlockTintSourcesEvent, RegisterItemTintSourcesEvent, Registrar, RegistrationContext,
-    ServerHost,
+    ReloadContext, ServerHost, TagsUpdatedEvent,
 };
 
 #[derive(Default)]
@@ -60,6 +60,11 @@ impl Hooks for Mod {
         event: &mut FarmlandTrampleEvent,
     ) -> Flow {
         farmland::on_trample(host, event)
+    }
+
+    /// Cache hoe durability and recipe-named item ids for `farmland_till` after tags load.
+    fn tags_updated(&self, context: &dyn ReloadContext, _: &mut TagsUpdatedEvent) {
+        farmland::on_tags_updated(context);
     }
 
     /// The farmland block tint.
