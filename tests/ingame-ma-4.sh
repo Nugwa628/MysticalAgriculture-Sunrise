@@ -394,14 +394,14 @@ s = float(sys.argv[2].split()[0]) / gw
 x, y = w["bounds"][0], w["bounds"][1]
 print(" ".join(str(int(v * s)) for v in (x + 3, y + 3, x + 13, y + 13)))' "$1" "$size" "$3" 2>/dev/null
 }
-tint_of(){ # RRGGBB TINTED-RGB PLAIN-RGB: `yes` when TINTED / PLAIN per channel is RRGGBB / 255 (within 0.10; a 00 channel at most 0.15), else the ratios
+tint_of(){ # RRGGBB TINTED-RGB PLAIN-RGB: `yes` when TINTED / PLAIN per channel is RRGGBB / 255 (within 0.10; a 00 channel at most 0.15 of PLAIN's brightest channel, since the world render leaves a constant 2-3 floor that a dark channel would turn into a large ratio), else the ratios
   python3 -c '
 import sys
 c = int(sys.argv[1], 16)
 want = [(c >> 16) & 255, (c >> 8) & 255, c & 255]
 t, p = [float(v) for v in sys.argv[2:5]], [max(float(v), 1.0) for v in sys.argv[5:8]]
 r = [a / b for a, b in zip(t, p)]
-ok = all(x <= 0.15 if v == 0 else abs(x - v / 255) <= 0.10 for x, v in zip(r, want))
+ok = all(a <= 0.15 * max(p) if v == 0 else abs(x - v / 255) <= 0.10 for a, x, v in zip(t, r, want))
 print("yes" if ok else "no %.3f %.3f %.3f" % tuple(r))' "$@" 2>/dev/null || echo NaN
 }
 order_of(){ # R G B: the channels from the largest down, as `GRB`; equal channels keep RGB order
