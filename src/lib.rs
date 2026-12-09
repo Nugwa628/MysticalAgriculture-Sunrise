@@ -19,9 +19,15 @@
 //! `register` resolves the crop, the essence and the seeds by id and attaches the Part; a missing id refuses the mod at
 //! load instead of failing silently at the first break. Where the hooks do not act (`/loot … mine`), the carried loot
 //! table rolls as it stands.
+mod altar;
+mod altar_client;
+mod altar_rules;
+mod altar_wire;
 mod client;
 mod farm_rules;
 mod farmland;
+mod infusion_recipe;
+mod infusion_rules;
 mod item_rules;
 mod items;
 mod ores;
@@ -32,9 +38,10 @@ mod support;
 mod worldgen;
 
 use mod_api::{
-    self, BlockDropsEvent, FarmlandTrampleEvent, Flow, Hooks, LevelHost, LootDropsEvent,
-    RegisterBlockTintSourcesEvent, RegisterItemTintSourcesEvent, Registrar, RegistrationContext,
-    ReloadContext, ServerHost, TagsUpdatedEvent,
+    self, BlockDropsEvent, ClientHost, FarmlandTrampleEvent, Flow, Hooks, LevelHost,
+    LootDropsEvent, RegisterBlockTintSourcesEvent, RegisterItemTintSourcesEvent, Registrar,
+    RegistrationContext, ReloadContext, RenderGuiPostEvent, ServerAboutToStartEvent, ServerHost,
+    ServerStoppedEvent, TagsUpdatedEvent,
 };
 
 #[derive(Default)]
@@ -53,6 +60,9 @@ impl Hooks for Mod {
         ores::register(r);
         item_rules::register(r);
         client::register(r);
+        infusion_recipe::register(r);
+        altar::register(r);
+        altar_client::register(r);
     }
 
     /// Essence farmland is never trampled.
@@ -64,9 +74,25 @@ impl Hooks for Mod {
         farmland::on_trample(host, event)
     }
 
-    /// Cache hoe durability and recipe-named item ids for `farmland_till` after tags load.
+    /// Cache hoe durability and recipe-named item ids for `farmland_till`, then the infusion recipes, after tags load.
     fn tags_updated(&self, context: &dyn ReloadContext, _: &mut TagsUpdatedEvent) {
         farmland::on_tags_updated(context);
+        infusion_recipe::on_tags_updated(context);
+    }
+
+    /// A fresh server starts with no infusion recipes cached.
+    fn server_about_to_start(&self, _: &mut dyn ServerHost, _: &mut ServerAboutToStartEvent) {
+        infusion_recipe::clear();
+    }
+
+    /// A stopped server keeps no infusion recipes cached.
+    fn server_stopped(&self, _: &mut dyn ServerHost, _: &mut ServerStoppedEvent) {
+        infusion_recipe::clear();
+    }
+
+    /// The infusion altar's recipe HUD.
+    fn render_gui_post(&self, host: &dyn ClientHost, event: &mut RenderGuiPostEvent<'_>) {
+        altar_client::render_gui_post(host, event);
     }
 
     /// The farmland block tint.

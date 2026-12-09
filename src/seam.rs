@@ -16,6 +16,16 @@ pub const CREATIVE_TAB: &str = "mysticalagriculture:creative_tab";
 pub const INFUSION_CRYSTALS: &str = "mysticalagriculture:infusion_crystals";
 /// The recipe group farmland recipes share, an add-on's farmland included.
 pub const FARMLAND_RECIPE_GROUP: &str = "mysticalagriculture:farmland";
+/// The infusion recipe type and serializer id, which an add-on's seed infusion recipes name.
+pub const INFUSION_RECIPE_TYPE: &str = "mysticalagriculture:infusion";
+/// The Infusion Altar block.
+pub const INFUSION_ALTAR: &str = "mysticalagriculture:infusion_altar";
+/// The Infusion Pedestal block.
+pub const INFUSION_PEDESTAL: &str = "mysticalagriculture:infusion_pedestal";
+/// The Wand item, which activates the altar.
+pub const WAND: &str = "mysticalagriculture:wand";
+/// The resource seed base, the altar input of every resource seed infusion recipe.
+pub const PROSPERITY_SEED_BASE: &str = "mysticalagriculture:prosperity_seed_base";
 
 /// One of the parent mod's crop tiers (`CropTier.ONE` through `CropTier.FIVE`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -130,6 +140,11 @@ mod tests {
             FARMLAND_RECIPE_GROUP,
             CREATIVE_TAB,
             INFUSION_CRYSTALS,
+            INFUSION_RECIPE_TYPE,
+            INFUSION_ALTAR,
+            INFUSION_PEDESTAL,
+            WAND,
+            PROSPERITY_SEED_BASE,
         ]
         .into_iter()
         .chain(tier_ids)
@@ -146,6 +161,14 @@ mod tests {
         assert_eq!(FARMLAND_RECIPE_GROUP, "mysticalagriculture:farmland");
         assert_eq!(CREATIVE_TAB, "mysticalagriculture:creative_tab");
         assert_eq!(INFUSION_CRYSTALS, "mysticalagriculture:infusion_crystals");
+        assert_eq!(INFUSION_RECIPE_TYPE, "mysticalagriculture:infusion");
+        assert_eq!(INFUSION_ALTAR, "mysticalagriculture:infusion_altar");
+        assert_eq!(INFUSION_PEDESTAL, "mysticalagriculture:infusion_pedestal");
+        assert_eq!(WAND, "mysticalagriculture:wand");
+        assert_eq!(
+            PROSPERITY_SEED_BASE,
+            "mysticalagriculture:prosperity_seed_base"
+        );
     }
 
     #[test]

@@ -1,8 +1,8 @@
 # Parity audit: Mystical Agriculture
 
-**Parity: 41%** (63 of 155 rows are Same). Slice 1 rests on the MA-1 in-game run and Slice 2 on the MA-2 run; every other row is still Missing, Untested or Engine-blocked. Rows are filled in, split per crop, item and recipe from the 9.0.12 registry, and re-counted as each slice lands.
+**Parity: 36%** (63 of 174 rows are Same). Slice 1 rests on the MA-1 in-game run and Slice 2 on the MA-2 run; every other row is still Missing, Untested or Engine-blocked. Rows are filled in, split per crop, item and recipe from the 9.0.12 registry, and re-counted as each slice lands.
 
-Same 63 · Differs 0 · Missing 88 · Untested 3 · Engine-blocked 1
+Same 63 · Differs 0 · Missing 107 · Untested 3 · Engine-blocked 1
 
 Original: Mystical Agriculture 9.0.12 (Minecraft 26.1.2, MIT, [BlakeBr0/MysticalAgriculture](https://github.com/BlakeBr0/MysticalAgriculture)). Port: Sunrise Dev 814d486, `sunrise-mod.toml` 0.1.0-alpha.1. The parity baseline is 9.0.12 and only 9.0.12.
 
@@ -106,21 +106,40 @@ Ores, the prosperity, inferium and soulium material chains, soulstone, inferium 
 
 ## Slice 3: Infusion Altar
 
-The altar, its pedestals and the infusion recipe type.
+The altar, its pedestals, the wand, the prosperity seed base and the infusion recipe type (`docs/slices/ma-3.md` in the coordination repository). Row IDs are `3<area><n>`. The old rows for an altar menu, per-tier infusion crystal recipes and essence-to-item altar recipes are retired: none exists in 9.0.12. The recipe viewer category is part of Slice 10's recipe viewer row.
 
-| Area | Feature | Status | Notes |
-|---|---|---|---|
-| Blocks | Infusion Altar block | Missing | Block entity with menu and renderer; engine-checks family 13: available. |
-| Blocks | Infusion Pedestal block | Missing | As above. |
-| Recipes | Infusion recipe type and serializer | Missing | `register_recipe_type` with a raw serializer (engine-checks family 12: available). |
-| Recipes | Infusion crystal recipes (one per tier) | Missing | Per-recipe rows are split from the registry when the audit starts. |
-| Recipes | Essence-to-item recipes through the altar | Missing | Cross-mod ingredients need `neoforge:conditions` on every file (engine-checks family 11). |
-| Logic | Altar crafting progress and the pedestal input scan | Missing | `block_entity_tick`. |
-| Logic | Altar and pedestal drops on break | Missing | Contents spill when the block breaks. |
-| Logic | Hopper and pipe access to the altar and pedestals | Missing | On the pin one `ITEMS` capability serves hoppers and pipes alike. |
-| Client | Altar and pedestal item rendering | Missing | `block_entity_submit` renderer. |
-| Client | Altar menu and screen, shift-click | Missing | Menu JSON plus `menu_quick_move`. |
-| Client | Recipe viewer category for infusion | Missing | Recipe viewer integration is Slice 10. |
+| ID | Area | Feature | Status | Notes |
+|---|---|---|---|---|
+| 3B1 | Blocks | Infusion Altar block (10.0/12.0, pickaxe, needs a tool, 23-box shape, drops itself) | Missing | Templateless declaration with the exact `ALTAR_SHAPE` (`docs/slices/ma-3.md` §2.1). |
+| 3B2 | Blocks | Infusion Pedestal block (10.0/12.0, pickaxe, needs a tool, 10-box shape, drops itself) | Missing | Templateless declaration with the exact `PEDESTAL_SHAPE` (§2.1). |
+| 3I1 | Items | Wand (one per stack) | Missing | `minecraft:stick` template, `max_stack_size` 1 (§2.3). |
+| 3I2 | Items | Prosperity Seed Base | Missing | `minecraft:iron_nugget` template (§2.3). |
+| 3I3 | Items | Altar tooltip "Activate with a Wand or Redstone signal." | Missing | `ItemPart::tooltip` on the altar's block item (§2.3). |
+| 3R1 | Recipes | Infusion Altar and Infusion Pedestal recipes | Missing | Carried as written (§2.4). |
+| 3R2 | Recipes | Wand recipe (`#c:rods/wooden`, `#c:stones`) | Missing | Carried as written; both are 26.3 convention tags (§2.4). |
+| 3R3 | Recipes | Prosperity Seed Base recipe | Missing | Carried verbatim, including the unnamespaced `crafting_shaped` type (§2.4). |
+| 3R4 | Recipes | `mysticalagriculture:infusion` type and serializer: 1-8 ingredients, `transfer_components`, malformed files skipped | Missing | `register_recipe_type` + raw serializer, cached on `tags_updated` (§2.5, engine E8). |
+| 3R5 | Recipes | Seed infusion recipe shape (seed base + M/E ×4 → seeds), generator unit test | Missing | `tools/seed_recipes.py` with 0 crops in MA-3; Slice 6 fills the list (D-MA3-A). |
+| 3X1 | Logic | Pedestal right-click: put one in, take it out at the player | Missing | `BlockPart::use_item_on` (§2.6). |
+| 3X2 | Logic | Altar right-click: output first, then input; the wand passes | Missing | `BlockPart::use_item_on` (§2.6). |
+| 3X3 | Logic | Activation: redstone latch and wand; inactive holds progress at 0 | Missing | `has_neighbor_signal` latch and `ItemPart::use_on` (§2.6). |
+| 3X4 | Logic | Matching: altar input + shapeless pedestal ingredients, exact count, missing or unloaded pedestals | Missing | Perfect bipartite match over the present pedestals in offset order (§2.5-2.6). |
+| 3X5 | Logic | Craft at 100 ticks: result to output, inputs consumed, container remainders left | Missing | Remainders by each pedestal's own cell (D-MA3-B (a)); plain data remainder plus MA's crystal rule (D-MA3-D (a)). |
+| 3X6 | Logic | `transfer_components` copies the altar input's components to the result | Missing | Component patch copied in glue (§2.5). |
+| 3X7 | Logic | Progress, latch and contents persist across save and reload | Missing | Saved keys `progress`, `active`, `recipe_id` (§2.2). |
+| 3X8 | Logic | Contents drop when the altar or a pedestal breaks | Missing | The engine's base container scatter (engine E2). |
+| 3X9 | Logic | Comparator: 15 with any item, 0 empty | Missing | `analog_output` over the filled slots (engine E7). |
+| 3X10 | Logic | Hoppers: pedestal in and out; altar input only while output empty, output only out | Missing | Expected Differs for bulk inserts: no per-slot stack limit at the pin, so a bulk insert is refused whole (D-MA3-C (a)). |
+| 3K1 | Client | Floating, bobbing, spinning item on pedestal and altar | Missing | `block_entity_submit`; crop scale through `#minecraft:crops` approximates `instanceof CropBlock`. |
+| 3K2 | Client | Ghost pedestals at empty altar positions | Missing | Translucent `terrain_model` (engine E14). |
+| 3K3 | Client | HUD shows the matched recipe's result when looking at the altar | Missing | `render_gui_post`; the port syncs the result stack instead of a recipe id (F4). |
+| 3K4 | Client | Item particles while crafting; smoke and happy-villager on completion | Missing | `send_particles` (engine E10); harness-dependent. |
+| 3K5 | Client | Pickup sound on insertion | Missing | `play_sound` (engine E11); harness-dependent. |
+| 3K6 | Client | Contents and ghosts sync to a client (render after relog) | Missing | `block_entity_update_tag` with `display` and `result` (engine E12). |
+| 3N1 | Creative | Altar, pedestal, seed base and wand in the creative tab, upstream order | Missing | 38 entries in upstream-relative order (D-MA3-E (a)). |
+| 3T1 | Tags | `mineable/pickaxe` for altar and pedestal | Missing | Carried from upstream. |
+| 3A1 | Assets | Models, textures and blockstates load with no missing line | Missing | Carried from upstream. |
+| 3A2 | Assets | English names and the tooltip | Missing | Carried from upstream. |
 
 ## Slice 4: Tiers 2-3 (prudentium, tertium)
 
@@ -237,7 +256,7 @@ Everything around the content: guide, settings, viewers and other mods.
 | Config | Client config | Missing | Not carried by the Horizon port. |
 | Data | Conditional recipe loading with `neoforge:mod_loaded` | Missing | Built in at the pin; every cross-mod recipe must carry a condition. |
 | Data | Custom load conditions registered under the original ids | Missing | `register_load_condition`. |
-| Viewer | Recipe viewer plugin (altar, reprocessor and the other recipe types) | Missing | Not carried by the Horizon port. |
+| Viewer | Recipe viewer plugin (altar, reprocessor and the other recipe types) | Missing | Not carried by the Horizon port. Includes the infusion category, merged from Slice 3. |
 | Lang | Language files beyond English | Missing | Not carried by the Horizon port. |
 | Advancements | The mod's advancements | Missing | Not carried by the Horizon port. |
 | Compat | Tinkers' Construct materials, casting and melting | Missing | Not portable: Tinkers' Construct is not available on Sunrise. No dependent data is shipped. |
@@ -252,7 +271,7 @@ Behaviour that only shows with a server and two clients.
 |---|---|---|---|
 | Server | Crop growth and bone-meal refusal run on the server only | Missing | Depends on Slice 1 hooks. |
 | Server | Harvest drops roll once, on the server | Missing | Depends on Slice 1 loot hooks. |
-| Server | Altar and machine menus sync to a second client | Missing | Depends on Slices 3 and 8. |
+| Server | Altar and pedestal contents, and machine menus, sync to a second client | Missing | Depends on Slices 3 and 8. |
 | Server | Soul collection credits the killing player on the server | Missing | Depends on Slice 7. |
 | Server | Common config applies on a dedicated test server | Missing | Depends on Slice 10. |
 | Client | Tints and renderers draw on a client that joins late | Missing | Depends on Slices 1 and 3. |
