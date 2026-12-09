@@ -40,5 +40,10 @@
   "tooltip.mysticalagriculture.mystical_fertilizer": "Instantly grows a crop or sapling.",
   "tooltip.cucumber.uses_left": "%s Uses Left",
   "tooltip.cucumber.one_use_left": "1 Use Left",
-  "tooltip.cucumber.unlimited_uses": "Unlimited Uses"
+  "tooltip.cucumber.unlimited_uses": "Unlimited Uses",
+  "block.mysticalagriculture.infusion_pedestal": "Infusion Pedestal",
+  "block.mysticalagriculture.infusion_altar": "Infusion Altar",
+  "item.mysticalagriculture.prosperity_seed_base": "Prosperity Seed Base",
+  "item.mysticalagriculture.wand": "Wand",
+  "tooltip.mysticalagriculture.activate_with_redstone": "Activate with a Wand or Redstone signal."
 }

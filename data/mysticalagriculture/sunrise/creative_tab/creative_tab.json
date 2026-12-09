@@ -19,6 +19,8 @@
     "mysticalagriculture:soulium_ore",
     "mysticalagriculture:soulstone",
     "mysticalagriculture:soulstone_cobble",
+    "mysticalagriculture:infusion_pedestal",
+    "mysticalagriculture:infusion_altar",
     "mysticalagriculture:prosperity_shard",
     "mysticalagriculture:inferium_essence",
     "mysticalagriculture:prosperity_ingot",
@@ -30,11 +32,13 @@
     "mysticalagriculture:prosperity_gemstone",
     "mysticalagriculture:inferium_gemstone",
     "mysticalagriculture:soulium_gemstone",
+    "mysticalagriculture:prosperity_seed_base",
     "mysticalagriculture:soulium_dust",
     "mysticalagriculture:infusion_crystal",
     "mysticalagriculture:master_infusion_crystal",
     "mysticalagriculture:fertilized_essence",
     "mysticalagriculture:mystical_fertilizer",
+    "mysticalagriculture:wand",
     "mysticalagriculture:inferium_seeds"
   ]
 }
