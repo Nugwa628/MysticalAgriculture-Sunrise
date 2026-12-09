@@ -2,15 +2,6 @@
   "type": "mysticalagriculture:soulstone",
   "discard_chance_on_air_exposure": 0.0,
   "size": 64,
-  "targets": [
-    {
-      "state": {
-        "Name": "mysticalagriculture:soulstone"
-      },
-      "target": {
-        "predicate_type": "minecraft:block_match",
-        "block": "minecraft:netherrack"
-      }
-    }
-  ]
+  "target": "minecraft:netherrack",
+  "state": "mysticalagriculture:soulstone"
 }

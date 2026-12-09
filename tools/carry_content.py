@@ -625,16 +625,13 @@ def _ore_feature(material: str) -> dict:
     }
 
 
+# Sunrise feature configs are flat records of scalars (sunrise-mod-api parts/features.rs:236-257): upstream's one block_match target, flattened.
 SOULSTONE_FEATURE = {
     "type": _id("soulstone"),
     "discard_chance_on_air_exposure": 0.0,
     "size": 64,
-    "targets": [
-        {
-            "state": {"Name": _id("soulstone")},
-            "target": {"predicate_type": "minecraft:block_match", "block": "minecraft:netherrack"},
-        }
-    ],
+    "target": "minecraft:netherrack",
+    "state": _id("soulstone"),
 }
 
 
