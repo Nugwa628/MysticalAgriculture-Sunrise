@@ -198,6 +198,8 @@ NUGGETS = [f"{m}_nugget" for m in MATERIALS]
 GEMSTONES = [f"{m}_gemstone" for m in MATERIALS]
 PLAIN_ITEMS = ["prosperity_shard", *NUGGETS, *GEMSTONES, "soulium_dust"]
 CRYSTALS = ["infusion_crystal", "master_infusion_crystal"]
+# Tier 6 crops of Mystical Agradditions; the fertilizers step aside on them (an unregistered id is dropped).
+ADDON_CROPS = ["awakened_draconium", "dragon_egg", "gaia_spirit", "nether_star", "neutronium", "nitro_crystal"]
 FERTILIZERS = ["fertilized_essence", "mystical_fertilizer"]
 ITEMS_2 = [*PLAIN_ITEMS, "soulium_ingot", *FERTILIZERS, *CRYSTALS]
 
@@ -561,6 +563,9 @@ def _tags() -> dict[str, dict]:
     tags["minecraft/tags/item/enchantable/durability"] = _tag([_id("infusion_crystal")])
 
     tags["mysticalagriculture/tags/block/crops"] = _tag([_id("inferium_crop")])
+    tags["mysticalagriculture/tags/block/addon_crops"] = _tag(
+        [f"mysticalagradditions:{c}_crop" for c in ADDON_CROPS]
+    )
     tags["mysticalagriculture/tags/item/infusion_crystals"] = _tag([_id(c) for c in CRYSTALS])
     tags["mysticalagriculture/tags/item/inferium_tool_materials"] = _tag([_id("inferium_ingot")])
     tags["mysticalagriculture/tags/item/repairs_inferium_armor"] = _tag([_id("inferium_ingot")])

@@ -543,6 +543,36 @@ mod tests {
     }
 
     #[test]
+    fn the_upstream_insanium_till_recipe_decodes_with_foreign_ids_and_no_count() {
+        let text = r##"{
+  "type": "mysticalagriculture:farmland_till",
+  "group": "mysticalagriculture:farmland_till",
+  "ingredients": [
+    "#minecraft:hoes",
+    "mysticalagradditions:insanium_essence",
+    "minecraft:dirt"
+  ],
+  "result": {
+    "id": "mysticalagradditions:insanium_farmland"
+  }
+}"##;
+        let recipe = TillRecipe::decode(text).unwrap();
+        assert_eq!(
+            recipe,
+            TillRecipe {
+                group: Some("mysticalagriculture:farmland_till".into()),
+                ingredients: vec![
+                    vec![Choice::Tag("minecraft:hoes".into())],
+                    vec![Choice::Item("mysticalagradditions:insanium_essence".into())],
+                    vec![Choice::Item("minecraft:dirt".into())],
+                ],
+                result: "mysticalagradditions:insanium_farmland".into(),
+                count: 1,
+            }
+        );
+    }
+
+    #[test]
     fn write_gives_back_what_decode_reads() {
         for json in [
             upstream(&["#minecraft:hoes", "minecraft:dirt"], "minecraft:farmland"),

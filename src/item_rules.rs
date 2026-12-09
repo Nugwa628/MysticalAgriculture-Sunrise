@@ -42,6 +42,8 @@ pub(crate) enum Target<'a> {
     VanillaCrop { id: &'a str, age: u8, max: u8 },
     /// A block in `#minecraft:saplings`.
     Sapling,
+    /// A block in `#mysticalagriculture:addon_crops`: another mod's crop, which answers the fertilizer itself.
+    Addon,
     /// Any other block.
     Other,
 }
@@ -88,6 +90,7 @@ pub(crate) fn plan<'a>(
     draw: impl FnOnce() -> f64,
 ) -> Action {
     match (fertilizer, target) {
+        (_, Target::Addon) => Action::Pass,
         (_, Target::ModCrop { age, max }) if age >= max => Action::Pass,
         (Fertilizer::Essence, Target::ModCrop { age, max }) => {
             Action::SetAge(fertilize(age, max, growth_roll(draw())))
@@ -273,6 +276,13 @@ mod tests {
             plan(Fertilizer::Essence, Target::Sapling, no_draw),
             Action::BoneMeal
         );
+    }
+
+    #[test]
+    fn an_addon_crop_is_left_to_its_owner_by_both_fertilizers_without_a_draw() {
+        for fertilizer in [Fertilizer::Essence, Fertilizer::Mystical] {
+            assert_eq!(plan(fertilizer, Target::Addon, no_draw), Action::Pass);
+        }
     }
 
     #[test]

@@ -16,6 +16,7 @@ const MYSTICAL_FERTILIZER: &str = "mysticalagriculture:mystical_fertilizer";
 const INFUSION_CRYSTAL: &str = "mysticalagriculture:infusion_crystal";
 const MASTER_INFUSION_CRYSTAL: &str = "mysticalagriculture:master_infusion_crystal";
 const MOD_CROPS: &str = "mysticalagriculture:crops";
+const ADDON_CROPS: &str = "mysticalagriculture:addon_crops";
 const UNBREAKING: &str = "minecraft:unbreaking";
 
 /// `setBlock(…, 2)`, as `CropBlock.growCrops` and the mystical fertilizer write.
@@ -24,6 +25,7 @@ const CLIENTS: BlockUpdateFlags = BlockUpdateFlags::from_bits_retain(2);
 /// The tags and blocks the fertilizers classify a target by, resolved once in [`register`].
 struct Keys {
     mod_crops: TagKey<BlockKey>,
+    addon_crops: TagKey<BlockKey>,
     crops: TagKey<BlockKey>,
     saplings: TagKey<BlockKey>,
     not_crop_blocks: Vec<BlockKey>,
@@ -35,6 +37,7 @@ static KEYS: OnceLock<Keys> = OnceLock::new();
 pub(crate) fn register(r: &mut dyn Registrar) {
     let keys = Keys {
         mod_crops: r.tag_key(MOD_CROPS).typed(),
+        addon_crops: r.tag_key(ADDON_CROPS).typed(),
         crops: r.tag_key("minecraft:crops").typed(),
         saplings: r.tag_key("minecraft:saplings").typed(),
         not_crop_blocks: item_rules::NOT_CROP_BLOCKS
@@ -152,7 +155,9 @@ fn decide(
         Some((age, item_rules::max_age(values.iter().map(String::as_str))?))
     };
     let block = state.block();
-    let target = if in_tag(keys.mod_crops) {
+    let target = if in_tag(keys.addon_crops) {
+        Target::Addon
+    } else if in_tag(keys.mod_crops) {
         crop().map_or(Target::Other, |(age, max)| Target::ModCrop { age, max })
     } else if in_tag(keys.crops) && !keys.not_crop_blocks.contains(&block) {
         match (states.name(block).ok(), crop()) {
@@ -343,6 +348,7 @@ mod tests {
             INFUSION_CRYSTAL,
             MASTER_INFUSION_CRYSTAL,
             MOD_CROPS,
+            ADDON_CROPS,
         ] {
             assert!(id.starts_with(&format!("{}:", seam::NAMESPACE)), "{id}");
         }
