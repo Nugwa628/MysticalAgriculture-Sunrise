@@ -312,6 +312,46 @@ mod tests {
     }
 
     #[test]
+    fn the_new_tiers_convert_across_tiers_both_ways() {
+        let conversion = |to_tier, pop_old_essence_roll| {
+            Some(Conversion {
+                to_tier,
+                pop_old_essence_roll,
+            })
+        };
+        assert_eq!(convert(2, Soil::Farmland), conversion(2, None));
+        assert_eq!(
+            convert(2, Soil::Essence { tier: 1 }),
+            conversion(2, Some(1))
+        );
+        assert_eq!(
+            convert(1, Soil::Essence { tier: 3 }),
+            conversion(1, Some(3))
+        );
+        assert_eq!(
+            convert(3, Soil::Essence { tier: 2 }),
+            conversion(3, Some(2))
+        );
+        assert_eq!(convert(3, Soil::Essence { tier: 3 }), None);
+    }
+
+    #[test]
+    fn the_shipped_farmlands_name_their_tiers() {
+        let tiers: Vec<Soil> = [
+            "mysticalagriculture:inferium_farmland",
+            "mysticalagriculture:prudentium_farmland",
+            "mysticalagriculture:tertium_farmland",
+        ]
+        .map(Soil::from_block)
+        .into();
+        let expected: Vec<Soil> = seam::shipped_tiers()
+            .map(|tier| Soil::Essence { tier: tier.level })
+            .collect();
+        assert_eq!(tiers, expected);
+        assert_eq!(expected.len(), 3);
+    }
+
+    #[test]
     fn the_old_essence_pops_on_a_quarter_of_rolls() {
         assert!(pops_old_essence(0.0));
         assert!(pops_old_essence(0.249_999));

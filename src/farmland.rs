@@ -32,23 +32,19 @@ struct Keys {
 
 static KEYS: OnceLock<Keys> = OnceLock::new();
 
-/// Attach the farmland's tick, the essence's conversion and the till kind.
+/// Attach each shipped tier's farmland tick and essence conversion, and the till kind.
 pub(crate) fn register(r: &mut dyn Registrar) {
-    let inferium = seam::TIERS[0];
     let keys = Keys {
         water: r.tag_key("minecraft:water").typed(),
         hoes: r.tag_key("minecraft:hoes").typed(),
     };
     let _ = KEYS.set(keys);
-    let farmland = r.block_key(inferium.farmland);
-    r.block_part(farmland, Farmland);
-    let essence = r.item_key(seam::INFERIUM_ESSENCE);
-    r.item_part(
-        essence,
-        Essence {
-            tier: inferium.level,
-        },
-    );
+    for tier in seam::shipped_tiers() {
+        let farmland = r.block_key(tier.farmland);
+        r.block_part(farmland, Farmland);
+        let essence = r.item_key(tier.essence);
+        r.item_part(essence, Essence { tier: tier.level });
+    }
     r.register_crafting_recipe_serializer(TILL, FarmlandTill);
 }
 
@@ -230,7 +226,7 @@ fn converted_state(host: &dyn Host, farmland: &str, old: BlockState) -> Option<B
 
 /// The essence item of `tier`, when the game has it.
 fn essence_key(host: &dyn Host, tier: seam::Tier) -> Option<ItemKey> {
-    let id = Identifier::from_parts(seam::NAMESPACE, &format!("{}_essence", tier.name)).ok()?;
+    let id = Identifier::parse(tier.essence).ok()?;
     host.item_key(&id)
 }
 

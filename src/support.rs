@@ -206,6 +206,41 @@ mod tests {
     }
 
     #[test]
+    fn a_ripe_crop_on_prudentium_farmland_rolls_an_extra_essence_then_a_tenth_seed_chance() {
+        let farmland = "mysticalagriculture:prudentium_farmland";
+        assert_eq!(
+            stacks_with(runtime::MAX_AGE, farmland, &[0.49, 0.09]),
+            [(runtime::ESSENCE, 2), (runtime::SEEDS, 2)]
+        );
+        assert_eq!(
+            stacks_with(runtime::MAX_AGE, farmland, &[0.5, 0.1]),
+            [(runtime::ESSENCE, 1), (runtime::SEEDS, 1)]
+        );
+    }
+
+    #[test]
+    fn a_ripe_crop_on_tertium_farmland_leaves_two_essence_and_draws_only_the_seed_chance() {
+        let farmland = "mysticalagriculture:tertium_farmland";
+        let mut draws = 0;
+        let stacks = harvest_stacks(
+            runtime::ESSENCE,
+            runtime::SEEDS,
+            runtime::MAX_AGE,
+            Some(farmland),
+            || {
+                draws += 1;
+                0.09
+            },
+        );
+        assert_eq!(stacks, [(runtime::ESSENCE, 2), (runtime::SEEDS, 2)]);
+        assert_eq!(draws, 1);
+        assert_eq!(
+            stacks_with(runtime::MAX_AGE, farmland, &[0.1]),
+            [(runtime::ESSENCE, 2), (runtime::SEEDS, 1)]
+        );
+    }
+
+    #[test]
     fn an_unreadable_ground_counts_as_plain() {
         assert_eq!(
             harvest_stacks(
