@@ -1,0 +1,221 @@
+== mysticalagriculture in game: suite ingame-ma-3, commit f8df7e5, Sunrise 814d486, 2026-12-09T10:49Z
+== world mysticalagriculture-ingame-ma-3 in ~/code/mysticalagriculture-sunrise/.worktrees/ma-3-run/target/ingame/ingame-ma-3, socket /run/user/1000/mysticalagriculture-ingame-ma-3-456105388.sock, with: nothing, modes: SELFTEST
+== bind: blocks and items (z 30)
+PASS 3B1 mysticalagriculture:infusion_altar reads back (=mysticalagriculture:infusion_altar)
+PASS 3B2 mysticalagriculture:infusion_pedestal reads back (=mysticalagriculture:infusion_pedestal)
+PASS 3B1 control: setblock of mysticalagriculture:not_a_block is refused and the block stays air
+PASS 3I1 give wand 2 fills two slots of one (=1 1)
+PASS 3I2 give prosperity_seed_base 5 (=5)
+== tags
+PASS 3T1 mysticalagriculture:infusion_altar is in #minecraft:mineable/pickaxe (=1)
+PASS 3T1 mysticalagriculture:infusion_pedestal is in #minecraft:mineable/pickaxe (=1)
+PASS 3T1 control: dirt is not in #minecraft:mineable/pickaxe (=0)
+== shapes (a spectator looking straight down)
+PASS 3B1 the altar's top at its centre is 14/16 (=0.8750)
+PASS 3B1 the altar's 8-pixel base at its south edge (x+0.5, z+0.985) (=0.5000)
+PASS 3B2 the pedestal's top at its centre is 14/16 (=0.8750)
+PASS 3B2 the pedestal's rim at (x+0.25, z+0.25) is 16/16 (=1.0000)
+PASS 3B1 control: stone's top is 16/16 (=1.0000)
+== break (x 10, z 34, survival)
+  break 10 100 34: {"block":"minecraft:air","block_before":"mysticalagriculture:infusion_altar","drops":{"mysticalagriculture:infusion_altar":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+PASS 3B1 a diamond pickaxe breaks infusion_altar (=yes)
+PASS 3B1 a diamond pickaxe on infusion_altar drops it x1 (=1)
+  break 10 100 34: {"block":"minecraft:air","block_before":"mysticalagriculture:infusion_altar","drops":{},"held":null,"items_left_on_ground":0,"ok":true,"on_ground":[],"picked_up":{},"pos":[10,100,34],"ticks":1006}
+PASS 3B1 a bare hand on infusion_altar (needs a tool) drops nothing (=0)
+  break 10 100 34: {"block":"minecraft:air","block_before":"mysticalagriculture:infusion_pedestal","drops":{"mysticalagriculture:infusion_pedestal":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1
+PASS 3B2 a diamond pickaxe breaks infusion_pedestal (=yes)
+PASS 3B2 a diamond pickaxe on infusion_pedestal drops it x1 (=1)
+  break 10 100 34: {"block":"minecraft:air","block_before":"mysticalagriculture:infusion_pedestal","drops":{},"held":null,"items_left_on_ground":0,"ok":true,"on_ground":[],"picked_up":{},"pos":[10,100,34],"ticks":1006}
+PASS 3B2 a bare hand on infusion_pedestal (needs a tool) drops nothing (=0)
+== pedestal clicks (pedestal at 30 8, survival)
+FAIL 3X1 dirt x3 used on an empty pedestal puts one on it [SELFTEST=1]: got [minecraft:dirt x1], want [empty]
+PASS 3X1 the hand keeps 2 (=2)
+PASS 3X1 a second use takes it off the pedestal (=empty)
+PASS 3X1 the dirt comes to the player (inventory + ground within 3) (=1)
+PASS 3X1 an empty hand on an empty pedestal leaves it empty (=empty)
+PASS 3X1 control: dirt used on stone places a dirt block (vanilla use, no slot) (=minecraft:dirt)
+SKIP 3K5 entity.item.pickup once on a pedestal insert: no sound probe: sunrise-ctl at the pin reports no heard sounds
+== altar clicks (altar at 36 8, survival)
+PASS 3X2 the seed base goes into the empty input (=mysticalagriculture:prosperity_seed_base x1)
+PASS 3X2 the hand keeps 1 seed base (=1)
+PASS 3X2 dirt on a full input takes the input out, not in (=empty)
+PASS 3X2 the seed base comes to the player (=1)
+PASS 3X2 the dirt stays in the hand (=3)
+PASS 3X2 with the output full, a click takes the output first (=empty)
+PASS 3X2 the diamond comes to the player (=1)
+PASS 3X2 the input stays empty (no insert on the same click) (=empty)
+FAIL 3X2 the wand on a full input passes: the input stays [SELFTEST=1]: got [mysticalagriculture:prosperity_seed_base x1], want [empty]
+PASS 3I1 the wand is not spent (=1)
+== comparators (pedestal 30 14, altar 36 14; comparators east, facing west)
+FAIL 3X9 a comparator reads 15 from a pedestal with one item [SELFTEST=1]: got [15], want [0]
+PASS 3X9 a comparator reads 15 from an altar with an input (=15)
+PASS 3X9 a comparator reads 15 from an altar with only an output (=15)
+PASS 3X9 an empty pedestal reads 0 (=0)
+PASS 3X9 an empty altar reads 0 (=0)
+== hoppers (pedestal 30 20, altar 36 20)
+PASS 3X10 a hopper above a pedestal puts in one dirt (=minecraft:dirt x1)
+PASS 3X10 the hopper keeps 2 (=minecraft:dirt x2)
+PASS 3X10 a hopper under a pedestal takes its item out (=empty minecraft:dirt x1)
+FAIL 3X10 a hopper above an altar with a full output puts nothing in [SELFTEST=1]: got [empty], want [minecraft:dirt x1]
+PASS 3X10 with the output empty the hopper fills the input (=minecraft:dirt x1)
+PASS 3X10 a hopper under an altar pulls the output (=empty minecraft:diamond x1)
+PASS 3X10 the hopper under the altar leaves the input (=minecraft:dirt x1)
+== drops (z 26, creative, setblock destroy)
+PASS 3X8 a broken altar drops altar, input and output (1 1 1) (=1 1 1)
+PASS 3X8 a broken pedestal drops pedestal and dirt (1 1) (=1 1)
+PASS 3X8 control: an empty pedestal drops only itself (=1 0)
+== recipes (crafting table at 40 100 36)
+PASS 3R1 infusion_altar makes mysticalagriculture:infusion_altar x1 (=mysticalagriculture:infusion_altar x1)
+PASS 3R1 infusion_altar: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 3R1 control: infusion_altar with a stick for its first ingredient makes nothing (=empty)
+PASS 3R1 infusion_pedestal makes mysticalagriculture:infusion_pedestal x1 (=mysticalagriculture:infusion_pedestal x1)
+PASS 3R1 infusion_pedestal: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 3R1 control: infusion_pedestal with a stick for its first ingredient makes nothing (=empty)
+PASS 3R2 wand makes mysticalagriculture:wand x1 (=mysticalagriculture:wand x1)
+PASS 3R2 wand: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 3R2 control: wand with a stick for its first ingredient makes nothing (=empty)
+PASS 3R3 prosperity_seed_base makes mysticalagriculture:prosperity_seed_base x1 (=mysticalagriculture:prosperity_seed_base x1)
+PASS 3R3 prosperity_seed_base: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 3R3 control: prosperity_seed_base with a stick for its first ingredient makes nothing (=empty)
+PASS 3R5 tools/seed_recipes.py --self-test
+== the ma3probe world pack
+== rings A (0 0), B (20 0), U (46 24)
+== recipe load
+PASS 3R4 the log names ma3probe:empty (no ingredients) as skipped (=1, want 1..99)
+PASS 3R4 the log names ma3probe:nine (9 ingredients) as skipped (=1, want 1..99)
+PASS 3R4 control: the log names no valid probe as skipped (=0)
+PASS 3R4 the skipped 0-ingredient recipe never crafts (feather, empty ring, powered) (=empty)
+== seedlike craft (ring A)
+PASS 3X5 unpowered for 120 ticks: no output (=empty)
+FAIL 3X3 unpowered: progress stays 0 [SELFTEST=1]: got 0, want 1..100000
+PASS 3X4 the full seedlike ring matches while unpowered (recipe_id) (="ma3probe:seedlike")
+PASS 3X3 powered 95 ticks: progress 90..99 (=98, want 90..99)
+PASS 3X5 before 100 active ticks: no output yet (=empty)
+FAIL 3X5 100 active ticks: the output is the result [SELFTEST=1]: got [minecraft:diamond x1], want [empty]
+PASS 3R5 the seed-infusion shape (seed base + [dirt, essence] x4) crafts through the altar (=minecraft:diamond x1)
+PASS 3X5 the altar input is consumed (=empty)
+PASS 3X5 all eight pedestals are emptied (=- - - - - - - -)
+PASS 3X3 progress is 0 after the craft (=0)
+PASS 3X3 the craft clears the latch (active 0) (=0)
+PASS 3X3 with the redstone gone and the latch cleared, a refilled ring does not craft (=empty)
+== latch and controls (ring B)
+PASS 3X4 control: stone in place of one dirt, powered 120 ticks: no craft (=empty)
+PASS 3X3 control: no match clears the latch each tick (active 0) (=0)
+PASS 3X3 a 2-tick redstone pulse latches: crafted 105 ticks later (=minecraft:diamond x1)
+== wand (ring A)
+PASS 3X3 control: the wand used on stone activates nothing (progress 0) (=0)
+PASS 3X3 the wand on a loaded altar activates it: crafted 105 ticks later (=minecraft:diamond x1)
+PASS 3I1 the wand is not spent by activating (=1)
+== count and order (ring A)
+PASS 3X4 the 8 ingredients in a shuffled pedestal order craft (=minecraft:diamond x1)
+FAIL 3X4 seven of the eight filled, powered 120 ticks: no craft [SELFTEST=1]: got [empty], want [minecraft:diamond x1]
+PASS 3X4 the input stays when nothing matches (=mysticalagriculture:prosperity_seed_base x1)
+PASS 3X4 the pedestal at (2,0,2) broken: the other 7 do not craft (=empty)
+PASS 3X4 logs probe: stick + oak log + stone craft paper (=minecraft:paper x1)
+PASS 3X4 logs probe: a birch log matches #minecraft:logs, in either pedestal order (=minecraft:paper x1)
+== border pedestal chunk (ring U at 46 24; pedestals at x 48-49 are in chunk 3 1)
+  execute if loaded: pedestal chunk 3 1 = 0, altar chunk 2 1 = 1
+PASS 3X4 pedestals in a neighbour chunk that is loaded but not entity-ticking still count (Level.isLoaded): the ring crafts (=minecraft:diamond x1)
+SKIP 3X4 a pedestal offset in an unloaded chunk stops the craft: cannot arrange: a ticking altar keeps every chunk within 3 blocks loaded
+== remainder (ring A, bucket probe)
+PASS 3X5 bucket probe: bone + water bucket craft paper (=minecraft:paper x1)
+FAIL 3X5 the water bucket's pedestal keeps its remainder, an empty bucket [SELFTEST=1]: got [minecraft:bucket x1], want [empty]
+== transfer_components (ring A)
+PASS 3X6 iron sword + diamond craft a diamond sword (=minecraft:diamond_sword x1)
+FAIL 3X6 the result carries the input's damage [SELFTEST=1]: got [50], want [0]
+PASS 3X6 the result carries the input's custom name
+PASS 3X6 control: the seedlike result (no transfer) has no custom name
+== hud (ring A loaded with seedlike, unpowered; a spectator above, looking down)
+  screenshot: tests/results/ma3-hud-altar-in.png
+  screenshot: tests/results/ma3-hud-altar-out.png
+  HUD box (altar) luminance: input in 129, out 103
+PASS 3K3 looking at a matched altar, the HUD result icon box right of the crosshair changes by more than 20 (=26, want 21..255)
+  screenshot: tests/results/ma3-hud-pedestal-in.png
+  screenshot: tests/results/ma3-hud-pedestal-out.png
+  HUD box (pedestal) luminance: input in 100, out 100
+PASS 3K3 control: looking at a pedestal, the same box changes by at most 20 (=0, want 0..20)
+== particles
+SKIP 3K4 item particles while crafting, smoke and happy-villager at completion: no particle probe: sunrise-ctl at the pin reports no particles
+== render: floating items (pedestal K at 60 30 against a black wall; the ghost ring G at 56 12 on a black floor)
+  screenshot: tests/results/ma3-pedestal-empty.png
+  screenshot: tests/results/ma3-pedestal-gold.png
+  pedestal box RGB: empty 5 6 9; gold block 143 123 36
+PASS 3K1 a gold block on the pedestal floats above it: R rises by more than 40 (=138, want 41..255)
+PASS 3K1 a gold block on the pedestal floats above it: G rises by more than 40 (=117, want 41..255)
+  screenshot: tests/results/ma3-altar-empty.png
+  screenshot: tests/results/ma3-altar-gold.png
+  altar box RGB: empty 64 53 55; gold block 143 121 34
+PASS 3K1 a gold block in the altar floats above it: R rises by more than 40 (=79, want 41..255)
+PASS 3K1 a gold block in the altar floats above it: G rises by more than 40 (=68, want 41..255)
+== render: ghost pedestals (the box at G's offset (3,0,0) = 59 12, seen from the east)
+  screenshot: tests/results/ma3-ghost-none.png
+  screenshot: tests/results/ma3-ghost-ghost.png
+  screenshot: tests/results/ma3-ghost-real.png
+  box luminance: no altar 12, altar alone (ghost) 55, real pedestal 66
+PASS 3K2 control: a real pedestal at the offset changes the box by more than 25 (=54, want 26..255)
+FAIL 3K2 an altar alone draws a ghost at the empty offset (box changes by more than 25) [SELFTEST=1]: got 43, want 0..25
+PASS 3K2 the ghost is translucent: (ghost - none) / (real - none) is 20..80 percent (=79, want 20..80)
+== persist: ring P at 0 200, off the forceloaded platform, unloaded mid-craft before the save
+PASS 3X7 mid-craft when the ring was left: progress 40..60 (=44, want 40..60)
+== phase 2: the same world relaunched
+  ring P after the relaunch: progress 49, active 1, input mysticalagriculture:prosperity_seed_base x1
+FAIL 3X7 progress survives the save and relaunch (at least the 44 it was left at) [SELFTEST=1]: got 49, want 0..0
+PASS 3X7 the latch survives (active 1, no redstone) (=1)
+PASS 3X7 the altar input survives (=mysticalagriculture:prosperity_seed_base x1)
+PASS 3X7 the pedestal items survive (=minecraft:dirt mysticalagriculture:inferium_essence minecraft:dirt mysticalagriculture:inferium_essence minecraft:dirt mysticalagriculture:inferium_essence minecraft:dirt mysticalagriculture:inferium_essence)
+PASS 3X7 the resumed craft completes (=minecraft:diamond x1)
+== render after the relaunch (3K6)
+  screenshot: tests/results/ma3-pedestal-gold-relog.png
+  pedestal box RGB after the relaunch: 153 131 38
+PASS 3K6 the pedestal's gold block renders after a relog (R rises by more than 40) (=148, want 41..255)
+  screenshot: tests/results/ma3-ghost-relog.png
+PASS 3K6 the ghost renders after a relog (box changes by more than 25) (=43, want 26..255)
+== creative tab and the altar tooltip
+  the mysticalagriculture tab is at 182,70 on page 2
+PASS 3N1 control: the Building Blocks tab (first item minecraft:oak_log) is found (=yes)
+FAIL 3N1 a creative tab lists this mod's items [SELFTEST=1]: got [found], want [absent]
+PASS 3N1 the tab lists the 38 ids in the 9.0.12 order (=mysticalagriculture:prosperity_block mysticalagriculture:inferium_block mysticalagriculture:soulium_block mysticalagriculture:prosperity_ingot_block mysticalagriculture:inferium_ingot_block mysticalagriculture:soulium_ingot_block mysticalagriculture:prosperity_gemstone_block mysticalagriculture:inferium_gemstone_block mysticalagriculture:soulium_gemstone_block mysticalagriculture:inferium_farmland mysticalagriculture:prosperity_ore mysticalagriculture:deepslate_prosperity_ore mysticalagriculture:inferium_ore mysticalagriculture:deepslate_inferium_ore mysticalagriculture:soulium_ore mysticalagriculture:soulstone mysticalagriculture:soulstone_cobble mysticalagriculture:infusion_pedestal mysticalagriculture:infusion_altar mysticalagriculture:prosperity_shard mysticalagriculture:inferium_essence mysticalagriculture:prosperity_ingot mysticalagriculture:inferium_ingot mysticalagriculture:soulium_ingot mysticalagriculture:prosperity_nugget mysticalagriculture:inferium_nugget mysticalagriculture:soulium_nugget mysticalagriculture:prosperity_gemstone mysticalagriculture:inferium_gemstone mysticalagriculture:soulium_gemstone mysticalagriculture:prosperity_seed_base mysticalagriculture:soulium_dust mysticalagriculture:infusion_crystal mysticalagriculture:master_infusion_crystal mysticalagriculture:fertilized_essence mysticalagriculture:mystical_fertilizer mysticalagriculture:wand mysticalagriculture:inferium_seeds)
+SKIP 3I3 the hovered altar shows "Activate with a Wand or Redstone signal.": no tooltip readout: neither ui nor narration carries the hovered slot's tooltip
+== English names
+PASS 3A2 give mysticalagriculture:infusion_altar names it "Infusion Altar"
+PASS 3A2 give mysticalagriculture:infusion_pedestal names it "Infusion Pedestal"
+PASS 3A2 give mysticalagriculture:wand names it "Wand"
+PASS 3A2 give mysticalagriculture:prosperity_seed_base names it "Prosperity Seed Base"
+PASS 3A2 control: give minecraft:stick names it "Stick"
+PASS 3A2 the tooltip key reads "Activate with a Wand or Redstone signal."
+== assets (game log scan after quit, both launches)
+PASS 3A1 control: the game log names the mod as started (=2, want 1..99)
+PASS 3A1 no missing model, texture or blockstate line names the mod (=0)
+== rows (## Slice 3:)
+ROW 3B1    ok       pass=8 fail=0 skip=0
+ROW 3B2    ok       pass=6 fail=0 skip=0
+ROW 3I1    ok       pass=3 fail=0 skip=0
+ROW 3I2    ok       pass=1 fail=0 skip=0
+ROW 3I3    skipped  pass=0 fail=0 skip=1
+ROW 3R1    ok       pass=6 fail=0 skip=0
+ROW 3R2    ok       pass=3 fail=0 skip=0
+ROW 3R3    ok       pass=3 fail=0 skip=0
+ROW 3R4    ok       pass=4 fail=0 skip=0
+ROW 3R5    ok       pass=2 fail=0 skip=0
+ROW 3X1    FAIL     pass=5 fail=1 skip=0
+ROW 3X2    FAIL     pass=8 fail=1 skip=0
+ROW 3X3    FAIL     pass=8 fail=1 skip=0
+ROW 3X4    FAIL     pass=8 fail=1 skip=1
+ROW 3X5    FAIL     pass=5 fail=2 skip=0
+ROW 3X6    FAIL     pass=3 fail=1 skip=0
+ROW 3X7    FAIL     pass=5 fail=1 skip=0
+ROW 3X8    ok       pass=3 fail=0 skip=0
+ROW 3X9    FAIL     pass=4 fail=1 skip=0
+ROW 3X10   FAIL     pass=6 fail=1 skip=0
+ROW 3K1    ok       pass=4 fail=0 skip=0
+ROW 3K2    FAIL     pass=2 fail=1 skip=0
+ROW 3K3    ok       pass=2 fail=0 skip=0
+ROW 3K4    skipped  pass=0 fail=0 skip=1
+ROW 3K5    skipped  pass=0 fail=0 skip=1
+ROW 3K6    ok       pass=2 fail=0 skip=0
+ROW 3N1    FAIL     pass=2 fail=1 skip=0
+ROW 3T1    ok       pass=3 fail=0 skip=0
+ROW 3A1    ok       pass=2 fail=0 skip=0
+ROW 3A2    ok       pass=6 fail=0 skip=0
+INJECT SELFTEST=1 armed=12 failed=12
+RESULT pass=114 fail=12 skip=4
