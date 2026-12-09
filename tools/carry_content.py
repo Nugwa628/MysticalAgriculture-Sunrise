@@ -23,6 +23,10 @@ Base from the same 9.0.12 commit: verbatim blockstates, models, item definitions
 textures pinned by SHA-256, plus declarations (with the exact outline shapes),
 loot tables, recipes, the pickaxe tag entries, lang and the four creative-tab slots.
 
+MA-4 adds tiers 2 and 3 (prudentium, tertium): their essence, ingot, nugget and gemstone items,
+their storage blocks and farmlands, the 30 crafting recipes, loot tables, tags, lang and the
+creative-tab slots, from the same 9.0.12 commit and in the same way as MA-2.
+
 Run: python3 tools/carry_content.py [--jar PATH] [--upstream DIR] [--check]
   --jar PATH       the ATM10 jar for the MA-1 verbatim files.
   --upstream DIR   a checkout of BlakeBr0/MysticalAgriculture at UPSTREAM_COMMIT
@@ -309,23 +313,90 @@ LANG_3 = {
     "tooltip.mysticalagriculture.activate_with_redstone": "Activate with a Wand or Redstone signal.",
 }
 
+# ---------------------------------------------------------------------------
+# MA-4: tiers 2 and 3 (prudentium, tertium); docs/slices/ma-4.md.
+# ---------------------------------------------------------------------------
 
-# Creative tab order (§2.7): upstream order, ids that exist at this slice only.
+TIERS_4 = ("prudentium", "tertium")
+# CropTier.getEssenceItem of the tier below, as the tier-up and uncraft recipes name it.
+LOWER_TIER = {"prudentium": "inferium", "tertium": "prudentium"}
+# CropTier colours with full alpha, as signed ints (0xFF008C23, 0xFFB74900); ModCorePlugin.java:43-44.
+TIER_TINT = {"prudentium": 0xFF008C23 - (1 << 32), "tertium": 0xFFB74900 - (1 << 32)}
+
+RAW_BLOCKS_4 = [f"{t}_block" for t in TIERS_4]
+INGOT_BLOCKS_4 = [f"{t}_ingot_block" for t in TIERS_4]
+GEM_BLOCKS_4 = [f"{t}_gemstone_block" for t in TIERS_4]
+STORAGE_BLOCKS_4 = RAW_BLOCKS_4 + INGOT_BLOCKS_4 + GEM_BLOCKS_4
+FARMLANDS_4 = [f"{t}_farmland" for t in TIERS_4]
+ESSENCES_4 = [f"{t}_essence" for t in TIERS_4]
+INGOTS_4 = [f"{t}_ingot" for t in TIERS_4]
+NUGGETS_4 = [f"{t}_nugget" for t in TIERS_4]
+GEMSTONES_4 = [f"{t}_gemstone" for t in TIERS_4]
+ITEMS_4 = [*ESSENCES_4, *INGOTS_4, *NUGGETS_4, *GEMSTONES_4]
+
+BLOCK_DECLS_4: dict[str, dict] = {}
+for _block in RAW_BLOCKS_4:
+    BLOCK_DECLS_4[_block] = {
+        "template": "minecraft:stone",
+        "properties": {"hardness": 4.0, "explosion_resistance": 6.0},
+    }
+for _block in INGOT_BLOCKS_4 + GEM_BLOCKS_4:
+    BLOCK_DECLS_4[_block] = {"template": "minecraft:iron_block"}
+for _block in FARMLANDS_4:
+    BLOCK_DECLS_4[_block] = {"template": "minecraft:farmland"}
+
+ITEM_DECLS_4: dict[str, dict] = {item: {"template": "minecraft:iron_nugget"} for item in ITEMS_4}
+for _item in INGOTS_4:
+    ITEM_DECLS_4[_item] = {"template": "minecraft:iron_ingot"}
+
+LANG_4: dict[str, str] = {}
+for _t in TIERS_4:
+    _name = _t.capitalize()
+    LANG_4[f"block.{MOD}.{_t}_block"] = f"{_name} Block"
+    LANG_4[f"block.{MOD}.{_t}_ingot_block"] = f"{_name} Ingot Block"
+    LANG_4[f"block.{MOD}.{_t}_gemstone_block"] = f"{_name} Gemstone Block"
+    LANG_4[f"block.{MOD}.{_t}_farmland"] = f"{_name} Farmland"
+    for _kind in ("essence", "ingot", "nugget", "gemstone"):
+        LANG_4[f"item.{MOD}.{_t}_{_kind}"] = f"{_name} {_kind.capitalize()}"
+# CropTier.getDisplayName keys (en_us.json:355-357); tier 1's was missing (finding F1).
+for _level in (1, 2, 3):
+    LANG_4[f"cropTier.{MOD}.{_level}"] = str(_level)
+
+
+# Creative tab order (§2.7, §4.4): upstream order, ids that exist at this slice only; each tier family sits after its inferium entry.
 CREATIVE_TAB_ITEMS = [
-    *RAW_BLOCKS,
-    *INGOT_BLOCKS,
-    *GEM_BLOCKS,
+    "prosperity_block",
+    "inferium_block",
+    *RAW_BLOCKS_4,
+    "soulium_block",
+    "prosperity_ingot_block",
+    "inferium_ingot_block",
+    *INGOT_BLOCKS_4,
+    "soulium_ingot_block",
+    "prosperity_gemstone_block",
+    "inferium_gemstone_block",
+    *GEM_BLOCKS_4,
+    "soulium_gemstone_block",
     FARMLAND,
+    *FARMLANDS_4,
     *ORE_BLOCKS,
     *STONE_BLOCKS,
     *ALTAR_BLOCKS,
     "prosperity_shard",
     "inferium_essence",
+    *ESSENCES_4,
     "prosperity_ingot",
     "inferium_ingot",
+    *INGOTS_4,
     "soulium_ingot",
-    *NUGGETS,
-    *GEMSTONES,
+    "prosperity_nugget",
+    "inferium_nugget",
+    *NUGGETS_4,
+    "soulium_nugget",
+    "prosperity_gemstone",
+    "inferium_gemstone",
+    *GEMSTONES_4,
+    "soulium_gemstone",
     SEED_BASE,
     "soulium_dust",
     *CRYSTALS,
@@ -451,38 +522,40 @@ SOULSTONE_LOOT = {
     ],
 }
 
-FARMLAND_LOOT = {
-    "type": "minecraft:block",
-    "pools": [
-        {
-            "rolls": 1,
-            "entries": [
-                {
-                    "type": "minecraft:alternatives",
-                    "children": [
-                        {"type": "minecraft:item", "condition": SILK, "name": _id(FARMLAND)},
-                        {
-                            "type": "minecraft:item",
-                            "modifier": [{"type": "minecraft:explosion_decay"}],
-                            "name": "minecraft:dirt",
-                        },
-                    ],
-                }
-            ],
-        },
-        {
-            "rolls": 1,
-            "condition": {"type": "minecraft:inverted", "term": SILK},
-            "entries": [
-                {
-                    "type": "minecraft:item",
-                    "condition": {"type": "minecraft:random_chance", "chance": 0.25},
-                    "name": _id("inferium_essence"),
-                }
-            ],
-        },
-    ],
-}
+def _farmland_loot(farmland: str, essence: str) -> dict:
+    """InfusedFarmlandBlock's table: itself under silk touch, else dirt plus a 25% pop of its tier's essence."""
+    return {
+        "type": "minecraft:block",
+        "pools": [
+            {
+                "rolls": 1,
+                "entries": [
+                    {
+                        "type": "minecraft:alternatives",
+                        "children": [
+                            {"type": "minecraft:item", "condition": SILK, "name": _id(farmland)},
+                            {
+                                "type": "minecraft:item",
+                                "modifier": [{"type": "minecraft:explosion_decay"}],
+                                "name": "minecraft:dirt",
+                            },
+                        ],
+                    }
+                ],
+            },
+            {
+                "rolls": 1,
+                "condition": {"type": "minecraft:inverted", "term": SILK},
+                "entries": [
+                    {
+                        "type": "minecraft:item",
+                        "condition": {"type": "minecraft:random_chance", "chance": 0.25},
+                        "name": _id(essence),
+                    }
+                ],
+            },
+        ],
+    }
 
 
 def _loot_tables() -> dict[str, dict]:
@@ -497,10 +570,12 @@ def _loot_tables() -> dict[str, dict]:
         ),
         "soulium_ore": _ore_loot("soulium_ore", "soulium_dust", 1, 3, False),
         "soulstone": SOULSTONE_LOOT,
-        FARMLAND: FARMLAND_LOOT,
+        FARMLAND: _farmland_loot(FARMLAND, "inferium_essence"),
     }
-    for block in ["soulstone_cobble", *STORAGE_BLOCKS, *ALTAR_BLOCKS]:
+    for block in ["soulstone_cobble", *STORAGE_BLOCKS, *ALTAR_BLOCKS, *STORAGE_BLOCKS_4]:
         tables[block] = _self_loot(block)
+    for tier in TIERS_4:
+        tables[f"{tier}_farmland"] = _farmland_loot(f"{tier}_farmland", f"{tier}_essence")
     return tables
 
 
@@ -605,6 +680,7 @@ def _recipes() -> dict[str, dict]:
         "result": {"id": _id(FARMLAND), "count": 1},
     }
     r.update(_recipes_3())
+    r.update(_recipes_4())
     return r
 
 
@@ -629,6 +705,43 @@ def _recipes_3() -> dict[str, dict]:
     }
 
 
+def _recipes_4() -> dict[str, dict]:
+    """The 30 crafting recipes of prudentium and tertium (15 per tier), as upstream writes them."""
+    r: dict[str, dict] = {}
+    for t in TIERS_4:
+        lower = LOWER_TIER[t]
+        essence = _id(f"{t}_essence")
+        r[f"{t}_essence"] = _shaped(
+            [" # ", "#X#", " # "],
+            {"#": _id(f"{lower}_essence"), "X": "#mysticalagriculture:infusion_crystals"},
+            f"{t}_essence",
+        )
+        r[f"{t}_essence_uncraft"] = _shapeless([essence], f"{lower}_essence", 4)
+        r[f"{t}_block_combine"] = _shaped(
+            [" # ", "#X#", " # "],
+            {"#": _id(f"{lower}_block"), "X": _id("master_infusion_crystal")},
+            f"{t}_block",
+        )
+        r[f"{t}_block"] = _nine(f"{t}_essence", f"{t}_block")
+        r[f"{t}_block_uncraft"] = _uncraft(f"{t}_block", f"{t}_essence")
+        r[f"{t}_ingot"] = _shapeless([_id("prosperity_ingot"), essence, essence], f"{t}_ingot")
+        r[f"{t}_ingot_block"] = _nine(f"{t}_ingot", f"{t}_ingot_block")
+        r[f"{t}_ingot_block_uncraft"] = _uncraft(f"{t}_ingot_block", f"{t}_ingot")
+        r[f"{t}_ingot_recraft"] = _nine(f"{t}_nugget", f"{t}_ingot")
+        r[f"{t}_ingot_uncraft"] = _uncraft(f"{t}_ingot", f"{t}_nugget")
+        r[f"{t}_gemstone"] = _shapeless([_id("prosperity_gemstone"), essence, essence], f"{t}_gemstone")
+        r[f"{t}_gemstone_block"] = _nine(f"{t}_gemstone", f"{t}_gemstone_block")
+        r[f"{t}_gemstone_block_uncraft"] = _uncraft(f"{t}_gemstone_block", f"{t}_gemstone")
+        r[f"{t}_farmland"] = _shapeless([essence, "minecraft:farmland"], f"{t}_farmland", group=f"{MOD}:farmland")
+        r[f"{t}_farmland_till"] = {
+            "type": f"{MOD}:farmland_till",
+            "group": f"{MOD}:farmland_till",
+            "ingredients": ["#minecraft:hoes", essence, "minecraft:dirt"],
+            "result": {"id": _id(f"{t}_farmland"), "count": 1},
+        }
+    return r
+
+
 def _tag(values: list[str]) -> dict:
     return {"values": values}
 
@@ -639,20 +752,23 @@ def _tags() -> dict[str, dict]:
     ids = [_id(b) for b in ORE_BLOCKS]
 
     # minecraft: block tags.
-    pickaxe = [_id(b) for b in STORAGE_BLOCKS + ORE_BLOCKS + STONE_BLOCKS + ALTAR_BLOCKS]
+    farmlands = [FARMLAND, *FARMLANDS_4]
     tags["minecraft/tags/block/mineable/pickaxe"] = _tag(
-        [_id(b) for b in RAW_BLOCKS + INGOT_BLOCKS + GEM_BLOCKS + ORE_BLOCKS + STONE_BLOCKS + ALTAR_BLOCKS]
+        [
+            _id(b)
+            for b in RAW_BLOCKS + RAW_BLOCKS_4 + INGOT_BLOCKS + INGOT_BLOCKS_4 + GEM_BLOCKS + GEM_BLOCKS_4
+            + ORE_BLOCKS + STONE_BLOCKS + ALTAR_BLOCKS
+        ]
     )
-    assert sorted(pickaxe) == sorted(tags["minecraft/tags/block/mineable/pickaxe"]["values"])
-    tags["minecraft/tags/block/mineable/shovel"] = _tag([_id(FARMLAND)])
+    tags["minecraft/tags/block/mineable/shovel"] = _tag([_id(b) for b in farmlands])
     tags["minecraft/tags/block/needs_iron_tool"] = _tag(
-        [_id("prosperity_ore"), _id("deepslate_prosperity_ore"), *(_id(b) for b in GEM_BLOCKS)]
+        [_id("prosperity_ore"), _id("deepslate_prosperity_ore"), *(_id(b) for b in GEM_BLOCKS + GEM_BLOCKS_4)]
     )
     tags["minecraft/tags/block/needs_stone_tool"] = _tag(
-        [_id("inferium_ore"), _id("deepslate_inferium_ore"), *(_id(b) for b in INGOT_BLOCKS)]
+        [_id("inferium_ore"), _id("deepslate_inferium_ore"), *(_id(b) for b in INGOT_BLOCKS + INGOT_BLOCKS_4)]
     )
-    tags["minecraft/tags/block/supports_crops"] = _tag([_id(FARMLAND)])
-    tags["minecraft/tags/block/grows_crops"] = _tag([_id(FARMLAND)])
+    tags["minecraft/tags/block/supports_crops"] = _tag([_id(b) for b in farmlands])
+    tags["minecraft/tags/block/grows_crops"] = _tag([_id(b) for b in farmlands])
     tags["minecraft/tags/block/crops"] = _tag(["#mysticalagriculture:crops"])
     tags["minecraft/tags/item/enchantable/durability"] = _tag([_id("infusion_crystal")])
 
@@ -664,6 +780,9 @@ def _tags() -> dict[str, dict]:
     tags["mysticalagriculture/tags/item/inferium_tool_materials"] = _tag([_id("inferium_ingot")])
     tags["mysticalagriculture/tags/item/repairs_inferium_armor"] = _tag([_id("inferium_ingot")])
     tags["mysticalagriculture/tags/item/soulium_tool_materials"] = _tag([_id("soulium_ingot")])
+    for t in TIERS_4:
+        tags[f"mysticalagriculture/tags/item/{t}_tool_materials"] = _tag([_id(f"{t}_ingot")])
+        tags[f"mysticalagriculture/tags/item/repairs_{t}_armor"] = _tag([_id(f"{t}_ingot")])
 
     # c: tags shared by the block and item folders (a block item has its block's id).
     stone = [_id("prosperity_ore"), _id("inferium_ore")]
@@ -688,13 +807,16 @@ def _tags() -> dict[str, dict]:
             ("soulium_dust", "soulium_block"),
             ("soulium_ingot", "soulium_ingot_block"),
             ("soulium_gemstone", "soulium_gemstone_block"),
+            *((f"{t}_{kind}", f"{t}_block" if kind == "essence" else f"{t}_{kind}_block")
+              for t in TIERS_4 for kind in ("essence", "ingot", "gemstone")),
         ]
         tags[f"{base}/storage_blocks"] = _tag(sorted(f"#c:storage_blocks/{n}" for n, _ in names))
         for name, block in names:
             tags[f"{base}/storage_blocks/{name}"] = _tag([_id(block)])
     for group, suffix in (("gems", "gemstone"), ("ingots", "ingot"), ("nuggets", "nugget")):
-        tags[f"c/tags/item/{group}"] = _tag([f"#c:{group}/{m}" for m in MATERIALS])
-        for m in MATERIALS:
+        materials = [*MATERIALS, *TIERS_4]
+        tags[f"c/tags/item/{group}"] = _tag([f"#c:{group}/{m}" for m in materials])
+        for m in materials:
             tags[f"c/tags/item/{group}/{m}"] = _tag([_id(f"{m}_{suffix}")])
     tags["c/tags/item/fertilizers"] = _tag([_id(f) for f in FERTILIZERS])
     return tags
@@ -773,6 +895,16 @@ def _upstream_assets() -> list[str]:
             paths.append(f"{base}/models/block/{block}.json")
             if not block.startswith("deepslate_"):
                 paths.append(f"{base}/textures/block/{block}.png")
+    for block in STORAGE_BLOCKS_4:
+        paths += [
+            f"{base}/blockstates/{block}.json",
+            f"{base}/items/{block}.json",
+            f"{base}/models/block/{block}.json",
+            f"{base}/textures/block/{block}.png",
+        ]
+    paths += [f"{base}/blockstates/{block}.json" for block in FARMLANDS_4]
+    for item in ITEMS_4:
+        paths += [f"{base}/items/{item}.json", f"{base}/models/item/{item}.json", f"{base}/textures/item/{item}.png"]
     for block in ALTAR_BLOCKS:
         paths += [f"{base}/blockstates/{block}.json", f"{base}/items/{block}.json", f"{base}/models/block/{block}.json"]
     paths += [f"{base}/textures/block/{t}.png" for t in ("infusion_altar_bottom", "infusion_altar_side", "infusion_pedestal_top")]
@@ -802,12 +934,20 @@ UPSTREAM_SHA256: dict[str, str] = {
     "assets/mysticalagriculture/blockstates/prosperity_gemstone_block.json": "1f4a074e96b55e2d50658a68cf0d36ff2e63a121e4fc8df6c38f06fb27d18c32",
     "assets/mysticalagriculture/blockstates/prosperity_ingot_block.json": "8cbbc34fe84dd939871f877ae9b8502b7756e509798cf4a3c969aaabe88930c5",
     "assets/mysticalagriculture/blockstates/prosperity_ore.json": "7f34fa45b59ed9f9549ec06eeb9c6dc3f6d16fbcfb1b7256cffc8e2c85adf2ad",
+    "assets/mysticalagriculture/blockstates/prudentium_block.json": "bd2ffcb313ab34986ff838c1bea8e5a813a1d68f6ab27217fb8da00f40a59025",
+    "assets/mysticalagriculture/blockstates/prudentium_farmland.json": "37d56d363c2d52248bbd1092a048a094c3cbfff5f69e4cf0fc253d251524a9c7",
+    "assets/mysticalagriculture/blockstates/prudentium_gemstone_block.json": "61e85ddff4cf867173a24898a7effa3be62f69ba74443018b318a63aa67ec2de",
+    "assets/mysticalagriculture/blockstates/prudentium_ingot_block.json": "4435e8f3755db00d4cb8683712609c71bc411d1cd4a04513901a5d67ca690bd7",
     "assets/mysticalagriculture/blockstates/soulium_block.json": "2bac68ee436b42a2950777d7e161762dd26cf0fb8a62e6de8602dec9b61e6b1a",
     "assets/mysticalagriculture/blockstates/soulium_gemstone_block.json": "951ee5d8188955cc33244c9dc13998ef67e3fc1533747ca3d2a79486d68069dc",
     "assets/mysticalagriculture/blockstates/soulium_ingot_block.json": "2b7652c00ab74e13cb355e1c495bc8af037ba91bd9f80bced6ec7779ea0c3a99",
     "assets/mysticalagriculture/blockstates/soulium_ore.json": "e780a4b2cb21787da7f5d3590238a6df5884463c85e4d5f2ab429809bcba2e18",
     "assets/mysticalagriculture/blockstates/soulstone.json": "2b7e2d87d99178ae200682176d633953a79edf95cfc1b2a0b8c07b0aa8ed0562",
     "assets/mysticalagriculture/blockstates/soulstone_cobble.json": "cb83ba68c01621e523899e0cf6b0dfab9081e348a09fff84a139b600dccaf1d0",
+    "assets/mysticalagriculture/blockstates/tertium_block.json": "aaf7cd1e160e890b50e775256548bc0eb722fa884b0bad75b9c9ebd5d92a6c93",
+    "assets/mysticalagriculture/blockstates/tertium_farmland.json": "367559e145bb4cef3cff3a8ccf4e39dd26df5ff480ce8ac135753563a901c8e6",
+    "assets/mysticalagriculture/blockstates/tertium_gemstone_block.json": "f164ef68fd624bb848ff008ac18a49067e58f77e9c0d458bf9af2b1e041e043a",
+    "assets/mysticalagriculture/blockstates/tertium_ingot_block.json": "011539adb775d725d42c4be5c925ad28e5471fb6b75d2a5c485f0395bfff87bf",
     "assets/mysticalagriculture/items/deepslate_inferium_ore.json": "c4d3d6db979328ff0cedf2fc015f487dba9abee0f8444beda8490f1c26bd4263",
     "assets/mysticalagriculture/items/deepslate_prosperity_ore.json": "50d70344f464c76893f026f83d2552e130a2d4edc216e6345de3da0175e5dd70",
     "assets/mysticalagriculture/items/fertilized_essence.json": "4963779a26b34ce2177c5aa30f1a5db6bb7554b96ef21626eb9fe65f65f4f927",
@@ -830,6 +970,13 @@ UPSTREAM_SHA256: dict[str, str] = {
     "assets/mysticalagriculture/items/prosperity_ore.json": "e9ac3fee5404dbf149e038aefc06b83182d35ffcef6fd7da74590ca13c3dfc0c",
     "assets/mysticalagriculture/items/prosperity_seed_base.json": "07510e0138a8f605cd78d63f9277a87f33b3f347ed9f50e1bac9871919ef9d8e",
     "assets/mysticalagriculture/items/prosperity_shard.json": "6fd3cb6684cd73221f3e0b9fc9830c6d1bb8826cd445356a27630a0a00428c17",
+    "assets/mysticalagriculture/items/prudentium_block.json": "2274e0755a6ed7711d37c045253bdfa1a6db9ce78f4a06db7d2bb4600e1d4dca",
+    "assets/mysticalagriculture/items/prudentium_essence.json": "3e8d925a0be9abfc69731b2153a1c5da98d0b4e571dd20159bad1b647c08235f",
+    "assets/mysticalagriculture/items/prudentium_gemstone.json": "035b4d1cdd471f8cebc1006a3a9bd1e8d8770844dc888886d1f11c5e147c1f1f",
+    "assets/mysticalagriculture/items/prudentium_gemstone_block.json": "58af86048322809e2e02fb4a41063a689244aee22fc49a48810d6dd6a9830eef",
+    "assets/mysticalagriculture/items/prudentium_ingot.json": "574d628c0900b0f20d182fb860bdf29384862d014264f3ea82865ce9583e32b8",
+    "assets/mysticalagriculture/items/prudentium_ingot_block.json": "2c40effb5b791b7975ada8d9651d2ce36110bda4fbed8b33baa03c8411573ea5",
+    "assets/mysticalagriculture/items/prudentium_nugget.json": "f99bd5932ec4742e5b8187adae24ecf55cf81cc1946dd8b336ddc76aa029cf28",
     "assets/mysticalagriculture/items/soulium_block.json": "671e6213c554303435556ec9e83c9a751f45af4b83a7ef585534e8d636ca9259",
     "assets/mysticalagriculture/items/soulium_dust.json": "4f5e7c17cc5317ca021c1db351cb42a68b9d8c2cd87850a4432fbb10d424c7c0",
     "assets/mysticalagriculture/items/soulium_gemstone.json": "12a9e878015c5f6e2e7bf020548d4f089b495dc0e628a1f926de7b55bc6431ec",
@@ -840,6 +987,13 @@ UPSTREAM_SHA256: dict[str, str] = {
     "assets/mysticalagriculture/items/soulium_ore.json": "e32b71e35ce4e16c5ca111f61641cb05d60efad8e9c496f7169ed13c36bb807f",
     "assets/mysticalagriculture/items/soulstone.json": "e6fe61d6675cac2ac693d8bfae48eef47d76e36ab42ebf1da32aa66a12983af5",
     "assets/mysticalagriculture/items/soulstone_cobble.json": "c865e5933a66bdccbe3be3774d283b9e9ea6e60a09bf2f176184cef092bd420c",
+    "assets/mysticalagriculture/items/tertium_block.json": "ee04339f27a83ee5f71b78f6a0d1c03610ec17a4c49875d528a556ea525cfa53",
+    "assets/mysticalagriculture/items/tertium_essence.json": "81d1ebf7e129f2d05caa0bbe4a0df919965947fd36c2d5022cf5ebfcc834a331",
+    "assets/mysticalagriculture/items/tertium_gemstone.json": "3d4ad3afc7cd783ce97e678625b9be6844b2249369a222abefd34a476498df3d",
+    "assets/mysticalagriculture/items/tertium_gemstone_block.json": "c8bcc707c983caee43f11d9cada7dd46347f27f9e7a407da7ce67fac4d38abf7",
+    "assets/mysticalagriculture/items/tertium_ingot.json": "912464bb9f2f828da169ddb55938a3b4acd6ad985d86c87c47d7aeaf79c25a28",
+    "assets/mysticalagriculture/items/tertium_ingot_block.json": "caf23a31723bad8f765ae02b2a220c3dc07bed15d53759476833580b5e6aa613",
+    "assets/mysticalagriculture/items/tertium_nugget.json": "f59ba43d0b818f008ba80bf724d13cf70780cdc5f953a4bd574a19045d2a56c6",
     "assets/mysticalagriculture/items/wand.json": "78a6b1d64e5828bad39808e62dba9a89ae0d1f7797bd61660c20499371cbc7a1",
     "assets/mysticalagriculture/models/block/deepslate_inferium_ore.json": "fa5be6624b1fddb677519fb5418adb218a97b0f8a4d58c37ac3c9bdc3802dc3a",
     "assets/mysticalagriculture/models/block/deepslate_prosperity_ore.json": "7d438f7dbb7fc66ebc13b160bcad2c67be571500eef8e21674011809cbc993b6",
@@ -855,12 +1009,18 @@ UPSTREAM_SHA256: dict[str, str] = {
     "assets/mysticalagriculture/models/block/prosperity_gemstone_block.json": "a5152a2e832287ffed27bd877505f655c9e93775a46c1d3caf68ef555a36a553",
     "assets/mysticalagriculture/models/block/prosperity_ingot_block.json": "0d4de3b22d47e0c40a829c793e63f3cd4e27f4a81ad31f91c4ae5d4c92e0d68c",
     "assets/mysticalagriculture/models/block/prosperity_ore.json": "1b66da2256c7acbb4b2a35fa4045a9262e139876ce69779183d083f94d2bd40a",
+    "assets/mysticalagriculture/models/block/prudentium_block.json": "1ec812e4ace9b65ccb7741792139407480a43cd98c0945d3a4a33b5ac7f5c402",
+    "assets/mysticalagriculture/models/block/prudentium_gemstone_block.json": "b63ae891c0b8a35a8b798d0c153b91e68a2be7a69c6f6ac2eaeaf5d386add78e",
+    "assets/mysticalagriculture/models/block/prudentium_ingot_block.json": "1c5eee439f1fd91f61333c3125bd616826d09680c4c7802ac5d55e6c9912355d",
     "assets/mysticalagriculture/models/block/soulium_block.json": "25080af375c1c019b7b2f4938a8efc5d99d9c84e9c2cc405745bb33662d3b1af",
     "assets/mysticalagriculture/models/block/soulium_gemstone_block.json": "1d64b8d72bc9f0772448b91bb55ec25cea47d1f8b897b81e53595d14e4d395a7",
     "assets/mysticalagriculture/models/block/soulium_ingot_block.json": "9a34710b22d73e19566788e68f01bfc801beebbd07cfff46897dd74171d2f187",
     "assets/mysticalagriculture/models/block/soulium_ore.json": "27b41d416251ac6ec9a79c41cb5ca329009cf9e7323ffaa5f83f5ab8960b42a6",
     "assets/mysticalagriculture/models/block/soulstone.json": "8f0edd1736d83e33837652e08f2adc552adbcc777f2aad08b0e3856ca17cd592",
     "assets/mysticalagriculture/models/block/soulstone_cobble.json": "7aab93b0e920c922f5bf9fc1a3fc67196e2b9d7c255fb7e763f6daa511a504e2",
+    "assets/mysticalagriculture/models/block/tertium_block.json": "00acb30640f0e31b60c6dfa821d7e3053ea5afb3c3c9e43b52a8862114074ab3",
+    "assets/mysticalagriculture/models/block/tertium_gemstone_block.json": "4e28e60bf95a6a4d3920c7d56462cf60f8074055c8753a8e4c32ef6748f95152",
+    "assets/mysticalagriculture/models/block/tertium_ingot_block.json": "8f6540c140985ed4dd05c01028864fc44f447847906d5999e7672551d9f952a2",
     "assets/mysticalagriculture/models/item/fertilized_essence.json": "2c734d0f8838c7c5c5860722d126a2fa9a875b73524cb859e60d33271b59f1f0",
     "assets/mysticalagriculture/models/item/inferium_gemstone.json": "e050718203979bee2b19f4e2e47d15c5dfdd34596f054bbad94b207cc950c7bb",
     "assets/mysticalagriculture/models/item/inferium_nugget.json": "41cb02a3786eb84ed1ac8c5e271ce7bca002c7167df5bedb27d1c7c64feace30",
@@ -871,10 +1031,18 @@ UPSTREAM_SHA256: dict[str, str] = {
     "assets/mysticalagriculture/models/item/prosperity_nugget.json": "7f494c6d58026f8a65e7d2e5e5712c90b36814fd63484aa1e9bff1b179802fc6",
     "assets/mysticalagriculture/models/item/prosperity_seed_base.json": "3102608539bc93d27687620931aa446ba0a6c186f3b69048d846f4fb4f32c7f5",
     "assets/mysticalagriculture/models/item/prosperity_shard.json": "15c674c791e30f1e6055928db0a83f55d0d3767b264113192b3ef0f5b46756da",
+    "assets/mysticalagriculture/models/item/prudentium_essence.json": "ad4e2cee5b131d08f47dd713df52facd834ffcd552299fe5a2cab7151bf351a7",
+    "assets/mysticalagriculture/models/item/prudentium_gemstone.json": "55549ae1c3ef72ce11029f4e089500622ac5ac1f6b998f7add944a0c618a04f5",
+    "assets/mysticalagriculture/models/item/prudentium_ingot.json": "5e003055f9aacc0619552fecda41a4b931e41226b2529dd4354bbda4217bd995",
+    "assets/mysticalagriculture/models/item/prudentium_nugget.json": "6952b48bcecb001feeb5f20fb23dcf1be3f455c5cdd92438bda7117e8a87df45",
     "assets/mysticalagriculture/models/item/soulium_dust.json": "519503e09764139b10421533582f2d59f1257759ca6b61d09c56212828d2b4d2",
     "assets/mysticalagriculture/models/item/soulium_gemstone.json": "32d9485ce83c45058850b210c01a1bf205c11def2c019b9a34a7ed2daae4d6ad",
     "assets/mysticalagriculture/models/item/soulium_ingot.json": "f636c097a4e507e45a9cd7b3b73f95197cd328fcc2cdec88e31c2cde8c6f1ffd",
     "assets/mysticalagriculture/models/item/soulium_nugget.json": "5a9f83baa9fd72b4fbd232914cfd0a3240983773e0166eda792f0fbe3a1ff3b6",
+    "assets/mysticalagriculture/models/item/tertium_essence.json": "7f94941353b55e5fc928067e6b8a36925c1adc080002f49717970152c343585a",
+    "assets/mysticalagriculture/models/item/tertium_gemstone.json": "4b3bd3250de5b015f9e35b722ba250257d6c29319c731a7e625fdbffa118c345",
+    "assets/mysticalagriculture/models/item/tertium_ingot.json": "d1c3e9c544ea4da868da4a48b7cb523e44e2eaf58961fcec2e6e76a2bb80d663",
+    "assets/mysticalagriculture/models/item/tertium_nugget.json": "c2ac169b8b20682840e9af33aae7c1277adeec220e726962a6b16a73de23011a",
     "assets/mysticalagriculture/models/item/wand.json": "7cabaac4edbf5c07ec891d3d0c6c435c7b32b0a094cab0536e7f4ab6e3690584",
     "assets/mysticalagriculture/textures/block/inferium_block.png": "a2ccf3d9a13ac0754b582a0b2de8c41c54d7bffb0cfa2c1d7d87535bd1f25d9b",
     "assets/mysticalagriculture/textures/block/inferium_gemstone_block.png": "c3aec684f17abbc4987429577f89877eaa26058fedfc99bf2ede9089375ba83f",
@@ -887,12 +1055,18 @@ UPSTREAM_SHA256: dict[str, str] = {
     "assets/mysticalagriculture/textures/block/prosperity_gemstone_block.png": "ee6eeff47876c752aebc993571b622667dd9f70fc0e6a01581aef1747a25c146",
     "assets/mysticalagriculture/textures/block/prosperity_ingot_block.png": "afacce4b6eece139896df010481e08bb524567b703fe88c177c6cd18f01965f0",
     "assets/mysticalagriculture/textures/block/prosperity_ore.png": "210c8fc279d68d9e5d31e492eac428e839a33defef695105092e1049a9a6ec7c",
+    "assets/mysticalagriculture/textures/block/prudentium_block.png": "55e0c0279e38e70c187d04ee068ce7a0af9a7a6d52f03d834bd3365de2776bed",
+    "assets/mysticalagriculture/textures/block/prudentium_gemstone_block.png": "47a8b452efb3ba8b37a01f8061073a8c1a47ecf85f90007bb6d7705e0e85889d",
+    "assets/mysticalagriculture/textures/block/prudentium_ingot_block.png": "035fc0c3324388db709ca81279d86539f49e4ca232b0ee01079ed2044390f4b2",
     "assets/mysticalagriculture/textures/block/soulium_block.png": "5f549fa04c7eb1d6e085a6dd3f895b04fd42bf04584e78b703f4072c0a294232",
     "assets/mysticalagriculture/textures/block/soulium_gemstone_block.png": "804391a762862af7a78ce7632c56a2250ddada6c9fce0ab3a6f9459bf7f10c22",
     "assets/mysticalagriculture/textures/block/soulium_ingot_block.png": "191f48568cf707b48d61c57d8be2ca8ba68d46bc51a342f1b5087ab05c8181af",
     "assets/mysticalagriculture/textures/block/soulium_ore.png": "ca7c5d826e2f103ff96f31312f0da6409829e9ec4428900b36d39ae54796eb50",
     "assets/mysticalagriculture/textures/block/soulstone.png": "c4199fb765b2e91c390ca264ddf2c41d98914d4b624300e1c54baca8b53c304f",
     "assets/mysticalagriculture/textures/block/soulstone_cobble.png": "3979ccf033856330c94aacbfd97ec0464a88b0b19a022886d235305f24e42a04",
+    "assets/mysticalagriculture/textures/block/tertium_block.png": "44275bf1c9c9858afcfa9d10940e97a7b1a850654ae024337fc440e8d7a4b34c",
+    "assets/mysticalagriculture/textures/block/tertium_gemstone_block.png": "2fc85ad066f6a9f5e68c3233948df6f3a095124971475e95d4da95dbbb571d7b",
+    "assets/mysticalagriculture/textures/block/tertium_ingot_block.png": "f8501dfcb440cd1b43c9f86b2b92b06da2d9505d35c1db57c85e4979f071e016",
     "assets/mysticalagriculture/textures/item/fertilized_essence.png": "e755589ea0227566b52684cf5987bd7fc1abbbf0f6105da96b75cd71ed9c038f",
     "assets/mysticalagriculture/textures/item/inferium_gemstone.png": "2f7018c6537c9dbd67a8dc5ac04cb83aeb88ee006b6df436e02cc1d7d6a62847",
     "assets/mysticalagriculture/textures/item/inferium_nugget.png": "fd6f3a19e6f29c0b36d7dbfb7e26a806924204fd59574cf000523e394a38d87f",
@@ -903,10 +1077,18 @@ UPSTREAM_SHA256: dict[str, str] = {
     "assets/mysticalagriculture/textures/item/prosperity_nugget.png": "cff6a054975095aa6f5e5ff7bc1d946ac6f204e9637b8aa0490bab3e89058442",
     "assets/mysticalagriculture/textures/item/prosperity_seed_base.png": "0e24de88c87275adc413541072b25a8f70bab0d86c6c70a87bb4a84b30d396a6",
     "assets/mysticalagriculture/textures/item/prosperity_shard.png": "6f92af54d3f196ed0336f6bec6b09b40014137ed579929012e3bba09c7a62bd0",
+    "assets/mysticalagriculture/textures/item/prudentium_essence.png": "579ef904f39b767711533294d3629891459ea9a9bc47750e8cc13ad2d2ff25ee",
+    "assets/mysticalagriculture/textures/item/prudentium_gemstone.png": "313096751937aed0cf5f76d45b621a9b12faf52b131b7f208a45636647eb214d",
+    "assets/mysticalagriculture/textures/item/prudentium_ingot.png": "6724238accac36bd21a5d01b9ff010da9147f41fd4789c4518cc0bafb55ec347",
+    "assets/mysticalagriculture/textures/item/prudentium_nugget.png": "33f20cdd07d38d81095247fcc08e604bb8a811c4dbdacd6ab4e24de4161dfd9f",
     "assets/mysticalagriculture/textures/item/soulium_dust.png": "2e106915fc02a52579cec2a0dceee15649a1d2f03d269e4afd71649518a12bf5",
     "assets/mysticalagriculture/textures/item/soulium_gemstone.png": "91604f1b5b67c64e8ff029e46387c246c532dd539eb4fc67c191234ecff048cc",
     "assets/mysticalagriculture/textures/item/soulium_ingot.png": "338f41b228f3b5de36b5a8a84ac0bac2eaa005cb3c7983720872cc15b7ce5a69",
     "assets/mysticalagriculture/textures/item/soulium_nugget.png": "ed7d096eb681f1777da70237be514788aa3d4b691eaf33c1c11f3cf04782af25",
+    "assets/mysticalagriculture/textures/item/tertium_essence.png": "15fe6725469b9d2a7494c68e6729728c57918fa63b51324fd90af9531b3e6c9d",
+    "assets/mysticalagriculture/textures/item/tertium_gemstone.png": "a8d4c6669c3730bbb9232447c3e61266b8590b19cfa989b231fd23b576704eaa",
+    "assets/mysticalagriculture/textures/item/tertium_ingot.png": "1cb4b814189034de0e79577d06225c74c1385eb99e8c6300040bc08faa933c19",
+    "assets/mysticalagriculture/textures/item/tertium_nugget.png": "22124608186a7b73b51cf9633e2011aff480848c745de702be13b673e2ad79c3",
     "assets/mysticalagriculture/textures/item/wand.png": "9fbdcef430b81f260a187da6bc8b0e201e41e3587eb660c2d75373ce7dac2395",
 }
 
@@ -918,7 +1100,7 @@ def generated() -> dict[str, bytes]:
         files[f"assets/{MOD}/items/{item}.json"] = _json(
             {"model": {"type": "minecraft:model", "model": f"{MOD}:item/{item}"}}
         )
-    files[f"assets/{MOD}/lang/en_us.json"] = _json({**LANG, **LANG_2, **LANG_3})
+    files[f"assets/{MOD}/lang/en_us.json"] = _json({**LANG, **LANG_2, **LANG_3, **LANG_4})
     files[f"data/{MOD}/sunrise/block/inferium_crop.json"] = _json(CROP_BLOCK)
     for item, decl in ITEM_DECLS.items():
         files[f"data/{MOD}/sunrise/item/{item}.json"] = _json(decl)
@@ -927,9 +1109,9 @@ def generated() -> dict[str, bytes]:
     files[f"data/{MOD}/loot_table/blocks/inferium_crop.json"] = _json(CROP_LOOT)
 
     # MA-2.
-    for block, decl in {**BLOCK_DECLS_2, **BLOCK_DECLS_3}.items():
+    for block, decl in {**BLOCK_DECLS_2, **BLOCK_DECLS_3, **BLOCK_DECLS_4}.items():
         files[f"data/{MOD}/sunrise/block/{block}.json"] = _json(decl)
-    for item, decl in {**ITEM_DECLS_2, **ITEM_DECLS_3}.items():
+    for item, decl in {**ITEM_DECLS_2, **ITEM_DECLS_3, **ITEM_DECLS_4}.items():
         files[f"data/{MOD}/sunrise/item/{item}.json"] = _json(decl)
     files[f"data/{MOD}/sunrise/creative_tab/creative_tab.json"] = _json(
         {
@@ -947,6 +1129,16 @@ def generated() -> dict[str, bytes]:
             }
         }
     )
+    for tier in TIERS_4:
+        files[f"assets/{MOD}/items/{tier}_farmland.json"] = _json(
+            {
+                "model": {
+                    "type": "minecraft:model",
+                    "model": f"{MOD}:block/infused_farmland",
+                    "tints": [{"type": "minecraft:constant", "value": TIER_TINT[tier]}],
+                }
+            }
+        )
     for name, table in _loot_tables().items():
         files[f"data/{MOD}/loot_table/blocks/{name}.json"] = _json(table)
     for name, recipe in _recipes().items():

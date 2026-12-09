@@ -2,6 +2,8 @@
   "values": [
     "#c:ingots/prosperity",
     "#c:ingots/inferium",
-    "#c:ingots/soulium"
+    "#c:ingots/soulium",
+    "#c:ingots/prudentium",
+    "#c:ingots/tertium"
   ]
 }

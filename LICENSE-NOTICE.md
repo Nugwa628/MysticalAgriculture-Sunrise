@@ -22,6 +22,8 @@ This mod is MIT. [LICENSE](LICENSE) carries the MIT permission text and the orig
 - Slice 3 (the Infusion Altar, the Infusion Pedestal, the Wand and the Prosperity Seed Base) is carried from the same
   commit the same way, with the outline shapes read from `InfusionAltarBlock` and `InfusionPedestalBlock`.
   `tools/seed_recipes.py` writes the seed infusion recipes in the shape of upstream's `DynamicRecipeManager`.
+- Slice 4 (tiers 2 and 3, prudentium and tertium: materials, storage blocks and farmland) is carried from the same
+  commit the same way, with the recipes, loot tables, tags and language entries rewritten from the same values.
 - `src/runtime.rs` is the Horizon port's clean-room Rust rewrite of the inferium crop's drop rules, unchanged.
 - `tools/` and `docs/horizon/` are the Horizon port's tooling and notes, kept in the repository only.
 - The Sunrise glue and seam in `src/lib.rs`, `src/support.rs`, and `src/seam.rs`, the manifest and the build setup are the Sunrise port's.
