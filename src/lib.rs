@@ -24,6 +24,7 @@ mod farm_rules;
 mod farmland;
 mod item_rules;
 mod items;
+mod ores;
 pub mod runtime;
 pub mod seam;
 mod soulstone;
@@ -49,6 +50,7 @@ impl Hooks for Mod {
         farmland::register(r);
         farm_rules::register(r);
         items::register(r);
+        ores::register(r);
         item_rules::register(r);
         client::register(r);
     }
