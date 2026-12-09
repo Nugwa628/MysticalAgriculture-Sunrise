@@ -2,7 +2,7 @@
 //!
 //! The client copy of a block entity has no item slots, and `block_entity_update_tag` has no Host to encode a stack
 //! with. So the server keeps the client fields (`display`, and `result` on the altar) as mod NBT, refreshed where a
-//! Host is lent (the altar's tick, the pedestal's `contents_changed` and load), copies them into the update tag, and
+//! Host is lent (each tick, and the pedestal's `contents_changed`), copies them into the update tag, and
 //! strips them from saves: the saved payload stays `progress`, `active` and `recipe_id` beside the engine's `Items`.
 use crate::altar_rules::{self, AltarState, Click, Step};
 use crate::altar_wire::{
@@ -12,13 +12,13 @@ use crate::altar_wire::{
 use crate::infusion_recipe::{self, Matched};
 use crate::seam;
 use mod_api::{
-    AnalogOutputEvent, BlockClick, BlockEntityOnLoadEvent, BlockEntityPart, BlockEntityRef,
-    BlockEntitySaveAdditionalEvent, BlockEntitySideScope, BlockEntityTickEvent,
-    BlockEntityUpdateTagEvent, BlockKey, BlockPart, CanPlaceItemEvent, ClientHost, Compound,
-    ContentsChangedEvent, HasAnalogOutputEvent, Host, HostSide, HostTransaction, InteractionResult,
-    ItemKey, ItemPart, ItemStack, JavaString, LevelHost, LevelRandomHost, LevelRef, ModContainer,
-    ModContainerInsertRule, ParticleKey, ParticleOptions, Registrar, ServerHost, SoundSource, Tag,
-    Text, TooltipEvent, UseItemOnEvent, UseOnEvent, UseWithoutItemEvent, text::TextStyle,
+    AnalogOutputEvent, BlockClick, BlockEntityPart, BlockEntityRef, BlockEntitySaveAdditionalEvent,
+    BlockEntityTickEvent, BlockEntityUpdateTagEvent, BlockKey, BlockPart, CanPlaceItemEvent,
+    ClientHost, Compound, ContentsChangedEvent, HasAnalogOutputEvent, Host, HostSide,
+    HostTransaction, InteractionResult, ItemKey, ItemPart, ItemStack, JavaString, LevelHost,
+    LevelRandomHost, LevelRef, ModContainer, ModContainerInsertRule, ParticleKey, ParticleOptions,
+    Registrar, ServerHost, SoundSource, Tag, Text, TooltipEvent, UseItemOnEvent, UseOnEvent,
+    UseWithoutItemEvent, text::TextStyle,
 };
 use std::sync::OnceLock;
 
@@ -413,7 +413,7 @@ impl BlockEntityPart for AltarEntity {
     }
 }
 
-/// The pedestal: the client field, kept current on load and on every contents change.
+/// The pedestal: the client field, kept current by its tick and on every contents change.
 struct PedestalEntity;
 
 #[mod_api::sunrise_part]
@@ -421,18 +421,23 @@ impl BlockPart for PedestalEntity {}
 
 #[mod_api::sunrise_part]
 impl BlockEntityPart for PedestalEntity {
-    /// Saves strip `display`, so a loaded pedestal writes it again from its slot.
-    fn block_entity_on_load(&self, event: &mut BlockEntityOnLoadEvent<'_>) {
-        let BlockEntitySideScope::Server(scope) = &mut event.subject else {
+    /// Saves strip `display`, and a chunk load attaches the slot after `block_entity_on_load`, so the tick rewrites it.
+    fn block_entity_tick(&self, event: &mut BlockEntityTickEvent<'_>) {
+        let Some((handle, stack)) = event.subject.with_view(|view| {
+            (
+                view.handle(),
+                view.item_slot(0).and_then(|stack| stack.to_owned()),
+            )
+        }) else {
             return;
         };
-        let Some(stack) =
-            scope.with_view(|view| view.item_slot(0).and_then(|stack| stack.to_owned()))
-        else {
-            return;
-        };
-        let display = stack_tag(&*scope.host(), stack.as_ref());
-        scope.with_view(|mut view| view.set_nbt(key(TAG_DISPLAY), Some(display)));
+        let display = stack_tag(&*event.subject.host(), stack.as_ref());
+        let changed = event
+            .subject
+            .with_view(|mut view| view.set_nbt(key(TAG_DISPLAY), Some(display)));
+        if changed == Some(true) {
+            let _ = handle.sync(event.subject.host());
+        }
     }
 
     fn block_entity_update_tag(

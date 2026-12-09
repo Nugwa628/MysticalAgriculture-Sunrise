@@ -707,26 +707,21 @@ if [ "$PROBE_OK" = yes ]; then
   power 0 0 on; w 105; power 0 0 off
   same "3X4 logs probe: a birch log matches #minecraft:logs, in either pedestal order" "$(crafted 0 0)" "minecraft:paper x1"
 
-  echo "== unloaded pedestal chunk (ring U at 46 24; pedestals at x 48-49 are in chunk 3 1)"
+  echo "== border pedestal chunk (ring U at 46 24; pedestals at x 48-49 are in chunk 3 1)"
+  # A ticking altar's neighbour chunks stay FULL (ticket level <= 33), so Level.isLoaded holds there and upstream's unloaded-offset rule cannot be reached.
   ring_load 46 24 "$SEEDBASE" "${SEED_RING[@]}"
   cmd "forceload remove 48 16 63 31"
   mode spectator
   hover 46.5 $((Y + 10)) 330.5
   w 100
   far=$(test_count "loaded 49 $Y 24"); near=$(test_count "loaded 46 $Y 24")
-  echo "  loaded: pedestal chunk 3 1 = $far, altar chunk 2 1 = $near"
-  if [ "$far" = 0 ] && [ "$near" = 1 ]; then
-    cmd "setblock 47 $Y 24 minecraft:redstone_block"; w 120
-    same "3X4 a pedestal offset in an unloaded chunk: no pedestals, no craft" "$(crafted 46 24)" empty
-    cmd "forceload add 48 16 63 31"; w 40
-    need "the chunk at 49 24 loaded again" "$(test_count "loaded 49 $Y 24")" 1
-    w 120
-    same "3X4 the chunk loaded again: the ring crafts" "$(crafted 46 24)" "minecraft:diamond x1"
-    cmd "setblock 47 $Y 24 minecraft:air"
-  else
-    skip "3X4 a pedestal offset in an unloaded chunk stops the craft" "cannot arrange: with the altar chunk ticking (loaded=$near), its neighbour reads loaded=$far (a forced chunk keeps its neighbours at ticket level 32-33)"
-    cmd "forceload add 48 16 63 31"
-  fi
+  echo "  execute if loaded: pedestal chunk 3 1 = $far, altar chunk 2 1 = $near"
+  need "the pedestal chunk is no longer entity-ticking and the altar chunk is" "$far $near" "0 1"
+  cmd "setblock 47 $Y 24 minecraft:redstone_block"; w 120
+  same "3X4 pedestals in a neighbour chunk that is loaded but not entity-ticking still count (Level.isLoaded): the ring crafts" "$(crafted 46 24)" "minecraft:diamond x1"
+  cmd "setblock 47 $Y 24 minecraft:air"
+  cmd "forceload add 48 16 63 31"
+  skip "3X4 a pedestal offset in an unloaded chunk stops the craft" "cannot arrange: a ticking altar keeps every chunk within 3 blocks loaded"
   mode creative
   stand 0 4
 
@@ -753,7 +748,7 @@ echo "== hud (ring A loaded with seedlike, unpowered; a spectator above, looking
 hud_box(){ # PNG: the mean `R G B` of the HUD result icon box right of the crosshair, GUI (+15..+31, -8..+8) from the centre
   local pw ph gw
   read -r pw ph < <("${PROBE[@]}" size "$1" 2>/dev/null) || return 1
-  gw=$(c ui | python3 -c 'import json, sys; print(json.load(sys.stdin)["gui_size"][0])' 2>/dev/null) || return 1
+  gw=$(c ui | python3 -c 'import json, sys; print(int(json.load(sys.stdin)["gui_size"][0]))' 2>/dev/null) || return 1
   [ -n "$gw" ] || return 1
   "${PROBE[@]}" mean "$1" $((pw / 2 + 15 * pw / gw)) $((ph / 2 - 8 * pw / gw)) $((pw / 2 + 31 * pw / gw)) $((ph / 2 + 8 * pw / gw))
 }
