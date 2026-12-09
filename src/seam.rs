@@ -36,6 +36,12 @@ pub struct Tier {
     pub name: &'static str,
     /// The tier's effective essence farmland block.
     pub farmland: &'static str,
+    /// The tier's essence item (`CropTier.getEssenceItem`).
+    pub essence: &'static str,
+    /// `CropTier`'s colour, RGB (farmland block and item tint).
+    pub color: u32,
+    /// `CropTier`'s text colour, a Minecraft named colour.
+    pub text_color: &'static str,
 }
 
 /// The highest tier this mod defines; an add-on's tiers start above it.
@@ -47,28 +53,51 @@ pub const TIERS: [Tier; MAX_TIER as usize] = [
         level: 1,
         name: "inferium",
         farmland: "mysticalagriculture:inferium_farmland",
+        essence: "mysticalagriculture:inferium_essence",
+        color: 0x748E00,
+        text_color: "yellow",
     },
     Tier {
         level: 2,
         name: "prudentium",
         farmland: "mysticalagriculture:prudentium_farmland",
+        essence: "mysticalagriculture:prudentium_essence",
+        color: 0x008C23,
+        text_color: "green",
     },
     Tier {
         level: 3,
         name: "tertium",
         farmland: "mysticalagriculture:tertium_farmland",
+        essence: "mysticalagriculture:tertium_essence",
+        color: 0xB74900,
+        text_color: "gold",
     },
     Tier {
         level: 4,
         name: "imperium",
         farmland: "mysticalagriculture:imperium_farmland",
+        essence: "mysticalagriculture:imperium_essence",
+        color: 0x007FDB,
+        text_color: "aqua",
     },
     Tier {
         level: 5,
         name: "supremium",
         farmland: "mysticalagriculture:supremium_farmland",
+        essence: "mysticalagriculture:supremium_essence",
+        color: 0xC40000,
+        text_color: "red",
     },
 ];
+
+/// The highest tier whose farmland and essence ship; Parts attach to tiers 1..=this only (a Part on an undeclared id refuses the mod).
+pub const SHIPPED_MAX_TIER: u8 = 3;
+
+/// The tiers that ship, in level order.
+pub fn shipped_tiers() -> impl Iterator<Item = Tier> {
+    TIERS.into_iter().take(usize::from(SHIPPED_MAX_TIER))
+}
 
 impl Tier {
     /// The tier numbered `level`, or `None` outside 1 through [`MAX_TIER`].
@@ -132,7 +161,7 @@ mod tests {
 
     #[test]
     fn every_id_is_a_well_formed_id_in_this_namespace() {
-        let tier_ids = TIERS.iter().map(|tier| tier.farmland);
+        let tier_ids = TIERS.iter().flat_map(|tier| [tier.farmland, tier.essence]);
         for id in [
             INFERIUM_ESSENCE,
             INFERIUM_SEEDS,
@@ -222,6 +251,58 @@ mod tests {
             assert_eq!(
                 Ground::from_block(tier.farmland),
                 Ground::Essence { tier: tier.level }
+            );
+        }
+    }
+
+    #[test]
+    fn each_tier_essence_is_its_own_well_formed_id() {
+        for tier in TIERS {
+            assert_eq!(tier.essence, format!("{NAMESPACE}:{}_essence", tier.name));
+            assert_own_id(tier.essence);
+        }
+        assert_eq!(TIERS[0].essence, INFERIUM_ESSENCE);
+    }
+
+    #[test]
+    fn tier_colors_match_the_crop_tiers_and_have_no_alpha() {
+        let colors = TIERS.map(|tier| tier.color);
+        assert_eq!(
+            colors,
+            [0x74_8E00, 0x00_8C23, 0xB7_4900, 0x00_7FDB, 0xC4_0000]
+        );
+        assert!(colors.iter().all(|color| color >> 24 == 0));
+    }
+
+    #[test]
+    fn tier_text_colors_are_named_colors() {
+        let texts = TIERS.map(|tier| tier.text_color);
+        assert_eq!(texts, ["yellow", "green", "gold", "aqua", "red"]);
+    }
+
+    #[test]
+    fn shipped_tiers_are_one_through_the_shipped_max() {
+        let levels: Vec<u8> = shipped_tiers().map(|tier| tier.level).collect();
+        assert_eq!(levels, [1, 2, 3]);
+        const { assert!(SHIPPED_MAX_TIER <= MAX_TIER) };
+    }
+
+    #[test]
+    #[ignore = "red until ma-4-content merges; the fan-in commit removes this"]
+    fn every_shipped_tier_ships_its_farmland_and_essence() {
+        for tier in TIERS {
+            let shipped = tier.level <= SHIPPED_MAX_TIER;
+            assert_eq!(
+                content_file("block", tier.farmland).is_file(),
+                shipped,
+                "{}: block file presence must equal shipped ({shipped})",
+                tier.farmland
+            );
+            assert_eq!(
+                content_file("item", tier.essence).is_file(),
+                shipped,
+                "{}: item file presence must equal shipped ({shipped})",
+                tier.essence
             );
         }
     }

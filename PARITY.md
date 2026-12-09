@@ -1,8 +1,8 @@
 # Parity audit: Mystical Agriculture
 
-**Parity: 51%** (89 of 174 rows are Same). Slice 1 rests on the MA-1 in-game run, Slice 2 on the MA-2 run and Slice 3 on the MA-3 run; every other row is still Missing, Untested or Engine-blocked. Rows are filled in, split per crop, item and recipe from the 9.0.12 registry, and re-counted as each slice lands.
+**Parity: 47%** (89 of 188 rows are Same). Slice 1 rests on the MA-1 in-game run, Slice 2 on the MA-2 run and Slice 3 on the MA-3 run; every other row is still Missing, Untested or Engine-blocked. Rows are filled in, split per crop, item and recipe from the 9.0.12 registry, and re-counted as each slice lands.
 
-Same 89 · Differs 1 · Missing 77 · Untested 6 · Engine-blocked 1
+Same 89 · Differs 1 · Missing 91 · Untested 6 · Engine-blocked 1
 
 Original: Mystical Agriculture 9.0.12 (Minecraft 26.1.2, MIT, [BlakeBr0/MysticalAgriculture](https://github.com/BlakeBr0/MysticalAgriculture)). Port: Sunrise Dev 814d486, `sunrise-mod.toml` 0.1.0-alpha.1. The parity baseline is 9.0.12 and only 9.0.12.
 
@@ -87,7 +87,7 @@ Ores, the prosperity, inferium and soulium material chains, soulstone, inferium 
 | 2F2 | Farmland | Never dries to dirt; a solid block above turns it to dirt | Same | `BlockPart::random_tick` replaces the template tick (engine-checks family 3). In game: `tests/results/ingame-ma-2-b7571d0.log` L178-182; ROW L636 `ok`. |
 | 2F3 | Farmland | Never trampled | Same | `farmland_trample` cancel (engine-checks family 5). In game: `tests/results/ingame-ma-2-b7571d0.log` L188-189; ROW L637 `ok`. |
 | 2F4 | Farmland | Drops: silk touch itself, else dirt plus 25% inferium essence | Same | Carried loot table. In game: `tests/results/ingame-ma-2-b7571d0.log` L198-200, 202; ROW L638 `ok`. |
-| 2F5 | Farmland | Essence conversion of vanilla farmland (moisture kept) | Same | `ItemPart::use_on` on inferium essence. Popping the old tier's essence on a tier change waits on Slice 4. In game: `tests/results/ingame-ma-2-b7571d0.log` L191-196; ROW L639 `ok`. MA essences on `mysticalagradditions:insanium_farmland` do not convert (no farmland registry yet). |
+| 2F5 | Farmland | Essence conversion of vanilla farmland (moisture kept) | Same | `ItemPart::use_on` on inferium essence. Popping the old tier's essence on a tier change is row 4F5. In game: `tests/results/ingame-ma-2-b7571d0.log` L191-196; ROW L639 `ok`. MA essences on `mysticalagradditions:insanium_farmland` do not convert (no farmland registry yet). |
 | 2G1 | Growth | Fertilized Essence grows mystical crops 2-5 ages and acts as bone meal elsewhere | Same | Whether `LevelRef::bone_meal` returning true means a valid target or growth is measured in the 2G1 leg (`docs/slices/ma-2.md` F2). F2 measured (2G1(d), L424-427): `LevelRef::bone_meal` answers true on any valid target, as vanilla `growCrop`; one essence went on a use that did not grow the sapling, so the spend matches upstream. In game: `tests/results/ingame-ma-2-b7571d0.log` L414-423, 426-427; ROW L640 `ok`. |
 | 2G2 | Growth | Mystical Fertilizer ripens crops at once and acts as bone meal elsewhere | Same | Vanilla `CropBlock` targets are set to their maximum age. In game: `tests/results/ingame-ma-2-b7571d0.log` L429-434, 436-439; ROW L641 `ok`. |
 | 2G3 | Growth | Mystical Fertilizer grows saplings into trees at once | Engine-blocked | The engine has no host sapling growth: `BlockClass` has no sapling kind and the only growth call is `LevelRef::bone_meal`, which rolls (`docs/slices/ma-2.md` F1). Workaround: a sapling gets no effect and the fertilizer is not spent. Decision D-MA2-A. In game: `tests/results/ingame-ma-2-b7571d0.log` L442 (the workaround holds: unchanged sapling, nothing spent; ROW L642 `skipped`). |
@@ -144,24 +144,41 @@ The altar, its pedestals, the wand, the prosperity seed base and the infusion re
 
 ## Slice 4: Tiers 2-3 (prudentium, tertium)
 
-Everything the second and third tier add on top of inferium.
+The second and third tier's materials and farmland (`docs/slices/ma-4.md` in the coordination repository). Row IDs are `4<area><n>`. The old rows for essence apples, tier cruxes and tier-wide seed recipes are retired: none exists in 9.0.12 (essence apples belong to Mystical Agradditions, a crux applies to one crop and `Crop.setCruxBlock` has no caller, and every seed infusion recipe belongs to one crop and is a Slice 6 row). The old growth row is 4G1: essence farmland gives no tier speed, since moist farmland of every tier counts as fertile. Nothing here has run yet; `ma-4-run` fills the notes.
 
-| Area | Feature | Status | Notes |
-|---|---|---|---|
-| Items | Prudentium essence, ingot, nugget and gemstone | Missing | Per-item rows are split from the registry when the audit starts. |
-| Items | Tertium essence, ingot, nugget and gemstone | Missing | As above. |
-| Blocks | Prudentium and Tertium farmland | Missing | `minecraft:farmland` template; engine-checks family 3: `is_fertile` lets the farmland count as moist. |
-| Blocks | Prudentium and Tertium storage blocks | Missing | As in Slice 2. |
-| Growth | Farmland-tier growth speed | Missing | `crop_grow_pre` or `random_tick`; engine-checks family 3. |
-| Drops | Farmland-tier bonus seed chance, tiers 2-3 | Untested | Wired in MA-1: `block_drops` plus `loot_drops` for explosions (engine-checks family 1) call `runtime::harvest`; no tier 2-3 farmland exists yet to test it in game. Tier 1 is row 2D5. |
-| Drops | Secondary seed drop, tiers 2-3 | Untested | Wired in MA-1 through `runtime::harvest` with the tier rule from the original's crop settings; no tier 2-3 farmland exists yet to test it in game. Tier 1 is row 2D5. |
-| Recipes | Seed and crux recipes for tiers 2 and 3 | Missing | Altar-made; needs Slice 3. |
-| Crops | Crux gate for tiers 2 and 3 | Missing | `random_tick` returns `Flow::Cancel` without the crux (engine-checks family 3). |
-| Items | Essence apples, tiers 2 and 3 | Missing | `minecraft:food` and `minecraft:consumable` components (engine-checks family 7). |
+| ID | Area | Feature | Status | Notes |
+|---|---|---|---|---|
+| 4B1 | Blocks | Prudentium and Tertium Blocks (essence storage, 4.0/6.0, pickaxe) | Missing | `docs/slices/ma-4.md` §2.1. |
+| 4B2 | Blocks | Prudentium and Tertium Ingot Blocks (stone tool) | Missing | §2.1. |
+| 4B3 | Blocks | Prudentium and Tertium Gemstone Blocks (iron tool) | Missing | §2.1. |
+| 4D1 | Drops | The six storage blocks drop themselves | Missing | §2.4. |
+| 4D2 | Drops | Inferium crop on Prudentium Farmland: 1 essence + 1 at 50%, 0.1 second seed | Untested | Wired in MA-1: `block_drops` plus `loot_drops` call `runtime::harvest`, and the rules tests in `src/runtime.rs` cover the tier-2 yield and the extra roll. No tier-2 farmland ships yet, so no in-game check has run. Tier 1 is row 2D5. |
+| 4D3 | Drops | Inferium crop on Tertium Farmland: 2 essence, 0.1 second seed | Untested | As 4D2: tier 3 is odd, so no extra roll. Tier 1 is row 2D5. |
+| 4I1 | Items | Prudentium Essence and Tertium Essence | Missing | §2.2. |
+| 4I2 | Items | Prudentium Ingot, Nugget and Gemstone | Missing | §2.2. |
+| 4I3 | Items | Tertium Ingot, Nugget and Gemstone | Missing | §2.2. |
+| 4F1 | Farmland | Prudentium and Tertium Farmland blocks (moisture 0-7; crops plant and grow on them) | Missing | `minecraft:farmland` template (§2.1). |
+| 4F2 | Farmland | Never dry to dirt; a solid block above turns them to dirt | Missing | `BlockPart::random_tick` (§2.7, engine E2). Tier 1 is row 2F2. |
+| 4F3 | Farmland | Never trampled | Missing | `Hooks::farmland_trample` (§2.7, engine E3). Tier 1 is row 2F3. |
+| 4F4 | Farmland | Drops: silk touch itself, else dirt plus 25% of the tier's essence | Missing | §2.4. |
+| 4F5 | Farmland | Essence conversion across tiers (moisture kept; 25% pop of the replaced tier's essence) | Missing | `ItemPart::use_on` (§2.7, engine E5). Same tier passes; either direction converts. |
+| 4F6 | Farmland | Tier tooltip ("Tier: 2" green, "Tier: 3" gold) | Missing | `ItemPart::tooltip` (§2.7, engine E8); the tier-1 line shares the lang key fix (§7 F1). |
+| 4G1 | Growth | Crops on moist tier 2-3 farmland grow at moist-farmland speed | Missing | No code: `#minecraft:grows_crops` and `moisture > 0` (engine E4). |
+| 4R1 | Recipes | Essence tier-up (4 lower + Infusion Crystal) and uncraft (1 → 4 lower) | Missing | §2.5; the crystal remainder is row 2X1. |
+| 4R2 | Recipes | Block combine (4 lower blocks + Master Infusion Crystal) | Missing | §2.5; the master crystal stays undamaged (2X2). |
+| 4R3 | Recipes | Prudentium material chain (10: block, ingot, ingot block, nugget, gemstone, gemstone block, and their uncrafts) | Missing | §2.5. |
+| 4R4 | Recipes | Tertium material chain (10) | Missing | §2.5. |
+| 4R5 | Recipes | Prudentium and Tertium Farmland recipes (essence + farmland; `farmland_till` with a hoe) | Missing | §2.5, engine E10. |
+| 4T1 | Tags | Mineable, tool-tier and farmland block tags | Missing | §2.6. |
+| 4T2 | Tags | `c:` gem, ingot, nugget and storage tags; tool-material and armour-repair item tags | Missing | §2.6. |
+| 4K1 | Client | Prudentium (0x008C23) and Tertium (0xB74900) Farmland tint, block and item | Missing | `register_block_tint_sources` and a constant item tint (§2.3, engine E7). Tier 1 is row 2K1. |
+| 4N1 | Creative | The 16 new ids in the creative tab, upstream order (54 entries) | Missing | §4.4. |
+| 4A1 | Assets | Models, textures and blockstates load with no missing line | Missing | §4.4. |
+| 4A2 | Assets | English names for the 16 ids and the tier names | Missing | §4.4; adds `cropTier.mysticalagriculture.1` to `.3`. |
 
 ## Slice 5: Tiers 4-5 (imperium, supremium)
 
-The fourth and fifth tier, including supremium.
+The fourth and fifth tier, including supremium. The rows for essence apples, tier cruxes and tier-wide seed recipes are retired: none exists in 9.0.12 (see Slice 4).
 
 | Area | Feature | Status | Notes |
 |---|---|---|---|
@@ -169,11 +186,8 @@ The fourth and fifth tier, including supremium.
 | Items | Supremium essence, ingot, nugget and gemstone | Missing | As above. |
 | Blocks | Imperium and Supremium farmland | Missing | As in Slice 4. |
 | Blocks | Imperium and Supremium storage blocks | Missing | As in Slice 2. |
-| Growth | Crux gate for tiers 4 and 5 | Missing | As in Slice 4. |
 | Drops | Bonus seed and secondary seed rules for tiers 4 and 5 | Untested | Wired in MA-1 through `runtime::harvest` with the tier rule from the original's crop settings; no tier 4-5 farmland exists yet to test it in game. |
-| Recipes | Seed and crux recipes for tiers 4 and 5 | Missing | Altar-made; needs Slice 3. |
 | Items | Supremium-gated crystals and infusion catalysts | Missing | Not carried by the Horizon port. |
-| Items | Essence apples, tiers 4 and 5 | Missing | As in Slice 4. |
 | Items | Awakened supremium | Missing | Made by the awakening altar; machines are Slice 8. |
 
 ## Slice 6: Vanilla resource crops
