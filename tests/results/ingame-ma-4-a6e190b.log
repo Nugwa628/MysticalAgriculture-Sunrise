@@ -1,0 +1,407 @@
+== mysticalagriculture in game: suite ingame-ma-4, commit a6e190b, Sunrise 814d486, 2026-12-09T11:54Z
+== world mysticalagriculture-ingame-ma-4 in ~/code/mysticalagriculture-sunrise/.worktrees/ma-4-run/target/ingame/ingame-ma-4, socket /run/user/1000/mysticalagriculture-ingame-ma-4-1526185924.sock, with: nothing, modes: none
+== bind: blocks, states and items (z 0)
+PASS 4B1 mysticalagriculture:prudentium_block reads back (=mysticalagriculture:prudentium_block)
+PASS 4B1 mysticalagriculture:tertium_block reads back (=mysticalagriculture:tertium_block)
+PASS 4B2 mysticalagriculture:prudentium_ingot_block reads back (=mysticalagriculture:prudentium_ingot_block)
+PASS 4B2 mysticalagriculture:tertium_ingot_block reads back (=mysticalagriculture:tertium_ingot_block)
+PASS 4B3 mysticalagriculture:prudentium_gemstone_block reads back (=mysticalagriculture:prudentium_gemstone_block)
+PASS 4B3 mysticalagriculture:tertium_gemstone_block reads back (=mysticalagriculture:tertium_gemstone_block)
+PASS 4F1 mysticalagriculture:prudentium_farmland reads back (=mysticalagriculture:prudentium_farmland)
+PASS 4F1 mysticalagriculture:tertium_farmland reads back (=mysticalagriculture:tertium_farmland)
+PASS 4F1 mysticalagriculture:prudentium_farmland[moisture=0] reads back (=mysticalagriculture:prudentium_farmland[moisture=0])
+PASS 4F1 mysticalagriculture:prudentium_farmland[moisture=1] reads back (=mysticalagriculture:prudentium_farmland[moisture=1])
+PASS 4F1 mysticalagriculture:prudentium_farmland[moisture=2] reads back (=mysticalagriculture:prudentium_farmland[moisture=2])
+PASS 4F1 mysticalagriculture:prudentium_farmland[moisture=3] reads back (=mysticalagriculture:prudentium_farmland[moisture=3])
+PASS 4F1 mysticalagriculture:prudentium_farmland[moisture=4] reads back (=mysticalagriculture:prudentium_farmland[moisture=4])
+PASS 4F1 mysticalagriculture:prudentium_farmland[moisture=5] reads back (=mysticalagriculture:prudentium_farmland[moisture=5])
+PASS 4F1 mysticalagriculture:prudentium_farmland[moisture=6] reads back (=mysticalagriculture:prudentium_farmland[moisture=6])
+PASS 4F1 mysticalagriculture:prudentium_farmland[moisture=7] reads back (=mysticalagriculture:prudentium_farmland[moisture=7])
+PASS 4F1 mysticalagriculture:tertium_farmland[moisture=0] reads back (=mysticalagriculture:tertium_farmland[moisture=0])
+PASS 4F1 mysticalagriculture:tertium_farmland[moisture=1] reads back (=mysticalagriculture:tertium_farmland[moisture=1])
+PASS 4F1 mysticalagriculture:tertium_farmland[moisture=2] reads back (=mysticalagriculture:tertium_farmland[moisture=2])
+PASS 4F1 mysticalagriculture:tertium_farmland[moisture=3] reads back (=mysticalagriculture:tertium_farmland[moisture=3])
+PASS 4F1 mysticalagriculture:tertium_farmland[moisture=4] reads back (=mysticalagriculture:tertium_farmland[moisture=4])
+PASS 4F1 mysticalagriculture:tertium_farmland[moisture=5] reads back (=mysticalagriculture:tertium_farmland[moisture=5])
+PASS 4F1 mysticalagriculture:tertium_farmland[moisture=6] reads back (=mysticalagriculture:tertium_farmland[moisture=6])
+PASS 4F1 mysticalagriculture:tertium_farmland[moisture=7] reads back (=mysticalagriculture:tertium_farmland[moisture=7])
+PASS 4F1 control: setblock of mysticalagriculture:imperium_farmland (tier 4, not shipped) is refused and the block stays air
+PASS 4I1 give prudentium_essence 5 (=5)
+PASS 4I1 give tertium_essence 5 (=5)
+PASS 4I2 give prudentium_ingot 5 (=5)
+PASS 4I2 give prudentium_nugget 5 (=5)
+PASS 4I2 give prudentium_gemstone 5 (=5)
+PASS 4I3 give tertium_ingot 5 (=5)
+PASS 4I3 give tertium_nugget 5 (=5)
+PASS 4I3 give tertium_gemstone 5 (=5)
+== tags (on the bind blocks)
+PASS 4T1 mysticalagriculture:prudentium_block is in #minecraft:mineable/pickaxe (=1)
+PASS 4T1 mysticalagriculture:tertium_block is in #minecraft:mineable/pickaxe (=1)
+PASS 4T1 mysticalagriculture:prudentium_ingot_block is in #minecraft:mineable/pickaxe (=1)
+PASS 4T1 mysticalagriculture:tertium_ingot_block is in #minecraft:mineable/pickaxe (=1)
+PASS 4T1 mysticalagriculture:prudentium_gemstone_block is in #minecraft:mineable/pickaxe (=1)
+PASS 4T1 mysticalagriculture:tertium_gemstone_block is in #minecraft:mineable/pickaxe (=1)
+PASS 4T1 mysticalagriculture:prudentium_farmland is in #minecraft:mineable/shovel (=1)
+PASS 4T1 mysticalagriculture:tertium_farmland is in #minecraft:mineable/shovel (=1)
+PASS 4T1 mysticalagriculture:prudentium_farmland is in #minecraft:supports_crops (=1)
+PASS 4T1 mysticalagriculture:tertium_farmland is in #minecraft:supports_crops (=1)
+PASS 4T1 mysticalagriculture:prudentium_farmland is in #minecraft:grows_crops (=1)
+PASS 4T1 mysticalagriculture:tertium_farmland is in #minecraft:grows_crops (=1)
+PASS 4T1 mysticalagriculture:prudentium_ingot_block is in #minecraft:needs_stone_tool (=1)
+PASS 4T1 mysticalagriculture:tertium_ingot_block is in #minecraft:needs_stone_tool (=1)
+PASS 4T1 mysticalagriculture:prudentium_gemstone_block is in #minecraft:needs_iron_tool (=1)
+PASS 4T1 mysticalagriculture:tertium_gemstone_block is in #minecraft:needs_iron_tool (=1)
+PASS 4T2 mysticalagriculture:prudentium_block is in #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:tertium_block is in #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:prudentium_ingot_block is in #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:tertium_ingot_block is in #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:prudentium_gemstone_block is in #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:tertium_gemstone_block is in #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:prudentium_block is in #c:storage_blocks/prudentium_essence (=1)
+PASS 4T2 mysticalagriculture:prudentium_ingot_block is in #c:storage_blocks/prudentium_ingot (=1)
+PASS 4T2 mysticalagriculture:prudentium_gemstone_block is in #c:storage_blocks/prudentium_gemstone (=1)
+PASS 4T2 mysticalagriculture:tertium_block is in #c:storage_blocks/tertium_essence (=1)
+PASS 4T2 mysticalagriculture:tertium_ingot_block is in #c:storage_blocks/tertium_ingot (=1)
+PASS 4T2 mysticalagriculture:tertium_gemstone_block is in #c:storage_blocks/tertium_gemstone (=1)
+PASS 4T2 control: minecraft:stone is not in #c:storage_blocks/prudentium_essence (=0)
+PASS 4T1 control: minecraft:stone is not in #minecraft:grows_crops (=0)
+PASS 4T2 mysticalagriculture:prudentium_block is in item tag #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:tertium_block is in item tag #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:prudentium_ingot_block is in item tag #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:tertium_ingot_block is in item tag #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:prudentium_gemstone_block is in item tag #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:tertium_gemstone_block is in item tag #c:storage_blocks (=1)
+PASS 4T2 mysticalagriculture:prudentium_block is in item tag #c:storage_blocks/prudentium_essence (=1)
+PASS 4T2 mysticalagriculture:prudentium_ingot_block is in item tag #c:storage_blocks/prudentium_ingot (=1)
+PASS 4T2 mysticalagriculture:prudentium_gemstone_block is in item tag #c:storage_blocks/prudentium_gemstone (=1)
+PASS 4T2 mysticalagriculture:prudentium_gemstone is in item tag #c:gems (=1)
+PASS 4T2 mysticalagriculture:prudentium_gemstone is in item tag #c:gems/prudentium (=1)
+PASS 4T2 mysticalagriculture:prudentium_ingot is in item tag #c:ingots (=1)
+PASS 4T2 mysticalagriculture:prudentium_ingot is in item tag #c:ingots/prudentium (=1)
+PASS 4T2 mysticalagriculture:prudentium_nugget is in item tag #c:nuggets (=1)
+PASS 4T2 mysticalagriculture:prudentium_nugget is in item tag #c:nuggets/prudentium (=1)
+PASS 4T2 mysticalagriculture:prudentium_ingot is in item tag #mysticalagriculture:prudentium_tool_materials (=1)
+PASS 4T2 mysticalagriculture:prudentium_ingot is in item tag #mysticalagriculture:repairs_prudentium_armor (=1)
+PASS 4T2 mysticalagriculture:tertium_block is in item tag #c:storage_blocks/tertium_essence (=1)
+PASS 4T2 mysticalagriculture:tertium_ingot_block is in item tag #c:storage_blocks/tertium_ingot (=1)
+PASS 4T2 mysticalagriculture:tertium_gemstone_block is in item tag #c:storage_blocks/tertium_gemstone (=1)
+PASS 4T2 mysticalagriculture:tertium_gemstone is in item tag #c:gems (=1)
+PASS 4T2 mysticalagriculture:tertium_gemstone is in item tag #c:gems/tertium (=1)
+PASS 4T2 mysticalagriculture:tertium_ingot is in item tag #c:ingots (=1)
+PASS 4T2 mysticalagriculture:tertium_ingot is in item tag #c:ingots/tertium (=1)
+PASS 4T2 mysticalagriculture:tertium_nugget is in item tag #c:nuggets (=1)
+PASS 4T2 mysticalagriculture:tertium_nugget is in item tag #c:nuggets/tertium (=1)
+PASS 4T2 mysticalagriculture:tertium_ingot is in item tag #mysticalagriculture:tertium_tool_materials (=1)
+PASS 4T2 mysticalagriculture:tertium_ingot is in item tag #mysticalagriculture:repairs_tertium_armor (=1)
+PASS 4T2 control: a stick is not in item tag #c:ingots/prudentium (=0)
+== English names (give feedback and the tier lines)
+PASS 4A2 give mysticalagriculture:prudentium_block names it "Prudentium Block"
+PASS 4A2 give mysticalagriculture:tertium_block names it "Tertium Block"
+PASS 4A2 give mysticalagriculture:prudentium_ingot_block names it "Prudentium Ingot Block"
+PASS 4A2 give mysticalagriculture:tertium_ingot_block names it "Tertium Ingot Block"
+PASS 4A2 give mysticalagriculture:prudentium_gemstone_block names it "Prudentium Gemstone Block"
+PASS 4A2 give mysticalagriculture:tertium_gemstone_block names it "Tertium Gemstone Block"
+PASS 4A2 give mysticalagriculture:prudentium_farmland names it "Prudentium Farmland"
+PASS 4A2 give mysticalagriculture:tertium_farmland names it "Tertium Farmland"
+PASS 4A2 give mysticalagriculture:prudentium_essence names it "Prudentium Essence"
+PASS 4A2 give mysticalagriculture:tertium_essence names it "Tertium Essence"
+PASS 4A2 give mysticalagriculture:prudentium_ingot names it "Prudentium Ingot"
+PASS 4A2 give mysticalagriculture:prudentium_nugget names it "Prudentium Nugget"
+PASS 4A2 give mysticalagriculture:prudentium_gemstone names it "Prudentium Gemstone"
+PASS 4A2 give mysticalagriculture:tertium_ingot names it "Tertium Ingot"
+PASS 4A2 give mysticalagriculture:tertium_nugget names it "Tertium Nugget"
+PASS 4A2 give mysticalagriculture:tertium_gemstone names it "Tertium Gemstone"
+PASS 4A2 control: give minecraft:stick names it "Stick"
+PASS 4A2 tooltip.mysticalagriculture.tier with cropTier.mysticalagriculture.1 reads "Tier: 1"
+PASS 4A2 tooltip.mysticalagriculture.tier with cropTier.mysticalagriculture.2 reads "Tier: 2"
+PASS 4A2 tooltip.mysticalagriculture.tier with cropTier.mysticalagriculture.3 reads "Tier: 3"
+== tool tiers (x 0, z 10, survival)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prudentium_block","drops":{"mysticalagriculture:prudentium_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"
+PASS 4B1 wooden_pickaxe breaks prudentium_block (=yes)
+PASS 4D1 wooden_pickaxe on prudentium_block drops it x1 and nothing else of this mod (=1 1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prudentium_ingot_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minecr
+PASS 4B2 wooden_pickaxe breaks prudentium_ingot_block (=yes)
+PASS 4B2 wooden_pickaxe on prudentium_ingot_block drops nothing of this mod (=0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prudentium_ingot_block","drops":{"mysticalagriculture:prudentium_ingot_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,
+PASS 4B2 stone_pickaxe breaks prudentium_ingot_block (=yes)
+PASS 4D1 stone_pickaxe on prudentium_ingot_block drops it x1 and nothing else of this mod (=1 1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prudentium_gemstone_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"min
+PASS 4B3 wooden_pickaxe breaks prudentium_gemstone_block (=yes)
+PASS 4B3 wooden_pickaxe on prudentium_gemstone_block drops nothing of this mod (=0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prudentium_gemstone_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":130,"item":"mi
+PASS 4B3 stone_pickaxe breaks prudentium_gemstone_block (=yes)
+PASS 4B3 stone_pickaxe on prudentium_gemstone_block drops nothing of this mod (=0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prudentium_gemstone_block","drops":{"mysticalagriculture:prudentium_gemstone_block":1},"held":{"components":"{\"minecraft:damage\":1}","cou
+PASS 4B3 iron_pickaxe breaks prudentium_gemstone_block (=yes)
+PASS 4D1 iron_pickaxe on prudentium_gemstone_block drops it x1 and nothing else of this mod (=1 1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:tertium_block","drops":{"mysticalagriculture:tertium_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabi
+PASS 4B1 wooden_pickaxe breaks tertium_block (=yes)
+PASS 4D1 wooden_pickaxe on tertium_block drops it x1 and nothing else of this mod (=1 1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:tertium_ingot_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minecraft
+PASS 4B2 wooden_pickaxe breaks tertium_ingot_block (=yes)
+PASS 4B2 wooden_pickaxe on tertium_ingot_block drops nothing of this mod (=0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:tertium_ingot_block","drops":{"mysticalagriculture:tertium_ingot_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+PASS 4B2 stone_pickaxe breaks tertium_ingot_block (=yes)
+PASS 4D1 stone_pickaxe on tertium_ingot_block drops it x1 and nothing else of this mod (=1 1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:tertium_gemstone_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minecr
+PASS 4B3 wooden_pickaxe breaks tertium_gemstone_block (=yes)
+PASS 4B3 wooden_pickaxe on tertium_gemstone_block drops nothing of this mod (=0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:tertium_gemstone_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":130,"item":"minec
+PASS 4B3 stone_pickaxe breaks tertium_gemstone_block (=yes)
+PASS 4B3 stone_pickaxe on tertium_gemstone_block drops nothing of this mod (=0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:tertium_gemstone_block","drops":{"mysticalagriculture:tertium_gemstone_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,
+PASS 4B3 iron_pickaxe breaks tertium_gemstone_block (=yes)
+PASS 4D1 iron_pickaxe on tertium_gemstone_block drops it x1 and nothing else of this mod (=1 1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prudentium_block","drops":{},"held":null,"items_left_on_ground":0,"ok":true,"on_ground":[],"picked_up":{},"pos":[0,100,10],"ticks":406}
+PASS 4B1 hand breaks prudentium_block (=yes)
+PASS 4B1 hand on prudentium_block drops nothing of this mod (=0)
+== farmland block: planting (z 20)
+PASS 4F1 inferium_seeds plant on prudentium farmland (=mysticalagriculture:inferium_crop[age=0])
+PASS 4F1 wheat_seeds plant on prudentium farmland (=minecraft:wheat[age=0])
+PASS 4F1 inferium_seeds plant on tertium farmland (=mysticalagriculture:inferium_crop[age=0])
+PASS 4F1 wheat_seeds plant on tertium farmland (=minecraft:wheat[age=0])
+PASS 4F1 control: inferium seeds on stone place nothing (=yes)
+== dry-out (z 30; random_tick_speed 1000; water at x 25)
+PASS 4F2 prudentium farmland at moisture 7 with no water dries to moisture 0 (=mysticalagriculture:prudentium_farmland[moisture=0])
+PASS 4F2 prudentium farmland at moisture 0 with no water stays farmland (=mysticalagriculture:prudentium_farmland[moisture=0])
+PASS 4F2 prudentium farmland 3 blocks from water is wetted to 7 (=mysticalagriculture:prudentium_farmland[moisture=7])
+PASS 4F2 tertium farmland at moisture 7 with no water dries to moisture 0 (=mysticalagriculture:tertium_farmland[moisture=0])
+PASS 4F2 tertium farmland at moisture 0 with no water stays farmland (=mysticalagriculture:tertium_farmland[moisture=0])
+PASS 4F2 tertium farmland 3 blocks from water is wetted to 7 (=mysticalagriculture:tertium_farmland[moisture=7])
+PASS 4F2 control: vanilla farmland at moisture 0 with no crop turns to dirt (=minecraft:dirt)
+PASS 4F2 a solid block set above prudentium farmland turns it to dirt (=minecraft:dirt)
+PASS 4F2 a solid block set above tertium farmland turns it to dirt (=minecraft:dirt)
+== trample (z 40, survival)
+PASS 4F3 a survival player landing from 4 blocks leaves prudentium farmland (=mysticalagriculture:prudentium_farmland[moisture=7])
+PASS 4F3 a survival player landing from 4 blocks leaves tertium farmland (=mysticalagriculture:tertium_farmland[moisture=7])
+PASS 4F3 control: the same landing tramples vanilla farmland to dirt (=minecraft:dirt)
+== farmland drops (rows of 80 at z 50 and 54; silk touch at x 90)
+PASS 4F4 80 broken prudentium farmland drop 80 dirt (=80)
+PASS 4F4 80 broken prudentium farmland drop 6..36 prudentium essence (p 0.25) (=28, want 6..36)
+PASS 4F4 broken prudentium farmland drop no other tier's essence (=0)
+PASS 4F4 broken prudentium farmland drop no farmland (=0)
+  break 90 99 50: {"block":"minecraft:air","block_before":"mysticalagriculture:prudentium_farmland[moisture=7]","drops":{"mysticalagriculture:prudentium_farmland":1},"held":{"components":"{\"minecraft:damage\":1,\"mine
+PASS 4F4 a silk-touch shovel drops the prudentium farmland itself, no dirt (=1 0)
+PASS 4F4 80 broken tertium farmland drop 80 dirt (=80)
+PASS 4F4 80 broken tertium farmland drop 6..36 tertium essence (p 0.25) (=22, want 6..36)
+PASS 4F4 broken tertium farmland drop no other tier's essence (=0)
+PASS 4F4 broken tertium farmland drop no farmland (=0)
+  break 90 99 54: {"block":"minecraft:air","block_before":"mysticalagriculture:tertium_farmland[moisture=7]","drops":{"mysticalagriculture:tertium_farmland":1},"held":{"components":"{\"minecraft:damage\":1,\"minecraft:
+PASS 4F4 a silk-touch shovel drops the tertium farmland itself, no dirt (=1 0)
+== essence conversion (z 60 single plots, z 66 a row of 64; survival)
+PASS 4F5 (a) prudentium essence on vanilla farmland makes prudentium farmland, moisture kept (=mysticalagriculture:prudentium_farmland[moisture=5])
+PASS 4F5 (a) the conversion spends one essence (3 -> 2) (=2)
+PASS 4F5 (a) vanilla farmland pops no essence (inferium, tertium gained) (=0 0)
+PASS 4F5 (c) tertium essence on prudentium farmland makes tertium farmland, moisture kept (=mysticalagriculture:tertium_farmland[moisture=5])
+PASS 4F5 (c) one tertium essence is spent and no tertium or inferium pops (tertium -1, inferium 0) (=-1 0)
+  (c) prudentium essence popped: 0
+PASS 4F5 (d) inferium essence on tertium farmland converts down to inferium farmland, moisture kept (=mysticalagriculture:inferium_farmland[moisture=5])
+PASS 4F5 (d) one inferium essence is spent and no inferium or prudentium pops (inferium -1, prudentium 0) (=-1 0)
+  (d) tertium essence popped: 0
+PASS 4F5 control: prudentium essence on prudentium farmland leaves it (=mysticalagriculture:prudentium_farmland[moisture=5])
+PASS 4F5 control: prudentium essence on prudentium farmland is not spent (stays 3) (=3)
+PASS 4F5 control: prudentium essence on dirt leaves it (=minecraft:dirt)
+PASS 4F5 control: prudentium essence on dirt is not spent (stays 3) (=3)
+  (b) 64 inferium farmland at moisture 3, prudentium essence used on each
+  (b) uses 64, converted 64, prudentium essence left 0
+PASS 4F5 (b) 64 prudentium essence turn 64 inferium farmland into prudentium farmland at moisture 3 (=64)
+PASS 4F5 (b) all 64 prudentium essence are spent (=0)
+PASS 4F5 (b) 64 conversions pop 5..27 inferium essence (p 0.25) (=10, want 5..27)
+PASS 4F5 (b) the conversions pop no tertium essence (=0)
+== harvest (200 ripe inferium crops each: prudentium x 0..19, tertium x 30..49, inferium control x 60..79; z 70..79)
+  prudentium farmland: essence 295, seeds 221
+PASS 4D2 200 ripe crops on prudentium farmland drop 270..330 essence (200 + Bin(200, 1/2)) (=295, want 270..330)
+PASS 4D2 200 ripe crops on prudentium farmland drop 202..238 seeds (200 + Bin(200, 0.1)) (=221, want 202..238)
+  tertium farmland: essence 400, seeds 222
+PASS 4D3 200 ripe crops on tertium farmland drop exactly 400 essence (=400)
+PASS 4D3 200 ripe crops on tertium farmland drop 202..238 seeds (200 + Bin(200, 0.1)) (=222, want 202..238)
+  inferium farmland: essence 200, seeds 229
+PASS 4D2 control: 200 ripe crops on inferium farmland drop exactly 200 essence (2D5) (=200)
+  break 0 100 84: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":1,"mysticalagriculture:inferium_seeds":1},"held":null,"items_left_on_
+PASS 4D2 a ripe crop on prudentium farmland broken by hand drops 1..2 essence (=1, want 1..2)
+  break 6 100 84: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":2,"mysticalagriculture:inferium_seeds":1},"held":null,"items_left_on_
+PASS 4D2 a ripe crop on prudentium farmland broken by hand drops 1..2 essence (=2, want 1..2)
+  break 12 100 84: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":2,"mysticalagriculture:inferium_seeds":1},"held":null,"items_left_on_
+PASS 4D2 a ripe crop on prudentium farmland broken by hand drops 1..2 essence (=2, want 1..2)
+  break 20 100 84: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":2,"mysticalagriculture:inferium_seeds":1},"held":{"count":2,"item":"m
+PASS 4D3 a ripe crop on tertium farmland broken by hand drops 2 essence (=2)
+  break 26 100 84: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":2,"mysticalagriculture:inferium_seeds":1},"held":null,"items_left_on_
+PASS 4D3 a ripe crop on tertium farmland broken by hand drops 2 essence (=2)
+  break 32 100 84: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":2,"mysticalagriculture:inferium_seeds":1},"held":null,"items_left_on_
+PASS 4D3 a ripe crop on tertium farmland broken by hand drops 2 essence (=2)
+== growth (random_tick_speed 100, 600 ticks; 3 rows of 16 wheat per soil at z 89, 91, 93)
+  moist soil: mean age x100 262 over 48 wheat; soil at the row start now minecraft:farmland[moisture=7]
+  prudentium soil: mean age x100 260 over 48 wheat; soil at the row start now mysticalagriculture:prudentium_farmland[moisture=7]
+  tertium soil: mean age x100 304 over 48 wheat; soil at the row start now mysticalagriculture:tertium_farmland[moisture=7]
+  dry soil: mean age x100 110 over 48 wheat; soil at the row start now minecraft:farmland[moisture=0]
+PASS 4G1 wheat on moist prudentium farmland: mean age within 1.00 of moist vanilla (x100 difference) (=-2, want -100..100)
+PASS 4G1 wheat on moist tertium farmland: mean age within 1.00 of moist vanilla (x100 difference) (=42, want -100..100)
+PASS 4G1 control: wheat on moist vanilla farmland outgrows dry vanilla farmland (=yes)
+PASS 4G1 wheat on moist prudentium farmland outgrows dry vanilla farmland (=yes)
+PASS 4G1 wheat on moist tertium farmland outgrows dry vanilla farmland (=yes)
+== recipes (crafting table at 96 100 30)
+PASS 4R3 prudentium_block makes mysticalagriculture:prudentium_block x1 (=mysticalagriculture:prudentium_block x1)
+PASS 4R3 prudentium_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R3 control: prudentium_block with a stick for its first ingredient makes nothing (=empty)
+PASS 4R3 prudentium_block_uncraft makes mysticalagriculture:prudentium_essence x9 (=mysticalagriculture:prudentium_essence x9)
+PASS 4R3 prudentium_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 4R3 control: prudentium_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R3 prudentium_ingot makes mysticalagriculture:prudentium_ingot x1 (=mysticalagriculture:prudentium_ingot x1)
+PASS 4R3 prudentium_ingot: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R3 control: prudentium_ingot with a stick for its first ingredient makes nothing (=empty)
+PASS 4R3 prudentium_ingot_block makes mysticalagriculture:prudentium_ingot_block x1 (=mysticalagriculture:prudentium_ingot_block x1)
+PASS 4R3 prudentium_ingot_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R3 control: prudentium_ingot_block with a stick for its first ingredient makes nothing (=empty)
+PASS 4R3 prudentium_ingot_block_uncraft makes mysticalagriculture:prudentium_ingot x9 (=mysticalagriculture:prudentium_ingot x9)
+PASS 4R3 prudentium_ingot_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 4R3 control: prudentium_ingot_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R3 prudentium_ingot_recraft makes mysticalagriculture:prudentium_ingot x1 (=mysticalagriculture:prudentium_ingot x1)
+PASS 4R3 prudentium_ingot_recraft: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R3 control: prudentium_ingot_recraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R3 prudentium_ingot_uncraft makes mysticalagriculture:prudentium_nugget x9 (=mysticalagriculture:prudentium_nugget x9)
+PASS 4R3 prudentium_ingot_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 4R3 control: prudentium_ingot_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R3 prudentium_gemstone makes mysticalagriculture:prudentium_gemstone x1 (=mysticalagriculture:prudentium_gemstone x1)
+PASS 4R3 prudentium_gemstone: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R3 control: prudentium_gemstone with a stick for its first ingredient makes nothing (=empty)
+PASS 4R3 prudentium_gemstone_block makes mysticalagriculture:prudentium_gemstone_block x1 (=mysticalagriculture:prudentium_gemstone_block x1)
+PASS 4R3 prudentium_gemstone_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R3 control: prudentium_gemstone_block with a stick for its first ingredient makes nothing (=empty)
+PASS 4R3 prudentium_gemstone_block_uncraft makes mysticalagriculture:prudentium_gemstone x9 (=mysticalagriculture:prudentium_gemstone x9)
+PASS 4R3 prudentium_gemstone_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 4R3 control: prudentium_gemstone_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R1 prudentium_essence_uncraft makes mysticalagriculture:inferium_essence x4 (=mysticalagriculture:inferium_essence x4)
+PASS 4R1 prudentium_essence_uncraft: the result reaches the inventory and the inputs are consumed (=made=4 left=0)
+PASS 4R1 control: prudentium_essence_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R1 prudentium_essence makes mysticalagriculture:prudentium_essence x1 (=mysticalagriculture:prudentium_essence x1)
+PASS 4R1 prudentium_essence: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R1 prudentium_essence: the infusion crystal at damage 0 stays in the grid at damage 1 (=mysticalagriculture:infusion_crystal d=1 e=no)
+PASS 4R1 control: prudentium_essence with a stick for its first ingredient makes nothing (=empty)
+PASS 4R2 prudentium_block_combine makes mysticalagriculture:prudentium_block x1 (=mysticalagriculture:prudentium_block x1)
+PASS 4R2 prudentium_block_combine: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R2 prudentium_block_combine: the master infusion crystal stays in the grid undamaged (=mysticalagriculture:master_infusion_crystal d=0 e=no)
+PASS 4R2 control: prudentium_block_combine with a stick for its first ingredient makes nothing (=empty)
+PASS 4R5 prudentium_farmland makes mysticalagriculture:prudentium_farmland x1 (=mysticalagriculture:prudentium_farmland x1)
+PASS 4R5 prudentium_farmland: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R5 control: prudentium_farmland with a stick for its first ingredient makes nothing (=empty)
+PASS 4R5 prudentium_farmland_till: a wooden hoe + prudentium essence + dirt make prudentium farmland (=mysticalagriculture:prudentium_farmland x1)
+PASS 4R5 prudentium_farmland_till: the hoe stays in the grid with damage 1 (=minecraft:wooden_hoe d=1 e=no)
+PASS 4R5 prudentium_farmland_till: the crafted prudentium farmland reaches the inventory (=1)
+PASS 4R5 control: prudentium essence + dirt with no hoe make nothing (=empty)
+PASS 4R4 tertium_block makes mysticalagriculture:tertium_block x1 (=mysticalagriculture:tertium_block x1)
+PASS 4R4 tertium_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R4 control: tertium_block with a stick for its first ingredient makes nothing (=empty)
+PASS 4R4 tertium_block_uncraft makes mysticalagriculture:tertium_essence x9 (=mysticalagriculture:tertium_essence x9)
+PASS 4R4 tertium_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 4R4 control: tertium_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R4 tertium_ingot makes mysticalagriculture:tertium_ingot x1 (=mysticalagriculture:tertium_ingot x1)
+PASS 4R4 tertium_ingot: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R4 control: tertium_ingot with a stick for its first ingredient makes nothing (=empty)
+PASS 4R4 tertium_ingot_block makes mysticalagriculture:tertium_ingot_block x1 (=mysticalagriculture:tertium_ingot_block x1)
+PASS 4R4 tertium_ingot_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R4 control: tertium_ingot_block with a stick for its first ingredient makes nothing (=empty)
+PASS 4R4 tertium_ingot_block_uncraft makes mysticalagriculture:tertium_ingot x9 (=mysticalagriculture:tertium_ingot x9)
+PASS 4R4 tertium_ingot_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 4R4 control: tertium_ingot_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R4 tertium_ingot_recraft makes mysticalagriculture:tertium_ingot x1 (=mysticalagriculture:tertium_ingot x1)
+PASS 4R4 tertium_ingot_recraft: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R4 control: tertium_ingot_recraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R4 tertium_ingot_uncraft makes mysticalagriculture:tertium_nugget x9 (=mysticalagriculture:tertium_nugget x9)
+PASS 4R4 tertium_ingot_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 4R4 control: tertium_ingot_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R4 tertium_gemstone makes mysticalagriculture:tertium_gemstone x1 (=mysticalagriculture:tertium_gemstone x1)
+PASS 4R4 tertium_gemstone: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R4 control: tertium_gemstone with a stick for its first ingredient makes nothing (=empty)
+PASS 4R4 tertium_gemstone_block makes mysticalagriculture:tertium_gemstone_block x1 (=mysticalagriculture:tertium_gemstone_block x1)
+PASS 4R4 tertium_gemstone_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R4 control: tertium_gemstone_block with a stick for its first ingredient makes nothing (=empty)
+PASS 4R4 tertium_gemstone_block_uncraft makes mysticalagriculture:tertium_gemstone x9 (=mysticalagriculture:tertium_gemstone x9)
+PASS 4R4 tertium_gemstone_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 4R4 control: tertium_gemstone_block_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R1 tertium_essence_uncraft makes mysticalagriculture:prudentium_essence x4 (=mysticalagriculture:prudentium_essence x4)
+PASS 4R1 tertium_essence_uncraft: the result reaches the inventory and the inputs are consumed (=made=4 left=0)
+PASS 4R1 control: tertium_essence_uncraft with a stick for its first ingredient makes nothing (=empty)
+PASS 4R1 tertium_essence makes mysticalagriculture:tertium_essence x1 (=mysticalagriculture:tertium_essence x1)
+PASS 4R1 tertium_essence: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R1 tertium_essence: the infusion crystal at damage 0 stays in the grid at damage 1 (=mysticalagriculture:infusion_crystal d=1 e=no)
+PASS 4R1 control: tertium_essence with a stick for its first ingredient makes nothing (=empty)
+PASS 4R2 tertium_block_combine makes mysticalagriculture:tertium_block x1 (=mysticalagriculture:tertium_block x1)
+PASS 4R2 tertium_block_combine: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R2 tertium_block_combine: the master infusion crystal stays in the grid undamaged (=mysticalagriculture:master_infusion_crystal d=0 e=no)
+PASS 4R2 control: tertium_block_combine with a stick for its first ingredient makes nothing (=empty)
+PASS 4R5 tertium_farmland makes mysticalagriculture:tertium_farmland x1 (=mysticalagriculture:tertium_farmland x1)
+PASS 4R5 tertium_farmland: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 4R5 control: tertium_farmland with a stick for its first ingredient makes nothing (=empty)
+PASS 4R5 tertium_farmland_till: a wooden hoe + tertium essence + dirt make tertium farmland (=mysticalagriculture:tertium_farmland x1)
+PASS 4R5 tertium_farmland_till: the hoe stays in the grid with damage 1 (=minecraft:wooden_hoe d=1 e=no)
+PASS 4R5 tertium_farmland_till: the crafted tertium farmland reaches the inventory (=1)
+PASS 4R5 control: tertium essence + dirt with no hoe make nothing (=empty)
+PASS 4R1 control: four inferium essence around a crystal make prudentium essence, never tertium (=mysticalagriculture:prudentium_essence x1)
+== tints (farmland x 0..20, z 104..115 seen from above; hotbar slots in the inventory screen)
+  screenshot: tests/results/ma4-farmland-tint.png
+  patch mean RGB: vanilla 83 46 18; prudentium 2 26 4; tertium 60 15 3
+PASS 4K1 control: the vanilla farmland patch is brown (R > G > B) (=RGB)
+PASS 4K1 the prudentium patch is green: R > G is no (=no)
+PASS 4K1 the prudentium patch is green: G > R and G > B (=G)
+PASS 4K1 the prudentium patch is the vanilla patch times 0x008C23 (=yes)
+  prudentium / vanilla per channel: yes
+PASS 4K1 the tertium patch is orange: R > G > B (=RGB)
+PASS 4K1 the tertium patch is the vanilla patch times 0xB74900 (=yes)
+  tertium / vanilla per channel: yes
+  screenshot: tests/results/ma4-hotbar-tint.png
+  item RGB: vanilla farmland 97 70 49; prudentium 1 39 7; tertium 70 20 1
+PASS 4K1 control: the vanilla farmland item is brown (R > G) (=yes)
+PASS 4K1 the prudentium farmland item is green: G > R and G > B (=G)
+PASS 4K1 the prudentium farmland item is the vanilla item times 0x008C23 (=yes)
+PASS 4K1 the tertium farmland item is orange: R > G > B (=RGB)
+PASS 4K1 the tertium farmland item is the vanilla item times 0xB74900 (=yes)
+== creative tab and the farmland tooltips
+  the mysticalagriculture tab is at 182,70 on page 2
+  screenshot: tests/results/ma4-tip-none.png
+  screenshot: tests/results/ma4-tip-inferium.png
+  hover mysticalagriculture:inferium_farmland: text colour added 108 0 0 (yellow green gold) -> yellow; text readout []
+  screenshot: tests/results/ma4-tip-prudentium.png
+  hover mysticalagriculture:prudentium_farmland: text colour added 0 144 0 (yellow green gold) -> green; text readout []
+  screenshot: tests/results/ma4-tip-tertium.png
+  hover mysticalagriculture:tertium_farmland: text colour added 0 0 126 (yellow green gold) -> gold; text readout []
+  screenshot: tests/results/ma4-tip-stick.png
+  hover minecraft:stick: text colour added 0 0 0 (yellow green gold) -> none; text readout []
+PASS 4N1 control: the Building Blocks tab (first item minecraft:oak_log) is found (=yes)
+PASS 4N1 the mysticalagriculture tab lists 54 entries (the tab scrolled to its end) (=54)
+PASS 4N1 the tab lists the 54 ids in the 9.0.12 order (=mysticalagriculture:prosperity_block mysticalagriculture:inferium_block mysticalagriculture:prudentium_block mysticalagriculture:tertium_block mysticalagriculture:soulium_block mysticalagriculture:prosperity_ingot_block mysticalagriculture:inferium_ingot_block mysticalagriculture:prudentium_ingot_block mysticalagriculture:tertium_ingot_block mysticalagriculture:soulium_ingot_block mysticalagriculture:prosperity_gemstone_block mysticalagriculture:inferium_gemstone_block mysticalagriculture:prudentium_gemstone_block mysticalagriculture:tertium_gemstone_block mysticalagriculture:soulium_gemstone_block mysticalagriculture:inferium_farmland mysticalagriculture:prudentium_farmland mysticalagriculture:tertium_farmland mysticalagriculture:prosperity_ore mysticalagriculture:deepslate_prosperity_ore mysticalagriculture:inferium_ore mysticalagriculture:deepslate_inferium_ore mysticalagriculture:soulium_ore mysticalagriculture:soulstone mysticalagriculture:soulstone_cobble mysticalagriculture:infusion_pedestal mysticalagriculture:infusion_altar mysticalagriculture:prosperity_shard mysticalagriculture:inferium_essence mysticalagriculture:prudentium_essence mysticalagriculture:tertium_essence mysticalagriculture:prosperity_ingot mysticalagriculture:inferium_ingot mysticalagriculture:prudentium_ingot mysticalagriculture:tertium_ingot mysticalagriculture:soulium_ingot mysticalagriculture:prosperity_nugget mysticalagriculture:inferium_nugget mysticalagriculture:prudentium_nugget mysticalagriculture:tertium_nugget mysticalagriculture:soulium_nugget mysticalagriculture:prosperity_gemstone mysticalagriculture:inferium_gemstone mysticalagriculture:prudentium_gemstone mysticalagriculture:tertium_gemstone mysticalagriculture:soulium_gemstone mysticalagriculture:prosperity_seed_base mysticalagriculture:soulium_dust mysticalagriculture:infusion_crystal mysticalagriculture:master_infusion_crystal mysticalagriculture:fertilized_essence mysticalagriculture:mystical_fertilizer mysticalagriculture:wand mysticalagriculture:inferium_seeds)
+PASS 4F6 the hovered inferium farmland adds a yellow tier name (Tier: 1, F1) (=yellow)
+PASS 4F6 the hovered prudentium farmland adds a green tier name (Tier: 2) (=green)
+PASS 4F6 the hovered tertium farmland adds a gold tier name (Tier: 3) (=gold)
+PASS 4F6 control: the hovered stick adds no tier colour (=none)
+== assets (game log scan after quit)
+PASS 4A1 control: the game log names the mod as started (=1, want 1..99)
+PASS 4A1 no missing model, texture or blockstate line names the mod (=0)
+== rows (## Slice 4:)
+ROW 4B1    ok       pass=6 fail=0 skip=0
+ROW 4B2    ok       pass=8 fail=0 skip=0
+ROW 4B3    ok       pass=12 fail=0 skip=0
+ROW 4D1    ok       pass=6 fail=0 skip=0
+ROW 4D2    ok       pass=6 fail=0 skip=0
+ROW 4D3    ok       pass=5 fail=0 skip=0
+ROW 4I1    ok       pass=2 fail=0 skip=0
+ROW 4I2    ok       pass=3 fail=0 skip=0
+ROW 4I3    ok       pass=3 fail=0 skip=0
+ROW 4F1    ok       pass=24 fail=0 skip=0
+ROW 4F2    ok       pass=9 fail=0 skip=0
+ROW 4F3    ok       pass=3 fail=0 skip=0
+ROW 4F4    ok       pass=10 fail=0 skip=0
+ROW 4F5    ok       pass=15 fail=0 skip=0
+ROW 4F6    ok       pass=4 fail=0 skip=0
+ROW 4G1    ok       pass=5 fail=0 skip=0
+ROW 4R1    ok       pass=15 fail=0 skip=0
+ROW 4R2    ok       pass=8 fail=0 skip=0
+ROW 4R3    ok       pass=30 fail=0 skip=0
+ROW 4R4    ok       pass=30 fail=0 skip=0
+ROW 4R5    ok       pass=14 fail=0 skip=0
+ROW 4T1    ok       pass=17 fail=0 skip=0
+ROW 4T2    ok       pass=42 fail=0 skip=0
+ROW 4K1    ok       pass=11 fail=0 skip=0
+ROW 4N1    ok       pass=3 fail=0 skip=0
+ROW 4A1    ok       pass=2 fail=0 skip=0
+ROW 4A2    ok       pass=20 fail=0 skip=0
+RESULT pass=313 fail=0 skip=0
