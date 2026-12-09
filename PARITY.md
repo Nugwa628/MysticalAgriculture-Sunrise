@@ -110,7 +110,7 @@ The altar, its pedestals, the wand, the prosperity seed base and the infusion re
 
 | ID | Area | Feature | Status | Notes |
 |---|---|---|---|---|
-| 3B1 | Blocks | Infusion Altar block (10.0/12.0, pickaxe, needs a tool, 23-box shape, drops itself) | Missing | Templateless declaration with the exact `ALTAR_SHAPE` (`docs/slices/ma-3.md` §2.1). |
+| 3B1 | Blocks | Infusion Altar block (10.0/12.0, pickaxe, needs a tool, 21-box shape, drops itself) | Missing | Declaration with the exact 21-box `ALTAR_SHAPE` (`docs/slices/ma-3.md` §2.1). |
 | 3B2 | Blocks | Infusion Pedestal block (10.0/12.0, pickaxe, needs a tool, 10-box shape, drops itself) | Missing | Templateless declaration with the exact `PEDESTAL_SHAPE` (§2.1). |
 | 3I1 | Items | Wand (one per stack) | Missing | `minecraft:stick` template, `max_stack_size` 1 (§2.3). |
 | 3I2 | Items | Prosperity Seed Base | Missing | `minecraft:iron_nugget` template (§2.3). |

@@ -68,10 +68,6 @@ pub(crate) fn on_trample(host: &mut dyn ServerHost, event: &mut FarmlandTrampleE
 
 /// The tags were published (a world's data load, `/reload`, or a client receiving its server's tags): rebuild the till
 /// kind's [`Lookup`] from this generation.
-#[allow(
-    dead_code,
-    reason = "lib.rs delegates tags_updated here at the MA-2 fan-in"
-)]
 pub(crate) fn on_tags_updated(context: &dyn ReloadContext) {
     let lookup = Arc::new(Lookup::read(context));
     if let Ok(mut current) = LOOKUP.write() {

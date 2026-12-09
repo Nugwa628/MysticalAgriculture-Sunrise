@@ -32,7 +32,7 @@ Cucumber by BlakeBr0 (<https://github.com/BlakeBr0/Cucumber>, branch `26.1`, com
 behind Mystical Agriculture's ore blocks, reusable items and colour helpers. This port does not carry its code. It
 re-implements, in Sunrise data and Rust, the behaviour Mystical Agriculture 9.0.12 takes from it:
 
-- `BaseOreBlock`: the ore experience ranges, expressed through the vanilla ore templates named in `data/*/sunrise/block/`.
+- `BaseOreBlock`: the ore experience ranges, implemented via `BlockPart::exp_drop` in `src/ores.rs`.
 - `BaseReusableItem`: the infusion crystals' use count, crafting remainder and tooltips.
 - `ColorHelper`: the infusion crystal's saturation tint.
 - `assets/mysticalagriculture/lang/en_us.json` carries three of Cucumber's English strings

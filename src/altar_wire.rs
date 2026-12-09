@@ -1,8 +1,4 @@
 //! The Infusion Altar contract every MA-3 module shares: pedestal offsets, timings, saved keys and slot numbers.
-#![allow(
-    dead_code,
-    reason = "the seam contract; the altar, recipe and client lanes consume it"
-)]
 
 /// The pedestal positions relative to the altar, in upstream order, which is the recipe slot order.
 pub(crate) const PEDESTAL_OFFSETS: [[i32; 3]; 8] = [

@@ -41,7 +41,7 @@ use mod_api::{
     self, BlockDropsEvent, ClientHost, FarmlandTrampleEvent, Flow, Hooks, LevelHost,
     LootDropsEvent, RegisterBlockTintSourcesEvent, RegisterItemTintSourcesEvent, Registrar,
     RegistrationContext, ReloadContext, RenderGuiPostEvent, ServerAboutToStartEvent, ServerHost,
-    ServerStoppedEvent, TagsUpdatedEvent,
+    ServerStoppedEvent, TagsUpdateCause, TagsUpdatedEvent,
 };
 
 #[derive(Default)]
@@ -74,10 +74,12 @@ impl Hooks for Mod {
         farmland::on_trample(host, event)
     }
 
-    /// Cache hoe durability and recipe-named item ids for `farmland_till`, then the infusion recipes, after tags load.
-    fn tags_updated(&self, context: &dyn ReloadContext, _: &mut TagsUpdatedEvent) {
+    /// Cache hoe durability and recipe-named item ids for `farmland_till`, then the infusion recipes on server data load.
+    fn tags_updated(&self, context: &dyn ReloadContext, event: &mut TagsUpdatedEvent) {
         farmland::on_tags_updated(context);
-        infusion_recipe::on_tags_updated(context);
+        if matches!(event.cause, TagsUpdateCause::ServerDataLoad { .. }) {
+            infusion_recipe::on_tags_updated(context);
+        }
     }
 
     /// A fresh server starts with no infusion recipes cached.
