@@ -141,7 +141,7 @@ const GOLDEN_GAMMA: u64 = 0x9E37_79B9_7F4A_7C15;
 static SEED: OnceLock<AtomicU64> = OnceLock::new();
 
 /// A uniform draw in [0, 1) from the top 53 bits of the next SplitMix64 output, lock-free.
-fn next_f64() -> f64 {
+pub(crate) fn next_f64() -> f64 {
     let state = SEED.get_or_init(|| AtomicU64::new(RandomState::new().hash_one(0u8)));
     let mut z = state
         .fetch_add(GOLDEN_GAMMA, Ordering::Relaxed)

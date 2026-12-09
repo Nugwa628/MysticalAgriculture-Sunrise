@@ -136,11 +136,17 @@ w(){ c wait "$1" >/dev/null; }
 long_wait(){ local left=$1; while [ "$left" -gt 1000 ]; do w 1000; left=$((left - 1000)); done; w "$left"; } # TICKS, in pieces inside the 90 s reply timeout
 
 # ---- The game: one singleplayer client, started by this suite, in its own process group.
-launch(){ # fresh|again: fresh also sets day, no daylight cycle, clear weather, peaceful and tile drops
+launch(){ # fresh|again [vanilla]: fresh also sets day, no daylight cycle, clear weather, peaceful and block drops; vanilla swaps the test terrain for seeded worldgen
   [ -z "$GAME_PID" ] || { no "SETUP launch while this suite's game still runs"; exit 1; }
-  echo "== launch ${1:-again}: $(date -u +%H:%M:%SZ)" >> "$GAMELOG"
+  local terrain=(--test-terrain)
+  case ${2:-} in
+    '') ;;
+    vanilla) terrain=(--seed "${SEED:-1}") ;;
+    *) no "SETUP launch: unknown option ${2}"; exit 1 ;;
+  esac
+  echo "== launch ${1:-again}${2:+ $2}: $(date -u +%H:%M:%SZ)" >> "$GAMELOG"
   setsid cargo sunrise-mod run --resources "$RESOURCES" "${WITH_ARGS[@]}" -- --control "${WINDOW_ARGS[@]}" \
-    --control-socket "$SOCK" --game-dir "$GAME_DIR" --world "$WORLD" --creative --test-terrain --render-distance 4 \
+    --control-socket "$SOCK" --game-dir "$GAME_DIR" --world "$WORLD" --creative "${terrain[@]}" --render-distance 4 \
     >> "$GAMELOG" 2>&1 &
   GAME_PID=$!
   local deadline=$((SECONDS + ${LAUNCH_TIMEOUT:-600})) pgid
@@ -153,7 +159,7 @@ launch(){ # fresh|again: fresh also sets day, no daylight cycle, clear weather, 
   done
   c --timeout 180 wait-ready >/dev/null || { no "SETUP the world did not become ready; see $GAMELOG"; exit 1; }
   if [ "${1:-}" = fresh ]; then
-    for k in "time set day" "gamerule advance_time false" "weather clear" "difficulty peaceful" "gamerule do_tile_drops true"; do cmd "$k"; done
+    for k in "time set day" "gamerule advance_time false" "weather clear" "difficulty peaceful" "gamerule block_drops true"; do cmd "$k"; done
   fi
 }
 shutdown(){ # quit the game this suite started; TERM then KILL its process group if it does not leave
@@ -217,7 +223,7 @@ test_count(){ # CONDITION...: the count `execute if CONDITION` reports, 0 when t
 import json, re, sys
 d = json.load(sys.stdin)
 chat = " ".join(str(x) for x in d.get("chat", []))
-m = re.search(r"count:\s*(\d+)", chat)
+m = re.search(r"count:\s*(\d+)", chat, re.I)
 if m:
     print(m.group(1))
 elif "Test passed" in chat:

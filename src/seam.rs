@@ -10,6 +10,10 @@ pub const INFERIUM_ESSENCE: &str = runtime::ESSENCE;
 pub const INFERIUM_SEEDS: &str = runtime::SEEDS;
 /// The inferium crop block (it has no item of its own).
 pub const INFERIUM_CROP: &str = runtime::CROP;
+/// The creative tab holding this mod's content.
+pub const CREATIVE_TAB: &str = "mysticalagriculture:creative_tab";
+/// The item tag of both infusion crystals, which an add-on's recipe may name as a remainder source.
+pub const INFUSION_CRYSTALS: &str = "mysticalagriculture:infusion_crystals";
 /// The recipe group farmland recipes share, an add-on's farmland included.
 pub const FARMLAND_RECIPE_GROUP: &str = "mysticalagriculture:farmland";
 
@@ -124,6 +128,8 @@ mod tests {
             INFERIUM_SEEDS,
             INFERIUM_CROP,
             FARMLAND_RECIPE_GROUP,
+            CREATIVE_TAB,
+            INFUSION_CRYSTALS,
         ]
         .into_iter()
         .chain(tier_ids)
@@ -138,6 +144,8 @@ mod tests {
         assert_eq!(INFERIUM_SEEDS, "mysticalagriculture:inferium_seeds");
         assert_eq!(INFERIUM_CROP, "mysticalagriculture:inferium_crop");
         assert_eq!(FARMLAND_RECIPE_GROUP, "mysticalagriculture:farmland");
+        assert_eq!(CREATIVE_TAB, "mysticalagriculture:creative_tab");
+        assert_eq!(INFUSION_CRYSTALS, "mysticalagriculture:infusion_crystals");
     }
 
     #[test]

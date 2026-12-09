@@ -1,8 +1,8 @@
 # Parity audit: Mystical Agriculture
 
-**Parity: 11%** (13 of 118 rows are Same). Slice 1 rests on the MA-1 in-game run; every other row is still Missing or Untested. Rows are filled in, split per crop, item and recipe from the 9.0.12 registry, and re-counted as each slice lands.
+**Parity: 8%** (13 of 155 rows are Same). Slice 1 rests on the MA-1 in-game run; every other row is still Missing, Untested or Engine-blocked. Rows are filled in, split per crop, item and recipe from the 9.0.12 registry, and re-counted as each slice lands.
 
-Same 13 · Differs 0 · Missing 103 · Untested 2 · Engine-blocked 0
+Same 13 · Differs 0 · Missing 138 · Untested 3 · Engine-blocked 1
 
 Original: Mystical Agriculture 9.0.12 (Minecraft 26.1.2, MIT, [BlakeBr0/MysticalAgriculture](https://github.com/BlakeBr0/MysticalAgriculture)). Port: Sunrise Dev 814d486, `sunrise-mod.toml` 0.1.0-alpha.1. The parity baseline is 9.0.12 and only 9.0.12.
 
@@ -47,26 +47,61 @@ The inferium crop and essence loop the Horizon port carried, wired to Sunrise in
 
 ## Slice 2: Foundations and ores
 
-Raw materials, storage blocks, ores and the worldgen that places them.
+Ores, the prosperity, inferium and soulium material chains, soulstone, inferium farmland, both fertilizers, both infusion crystals, worldgen and tags (`docs/slices/ma-2.md` in the coordination repository). Row IDs are `2<area><n>`.
 
-| Area | Feature | Status | Notes |
-|---|---|---|---|
-| Items | Prosperity Shard | Missing | Not carried by the Horizon port. |
-| Items | Prosperity Gemstone and Nugget | Missing | Not carried by the Horizon port. |
-| Items | Inferium Nugget | Missing | Not carried by the Horizon port. |
-| Blocks | Inferium, Prosperity and other storage blocks | Missing | Per-block rows are split from the 9.0.12 registry when the audit starts. |
-| Blocks | Inferium Ore (stone, deepslate) | Missing | Stone and deepslate templates; engine-checks family 10: available. |
-| Blocks | Prosperity Ore (stone, deepslate) | Missing | As above. |
-| Blocks | Nether and End ore variants | Missing | Nether and end templates; engine-checks family 10: available. |
-| Worldgen | Configured and placed features for each ore | Missing | Data-only `data/<ns>/worldgen/`. |
-| Worldgen | Biome modifiers (`neoforge:add_features`) | Missing | Data-only `data/<ns>/neoforge/biome_modifier/`. |
-| Worldgen | Config toggles gating each ore | Missing | A workaround at the pin: a custom `LoadCondition` backed by the Common config (engine-checks family 10). |
-| Items | Essence fuels (burn times) | Missing | `minecraft:cooking_fuel` item component (engine-checks family 6: available). |
-| Items | Mystical Fertilizer | Missing | Not carried by the Horizon port. |
-| Tags | Mineable and tool-tier block tags for ores | Missing | Not carried by the Horizon port. |
-| Tags | Item and block tags the original ships (`c:` ore and ingot tags) | Missing | Tags ignore top-level load conditions (engine-checks family 11, limit 3). |
-| Client | Crop flower tint | Missing | Needs `register_block_tint_sources` (engine-checks family 14: available). |
-| Creative | Creative tab with the mod's items | Missing | Needs `data/<ns>/sunrise/creative_tab/*.json` (engine-checks family 15: available). |
+| ID | Area | Feature | Status | Notes |
+|---|---|---|---|---|
+| 2B1 | Blocks | Prosperity Ore and Deepslate Prosperity Ore (iron tool) | Missing | `lapis_ore` / `deepslate_lapis_ore` templates (3.0/3.0 and 4.5/3.0, experience 2-5); pickaxe, `needs_iron_tool`. |
+| 2B2 | Blocks | Inferium Ore and Deepslate Inferium Ore (stone tool) | Missing | The same templates; pickaxe, `needs_stone_tool`. |
+| 2B3 | Blocks | Soulium Ore (any pickaxe) | Missing | `diamond_ore` template (3.0/3.0, experience 3-7); pickaxe only. |
+| 2B4 | Blocks | Soulstone and Cobbled Soulstone | Missing | `stone` and `cobblestone` templates (1.5/6.0, 2.0/6.0). Carried because soulstone holds the soulium ore (`docs/slices/ma-2.md` §1.3). |
+| 2B5 | Blocks | Prosperity, Inferium and Soulium Blocks (essence storage) | Missing | `stone` template with hardness 4.0 and resistance 6.0; pickaxe. |
+| 2B6 | Blocks | Prosperity, Inferium and Soulium Ingot Blocks (stone tool) | Missing | `iron_block` template (5.0/6.0); pickaxe, `needs_stone_tool`. |
+| 2B7 | Blocks | Prosperity, Inferium and Soulium Gemstone Blocks (iron tool) | Missing | `iron_block` template; pickaxe, `needs_iron_tool`. |
+| 2D1 | Drops | Prosperity ores: 1-4 shards, silk touch keeps the ore, experience 2-5 | Missing | Carried loot tables, fortune `ore_drops`. |
+| 2D2 | Drops | Inferium ores: 2-4 inferium essence, silk touch, experience 2-5 | Missing | As 2D1. |
+| 2D3 | Drops | Soulium Ore: 1-3 soulium dust, silk touch, experience 3-7 | Missing | As 2D1. |
+| 2D4 | Drops | Soulstone drops Cobbled Soulstone (silk: itself); storage blocks drop themselves | Missing | Carried loot tables. |
+| 2D5 | Drops | Inferium crop on Inferium Farmland: 1 essence, 0.2 second seed (tier 1 of `runtime::harvest`) | Missing | The MA-1 harvest code, untested on essence farmland until the farmland block ships. The 10% Fertilized Essence drop is not part of the inferium crop (see Slice 6). |
+| 2I1 | Items | Prosperity Shard | Missing | `iron_nugget` template. |
+| 2I2 | Items | Prosperity Nugget and Gemstone | Missing | `iron_nugget` template. |
+| 2I3 | Items | Inferium Nugget and Gemstone | Missing | `iron_nugget` template. |
+| 2I4 | Items | Soulium Dust, Ingot, Nugget and Gemstone | Missing | `iron_nugget` template. |
+| 2I5 | Items | Fertilized Essence (item and tooltip) | Missing | `stick` template plus an item Part; tooltip "10% Drop Chance". |
+| 2I6 | Items | Mystical Fertilizer (item and tooltip) | Missing | `stick` template plus an item Part; tooltip "Instantly grows a crop or sapling." |
+| 2I7 | Items | Infusion Crystal: 1000 uses, one per stack, no durability bar, uses-left tooltip, enchantable | Missing | `stick` template with `max_stack_size` 1 and `max_damage` 999; `item_bar` hides the bar. |
+| 2I8 | Items | Master Infusion Crystal: unlimited uses, glint | Missing | `stick` template with `enchantment_glint_override`; no durability. Its recipe needs supremium and stays in Slice 5. |
+| 2R1 | Recipes | Prosperity chain (12) | Missing | Carried recipes: ingot, gemstone, three blocks and their uncrafts, nugget recraft and uncraft, ore smelting. |
+| 2R2 | Recipes | Inferium chain (9) | Missing | Carried recipes; `inferium_ingot` is already shipped. |
+| 2R3 | Recipes | Soulium chain (11) | Missing | Carried recipes; the storage block is nine dust. |
+| 2R4 | Recipes | Soulstone smelting | Missing | Cobbled soulstone smelts to soulstone. |
+| 2R5 | Recipes | Infusion Crystal recipe | Missing | Shaped, essence, shards and a diamond. |
+| 2R6 | Recipes | Mystical Fertilizer recipes (bone meal ×4, fertilized essence ×8) | Missing | Two carried recipes. |
+| 2R7 | Recipes | Inferium Farmland recipe (essence + farmland) | Missing | Shapeless, group `mysticalagriculture:farmland`. |
+| 2R8 | Recipes | `farmland_till` recipe type: hoe + dirt, hoe + essence + dirt; the hoe takes 1 damage | Missing | `register_crafting_recipe_serializer` with `remaining_items` (engine-checks family 12). |
+| 2X1 | Logic | Infusion Crystal crafting remainder (1 damage per craft, gone after 1000; Unbreaking as 9.0.12) | Missing | Decision D-MA2-B: reproduces 9.0.12's Unbreaking quirk (a fresh bare crystal, enchantments dropped). `ItemPart::crafting_remainder`. |
+| 2X2 | Logic | Master Infusion Crystal remainder (never damaged) | Missing | The same Part; the remainder is a fresh crystal. |
+| 2F1 | Farmland | Inferium Farmland block (moisture 0-7; crops plant and grow on it) | Missing | `farmland` template. |
+| 2F2 | Farmland | Never dries to dirt; a solid block above turns it to dirt | Missing | `BlockPart::random_tick` replaces the template tick (engine-checks family 3). |
+| 2F3 | Farmland | Never trampled | Missing | `farmland_trample` cancel (engine-checks family 5). |
+| 2F4 | Farmland | Drops: silk touch itself, else dirt plus 25% inferium essence | Missing | Carried loot table. |
+| 2F5 | Farmland | Essence conversion of vanilla farmland (moisture kept) | Missing | `ItemPart::use_on` on inferium essence. Popping the old tier's essence on a tier change waits on Slice 4. |
+| 2G1 | Growth | Fertilized Essence grows mystical crops 2-5 ages and acts as bone meal elsewhere | Missing | Whether `LevelRef::bone_meal` returning true means a valid target or growth is measured in the 2G1 leg (`docs/slices/ma-2.md` F2). |
+| 2G2 | Growth | Mystical Fertilizer ripens crops at once and acts as bone meal elsewhere | Missing | Vanilla `CropBlock` targets are set to their maximum age. |
+| 2G3 | Growth | Mystical Fertilizer grows saplings into trees at once | Engine-blocked | The engine has no host sapling growth: `BlockClass` has no sapling kind and the only growth call is `LevelRef::bone_meal`, which rolls (`docs/slices/ma-2.md` F1). Workaround: a sapling gets no effect and the fertilizer is not spent. Decision D-MA2-A. |
+| 2W1 | Worldgen | Inferium ore feature (size 8, 16 per chunk, y −32..64) | Missing | Data-only `worldgen/` (engine-checks family 10). |
+| 2W2 | Worldgen | Prosperity ore feature (size 8, 12 per chunk, y −60..24) | Missing | As 2W1. |
+| 2W3 | Worldgen | Soulstone feature type with Soulium Ore (5% of placed blocks) | Missing | `register_feature_type` with the 9.0.12 draw order; new at the pin, not in the engine audit. |
+| 2W4 | Worldgen | Biome modifiers (overworld ores, nether soulstone) | Missing | Data-only `neoforge:add_features`; the config gate is in Slice 10. |
+| 2T1 | Tags | Mineable and tool-tier block tags | Missing | In-scope ids only (tags ignore load conditions, engine-checks family 11, limit 3). |
+| 2T2 | Tags | `c:` ore, storage, gem, ingot, nugget and fertilizer tags | Missing | As 2T1. |
+| 2T3 | Tags | Crop tags, farmland `supports_crops` / `grows_crops`, crystal `enchantable/durability` | Missing | As 2T1. |
+| 2T4 | Tags | `#mysticalagriculture:infusion_crystals` | Missing | Both crystals. |
+| 2K1 | Client | Inferium Farmland tint (block and item, 0x748E00) | Missing | `register_block_tint_sources` (engine-checks family 14); the item uses a constant tint. The inferium crop flower has no tint in 9.0.12. |
+| 2K2 | Client | Infusion Crystal tint (cyan fading to grey with use) | Missing | `register_item_tint_sources`. |
+| 2N1 | Creative | Creative tab `mysticalagriculture:creative_tab` | Missing | `creative_tab/creative_tab.json` (engine-checks family 15). |
+| 2A1 | Assets | Models, textures and blockstates load with no missing line | Missing | The game-log scan from MA-1. |
+| 2A2 | Assets | English names for every new block and item | Missing | One `en_us.json`. |
 
 ## Slice 3: Infusion Altar
 
@@ -97,8 +132,8 @@ Everything the second and third tier add on top of inferium.
 | Blocks | Prudentium and Tertium farmland | Missing | `minecraft:farmland` template; engine-checks family 3: `is_fertile` lets the farmland count as moist. |
 | Blocks | Prudentium and Tertium storage blocks | Missing | As in Slice 2. |
 | Growth | Farmland-tier growth speed | Missing | `crop_grow_pre` or `random_tick`; engine-checks family 3. |
-| Drops | Farmland-tier bonus seed chance | Untested | Wired in MA-1: `block_drops` plus `loot_drops` for explosions (engine-checks family 1) call `runtime::harvest`; no essence farmland exists yet to test it in game. |
-| Drops | Secondary seed drop | Untested | Wired in MA-1 through `runtime::harvest` with the tier rule from the original's crop settings; no essence farmland exists yet to test it in game. |
+| Drops | Farmland-tier bonus seed chance, tiers 2-3 | Untested | Wired in MA-1: `block_drops` plus `loot_drops` for explosions (engine-checks family 1) call `runtime::harvest`; no tier 2-3 farmland exists yet to test it in game. Tier 1 is row 2D5. |
+| Drops | Secondary seed drop, tiers 2-3 | Untested | Wired in MA-1 through `runtime::harvest` with the tier rule from the original's crop settings; no tier 2-3 farmland exists yet to test it in game. Tier 1 is row 2D5. |
 | Recipes | Seed and crux recipes for tiers 2 and 3 | Missing | Altar-made; needs Slice 3. |
 | Crops | Crux gate for tiers 2 and 3 | Missing | `random_tick` returns `Flow::Cancel` without the crux (engine-checks family 3). |
 | Items | Essence apples, tiers 2 and 3 | Missing | `minecraft:food` and `minecraft:consumable` components (engine-checks family 7). |
@@ -114,7 +149,7 @@ The fourth and fifth tier, including supremium.
 | Blocks | Imperium and Supremium farmland | Missing | As in Slice 4. |
 | Blocks | Imperium and Supremium storage blocks | Missing | As in Slice 2. |
 | Growth | Crux gate for tiers 4 and 5 | Missing | As in Slice 4. |
-| Drops | Bonus seed and secondary seed rules for tiers 4 and 5 | Missing | As in Slice 4. |
+| Drops | Bonus seed and secondary seed rules for tiers 4 and 5 | Untested | Wired in MA-1 through `runtime::harvest` with the tier rule from the original's crop settings; no tier 4-5 farmland exists yet to test it in game. |
 | Recipes | Seed and crux recipes for tiers 4 and 5 | Missing | Altar-made; needs Slice 3. |
 | Items | Supremium-gated crystals and infusion catalysts | Missing | Not carried by the Horizon port. |
 | Items | Essence apples, tiers 4 and 5 | Missing | As in Slice 4. |
@@ -134,9 +169,10 @@ The crops that grow vanilla resources, grouped by what they yield.
 | Items | Seed and essence items for every vanilla resource crop | Missing | Registered from data, one item JSON per crop. |
 | Recipes | Seed recipes per crop, through the altar | Missing | Altar-made; needs Slice 3. |
 | Recipes | Essence-to-resource crafting for every crop | Missing | Vanilla crafting grid. |
+| Drops | Fertilized Essence, 10% from resource crops (not inferium) | Missing | `MysticalCropBlock.getDrops` rolls `fertilizedEssenceChance` 0.1; `InferiumCropBlock.getDrops` never does. The item ships in Slice 2 (2I5). |
 | Drops | Each crop's resource drop through its loot table | Missing | 26.3 loot dialect, as the inferium table. |
 | Config | Per-crop enable flags and the `crop_enabled` load condition | Missing | Needs `register_load_condition`; unknown condition ids refuse the whole recipe load (engine-checks family 11, limit 2). |
-| Client | Per-crop tint of the crop flower and the essence item | Missing | `register_block_tint_sources` and `register_item_tint_sources` (engine-checks family 14: available). |
+| Client | Per-crop tint of the crop flower and the essence item | Missing | Inferium has no flower tint in 9.0.12. `register_block_tint_sources` and `register_item_tint_sources` (engine-checks family 14: available). |
 
 ## Slice 7: Mob souls and mob crops
 
@@ -196,6 +232,7 @@ Everything around the content: guide, settings, viewers and other mods.
 |---|---|---|---|
 | Guide | Guidebook pages | Missing | GuideME-Sunrise 0.1.6 as an optional dependency, pages in `assets/<ns>/ae2guide/` (engine-checks family 18: available). |
 | Config | Common config (growth, drops, ore toggles, machine speeds) | Missing | A `ConfigListener` filling shared state (engine-checks family 11, limit 5). |
+| Config | Config toggles gating each ore and soulstone, and the soulium ore chance (0.05) | Missing | A workaround at the pin: the ore biome modifiers are data-only with the defaults, so a toggle needs a custom `LoadCondition` backed by the Common config (engine-checks family 10). Moved from Slice 2. |
 | Config | Client config | Missing | Not carried by the Horizon port. |
 | Data | Conditional recipe loading with `neoforge:mod_loaded` | Missing | Built in at the pin; every cross-mod recipe must carry a condition. |
 | Data | Custom load conditions registered under the original ids | Missing | `register_load_condition`. |

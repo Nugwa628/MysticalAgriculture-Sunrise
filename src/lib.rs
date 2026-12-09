@@ -19,12 +19,20 @@
 //! `register` resolves the crop, the essence and the seeds by id and attaches the Part; a missing id refuses the mod at
 //! load instead of failing silently at the first break. Where the hooks do not act (`/loot … mine`), the carried loot
 //! table rolls as it stands.
+mod client;
+mod farm_rules;
+mod farmland;
+mod item_rules;
+mod items;
 pub mod runtime;
 pub mod seam;
+mod soulstone;
 mod support;
+mod worldgen;
 
 use mod_api::{
-    self, BlockDropsEvent, Flow, Hooks, LevelHost, LootDropsEvent, Registrar, RegistrationContext,
+    self, BlockDropsEvent, FarmlandTrampleEvent, Flow, Hooks, LevelHost, LootDropsEvent,
+    RegisterBlockTintSourcesEvent, RegisterItemTintSourcesEvent, Registrar, RegistrationContext,
     ServerHost,
 };
 
@@ -36,6 +44,40 @@ impl Hooks for Mod {
     /// Resolve the ids the hooks compare and attach the crop's bone-meal Part.
     fn register(&self, r: &mut dyn Registrar, _: &RegistrationContext) {
         support::register(r);
+        worldgen::register(r);
+        soulstone::register(r);
+        farmland::register(r);
+        farm_rules::register(r);
+        items::register(r);
+        item_rules::register(r);
+        client::register(r);
+    }
+
+    /// Essence farmland is never trampled.
+    fn farmland_trample(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut FarmlandTrampleEvent,
+    ) -> Flow {
+        farmland::on_trample(host, event)
+    }
+
+    /// The farmland block tint.
+    fn register_block_tint_sources(
+        &self,
+        context: &RegistrationContext,
+        event: &mut RegisterBlockTintSourcesEvent<'_>,
+    ) {
+        client::register_block_tint_sources(context, event);
+    }
+
+    /// The infusion crystal item tint.
+    fn register_item_tint_sources(
+        &self,
+        context: &RegistrationContext,
+        event: &mut RegisterItemTintSourcesEvent<'_>,
+    ) {
+        client::register_item_tint_sources(context, event);
     }
 
     /// A player, mob or level-side break: an inferium crop drops its harvest, rolled from the farmland under it.
