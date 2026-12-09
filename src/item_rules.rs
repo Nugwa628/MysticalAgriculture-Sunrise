@@ -2,6 +2,8 @@
 
 use mod_api::Registrar;
 
+use crate::seam;
+
 /// The rules register nothing; [`crate::items`] attaches the Parts that apply them.
 pub(crate) fn register(_: &mut dyn Registrar) {}
 
@@ -153,6 +155,15 @@ pub(crate) fn max_age<'a>(values: impl IntoIterator<Item = &'a str>) -> Option<u
         .into_iter()
         .filter_map(|value| value.parse().ok())
         .max()
+}
+
+/// `InfusedFarmlandBlock.appendHoverText`: the tier name's translation key and text colour, `None` for an unknown tier.
+pub(crate) fn tier_tooltip(level: u8) -> Option<(String, &'static str)> {
+    let tier = seam::Tier::by_level(level)?;
+    Some((
+        format!("cropTier.{}.{}", seam::NAMESPACE, tier.level),
+        tier.text_color,
+    ))
 }
 
 #[cfg(test)]
@@ -422,5 +433,17 @@ mod tests {
         {
             assert!(id.starts_with("minecraft:"), "{id}");
         }
+    }
+
+    #[test]
+    fn the_tier_tooltip_names_the_tier_in_its_text_color() {
+        let key = |level: u8| format!("cropTier.mysticalagriculture.{level}");
+        assert_eq!(tier_tooltip(1), Some((key(1), "yellow")));
+        assert_eq!(tier_tooltip(2), Some((key(2), "green")));
+        assert_eq!(tier_tooltip(3), Some((key(3), "gold")));
+        assert_eq!(tier_tooltip(4), Some((key(4), "aqua")));
+        assert_eq!(tier_tooltip(5), Some((key(5), "red")));
+        assert_eq!(tier_tooltip(0), None);
+        assert_eq!(tier_tooltip(6), None);
     }
 }
