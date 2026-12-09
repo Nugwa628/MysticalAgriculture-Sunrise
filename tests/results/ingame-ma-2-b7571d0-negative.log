@@ -1,0 +1,657 @@
+== mysticalagriculture in game: suite ingame-ma-2, commit b7571d0, Sunrise 814d486, 2026-12-09T08:39Z
+== world mysticalagriculture-ingame-ma-2 in ~/code/mysticalagriculture-sunrise/.worktrees/ma-2-run/target/ingame/ingame-ma-2, socket /run/user/1000/mysticalagriculture-ingame-ma-2-495828.sock, with: nothing, modes: NEGATIVE
+== bind: blocks, states and items (z 0)
+PASS 2B1 mysticalagriculture:prosperity_ore reads back (=mysticalagriculture:prosperity_ore)
+PASS 2B1 mysticalagriculture:deepslate_prosperity_ore reads back (=mysticalagriculture:deepslate_prosperity_ore)
+PASS 2B2 mysticalagriculture:inferium_ore reads back (=mysticalagriculture:inferium_ore)
+PASS 2B2 mysticalagriculture:deepslate_inferium_ore reads back (=mysticalagriculture:deepslate_inferium_ore)
+PASS 2B3 mysticalagriculture:soulium_ore reads back (=mysticalagriculture:soulium_ore)
+PASS 2B4 mysticalagriculture:soulstone reads back (=mysticalagriculture:soulstone)
+PASS 2B4 mysticalagriculture:soulstone_cobble reads back (=mysticalagriculture:soulstone_cobble)
+PASS 2B5 mysticalagriculture:prosperity_block reads back (=mysticalagriculture:prosperity_block)
+PASS 2B5 mysticalagriculture:inferium_block reads back (=mysticalagriculture:inferium_block)
+PASS 2B5 mysticalagriculture:soulium_block reads back (=mysticalagriculture:soulium_block)
+PASS 2B6 mysticalagriculture:prosperity_ingot_block reads back (=mysticalagriculture:prosperity_ingot_block)
+PASS 2B6 mysticalagriculture:inferium_ingot_block reads back (=mysticalagriculture:inferium_ingot_block)
+PASS 2B6 mysticalagriculture:soulium_ingot_block reads back (=mysticalagriculture:soulium_ingot_block)
+PASS 2B7 mysticalagriculture:prosperity_gemstone_block reads back (=mysticalagriculture:prosperity_gemstone_block)
+PASS 2B7 mysticalagriculture:inferium_gemstone_block reads back (=mysticalagriculture:inferium_gemstone_block)
+PASS 2B7 mysticalagriculture:soulium_gemstone_block reads back (=mysticalagriculture:soulium_gemstone_block)
+PASS 2F1 mysticalagriculture:inferium_farmland[moisture=0] reads back (=mysticalagriculture:inferium_farmland[moisture=0])
+PASS 2F1 mysticalagriculture:inferium_farmland[moisture=1] reads back (=mysticalagriculture:inferium_farmland[moisture=1])
+PASS 2F1 mysticalagriculture:inferium_farmland[moisture=2] reads back (=mysticalagriculture:inferium_farmland[moisture=2])
+PASS 2F1 mysticalagriculture:inferium_farmland[moisture=3] reads back (=mysticalagriculture:inferium_farmland[moisture=3])
+PASS 2F1 mysticalagriculture:inferium_farmland[moisture=4] reads back (=mysticalagriculture:inferium_farmland[moisture=4])
+PASS 2F1 mysticalagriculture:inferium_farmland[moisture=5] reads back (=mysticalagriculture:inferium_farmland[moisture=5])
+PASS 2F1 mysticalagriculture:inferium_farmland[moisture=6] reads back (=mysticalagriculture:inferium_farmland[moisture=6])
+PASS 2F1 mysticalagriculture:inferium_farmland[moisture=7] reads back (=mysticalagriculture:inferium_farmland[moisture=7])
+PASS 2F1 control: setblock of mysticalagriculture:not_a_block is refused and the block stays air
+PASS 2I1 give prosperity_shard 5 (=5)
+PASS 2I2 give prosperity_nugget 5 (=5)
+PASS 2I2 give prosperity_gemstone 5 (=5)
+PASS 2I3 give inferium_nugget 5 (=5)
+PASS 2I3 give inferium_gemstone 5 (=5)
+PASS 2I4 give soulium_dust 5 (=5)
+PASS 2I4 give soulium_ingot 5 (=5)
+PASS 2I4 give soulium_nugget 5 (=5)
+PASS 2I4 give soulium_gemstone 5 (=5)
+PASS 2I5 give fertilized_essence 5 (=5)
+PASS 2I6 give mystical_fertilizer 5 (=5)
+PASS 2I7 give infusion_crystal 2 fills two slots of one (=1 1)
+PASS 2I8 give master_infusion_crystal 2 fills two slots of one (=1 1)
+PASS 2I7 the crystal reports max_damage 999 (=999)
+PASS 2I7 the crystal has no enchantment_glint_override (=0)
+PASS 2I8 the master crystal has enchantment_glint_override (=1)
+PASS 2I8 the master crystal is not damageable (=none)
+== tags (on the bind blocks)
+PASS 2T1 mysticalagriculture:prosperity_block is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:inferium_block is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:soulium_block is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:prosperity_ingot_block is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:inferium_ingot_block is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:soulium_ingot_block is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:prosperity_gemstone_block is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:inferium_gemstone_block is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:soulium_gemstone_block is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:prosperity_ore is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:deepslate_prosperity_ore is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:inferium_ore is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:deepslate_inferium_ore is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:soulium_ore is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:soulstone is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:soulstone_cobble is in #minecraft:mineable/pickaxe (=1)
+PASS 2T1 mysticalagriculture:inferium_farmland is in #minecraft:mineable/shovel (=1)
+PASS 2T1 mysticalagriculture:prosperity_ore is in #minecraft:needs_iron_tool (=1)
+PASS 2T1 mysticalagriculture:deepslate_prosperity_ore is in #minecraft:needs_iron_tool (=1)
+PASS 2T1 mysticalagriculture:prosperity_gemstone_block is in #minecraft:needs_iron_tool (=1)
+PASS 2T1 mysticalagriculture:inferium_gemstone_block is in #minecraft:needs_iron_tool (=1)
+PASS 2T1 mysticalagriculture:soulium_gemstone_block is in #minecraft:needs_iron_tool (=1)
+PASS 2T1 mysticalagriculture:inferium_ore is in #minecraft:needs_stone_tool (=1)
+PASS 2T1 mysticalagriculture:deepslate_inferium_ore is in #minecraft:needs_stone_tool (=1)
+PASS 2T1 mysticalagriculture:prosperity_ingot_block is in #minecraft:needs_stone_tool (=1)
+PASS 2T1 mysticalagriculture:inferium_ingot_block is in #minecraft:needs_stone_tool (=1)
+PASS 2T1 mysticalagriculture:soulium_ingot_block is in #minecraft:needs_stone_tool (=1)
+PASS 2T2 mysticalagriculture:prosperity_ore is in #c:ores/prosperity (=1)
+PASS 2T2 mysticalagriculture:deepslate_prosperity_ore is in #c:ores/prosperity (=1)
+PASS 2T2 mysticalagriculture:inferium_ore is in #c:ores/inferium (=1)
+PASS 2T2 mysticalagriculture:deepslate_inferium_ore is in #c:ores/inferium (=1)
+PASS 2T2 mysticalagriculture:soulium_ore is in #c:ores/soulium (=1)
+PASS 2T2 mysticalagriculture:prosperity_ore is in #c:ores_in_ground/stone (=1)
+PASS 2T2 mysticalagriculture:inferium_ore is in #c:ores_in_ground/stone (=1)
+PASS 2T2 mysticalagriculture:deepslate_prosperity_ore is in #c:ores_in_ground/deepslate (=1)
+PASS 2T2 mysticalagriculture:deepslate_inferium_ore is in #c:ores_in_ground/deepslate (=1)
+PASS 2T2 mysticalagriculture:soulium_ore is in #c:ores_in_ground/soulstone (=1)
+PASS 2T2 mysticalagriculture:prosperity_block is in #c:storage_blocks/prosperity_shard (=1)
+PASS 2T2 mysticalagriculture:prosperity_ingot_block is in #c:storage_blocks/prosperity_ingot (=1)
+PASS 2T2 mysticalagriculture:prosperity_gemstone_block is in #c:storage_blocks/prosperity_gemstone (=1)
+PASS 2T2 mysticalagriculture:inferium_block is in #c:storage_blocks/inferium_essence (=1)
+PASS 2T2 mysticalagriculture:inferium_ingot_block is in #c:storage_blocks/inferium_ingot (=1)
+PASS 2T2 mysticalagriculture:inferium_gemstone_block is in #c:storage_blocks/inferium_gemstone (=1)
+PASS 2T2 mysticalagriculture:soulium_block is in #c:storage_blocks/soulium_dust (=1)
+PASS 2T2 mysticalagriculture:soulium_ingot_block is in #c:storage_blocks/soulium_ingot (=1)
+PASS 2T2 mysticalagriculture:soulium_gemstone_block is in #c:storage_blocks/soulium_gemstone (=1)
+PASS 2T2 mysticalagriculture:prosperity_ore is in #c:ore_rates/singular (=1)
+PASS 2T2 mysticalagriculture:deepslate_prosperity_ore is in #c:ore_rates/singular (=1)
+PASS 2T2 mysticalagriculture:inferium_ore is in #c:ore_rates/singular (=1)
+PASS 2T2 mysticalagriculture:deepslate_inferium_ore is in #c:ore_rates/singular (=1)
+PASS 2T2 mysticalagriculture:soulium_ore is in #c:ore_rates/singular (=1)
+PASS 2T3 mysticalagriculture:inferium_farmland is in #minecraft:supports_crops (=1)
+PASS 2T3 mysticalagriculture:inferium_farmland is in #minecraft:grows_crops (=1)
+PASS 2T3 mysticalagriculture:inferium_crop is in #minecraft:crops (=1)
+PASS 2T3 mysticalagriculture:inferium_crop is in #mysticalagriculture:crops (=1)
+PASS 2T2 control: minecraft:stone is not in #c:ores/prosperity (=0)
+PASS 2T2 mysticalagriculture:prosperity_ore is in item tag #c:ores/prosperity (=1)
+PASS 2T2 mysticalagriculture:deepslate_prosperity_ore is in item tag #c:ores/prosperity (=1)
+PASS 2T2 mysticalagriculture:inferium_ore is in item tag #c:ores/inferium (=1)
+PASS 2T2 mysticalagriculture:deepslate_inferium_ore is in item tag #c:ores/inferium (=1)
+PASS 2T2 mysticalagriculture:soulium_ore is in item tag #c:ores/soulium (=1)
+PASS 2T2 mysticalagriculture:prosperity_ore is in item tag #c:ores_in_ground/stone (=1)
+PASS 2T2 mysticalagriculture:inferium_ore is in item tag #c:ores_in_ground/stone (=1)
+PASS 2T2 mysticalagriculture:deepslate_prosperity_ore is in item tag #c:ores_in_ground/deepslate (=1)
+PASS 2T2 mysticalagriculture:deepslate_inferium_ore is in item tag #c:ores_in_ground/deepslate (=1)
+PASS 2T2 mysticalagriculture:soulium_ore is in item tag #c:ores_in_ground/soulstone (=1)
+PASS 2T2 mysticalagriculture:prosperity_block is in item tag #c:storage_blocks/prosperity_shard (=1)
+PASS 2T2 mysticalagriculture:prosperity_ingot_block is in item tag #c:storage_blocks/prosperity_ingot (=1)
+PASS 2T2 mysticalagriculture:prosperity_gemstone_block is in item tag #c:storage_blocks/prosperity_gemstone (=1)
+PASS 2T2 mysticalagriculture:inferium_block is in item tag #c:storage_blocks/inferium_essence (=1)
+PASS 2T2 mysticalagriculture:inferium_ingot_block is in item tag #c:storage_blocks/inferium_ingot (=1)
+PASS 2T2 mysticalagriculture:inferium_gemstone_block is in item tag #c:storage_blocks/inferium_gemstone (=1)
+PASS 2T2 mysticalagriculture:soulium_block is in item tag #c:storage_blocks/soulium_dust (=1)
+PASS 2T2 mysticalagriculture:soulium_ingot_block is in item tag #c:storage_blocks/soulium_ingot (=1)
+PASS 2T2 mysticalagriculture:soulium_gemstone_block is in item tag #c:storage_blocks/soulium_gemstone (=1)
+PASS 2T2 mysticalagriculture:prosperity_ore is in item tag #c:ore_rates/singular (=1)
+PASS 2T2 mysticalagriculture:deepslate_prosperity_ore is in item tag #c:ore_rates/singular (=1)
+PASS 2T2 mysticalagriculture:inferium_ore is in item tag #c:ore_rates/singular (=1)
+PASS 2T2 mysticalagriculture:deepslate_inferium_ore is in item tag #c:ore_rates/singular (=1)
+PASS 2T2 mysticalagriculture:soulium_ore is in item tag #c:ore_rates/singular (=1)
+PASS 2T2 mysticalagriculture:prosperity_gemstone is in item tag #c:gems/prosperity (=1)
+PASS 2T2 mysticalagriculture:prosperity_ingot is in item tag #c:ingots/prosperity (=1)
+PASS 2T2 mysticalagriculture:prosperity_nugget is in item tag #c:nuggets/prosperity (=1)
+PASS 2T2 mysticalagriculture:inferium_gemstone is in item tag #c:gems/inferium (=1)
+PASS 2T2 mysticalagriculture:inferium_ingot is in item tag #c:ingots/inferium (=1)
+PASS 2T2 mysticalagriculture:inferium_nugget is in item tag #c:nuggets/inferium (=1)
+PASS 2T2 mysticalagriculture:soulium_gemstone is in item tag #c:gems/soulium (=1)
+PASS 2T2 mysticalagriculture:soulium_ingot is in item tag #c:ingots/soulium (=1)
+PASS 2T2 mysticalagriculture:soulium_nugget is in item tag #c:nuggets/soulium (=1)
+PASS 2T2 mysticalagriculture:fertilized_essence is in item tag #c:fertilizers (=1)
+PASS 2T2 mysticalagriculture:mystical_fertilizer is in item tag #c:fertilizers (=1)
+PASS 2T2 mysticalagriculture:inferium_ingot is in item tag #mysticalagriculture:inferium_tool_materials (=1)
+PASS 2T2 mysticalagriculture:inferium_ingot is in item tag #mysticalagriculture:repairs_inferium_armor (=1)
+PASS 2T2 mysticalagriculture:soulium_ingot is in item tag #mysticalagriculture:soulium_tool_materials (=1)
+PASS 2T3 mysticalagriculture:infusion_crystal is in item tag #minecraft:enchantable/durability (=1)
+PASS 2T4 mysticalagriculture:infusion_crystal is in item tag #mysticalagriculture:infusion_crystals (=1)
+PASS 2T4 mysticalagriculture:master_infusion_crystal is in item tag #mysticalagriculture:infusion_crystals (=1)
+PASS 2T4 control: a stick is not in #mysticalagriculture:infusion_crystals (=0)
+== English names (give feedback)
+PASS 2A2 give mysticalagriculture:prosperity_ore names it "Prosperity Ore"
+PASS 2A2 give mysticalagriculture:deepslate_prosperity_ore names it "Deepslate Prosperity Ore"
+PASS 2A2 give mysticalagriculture:inferium_ore names it "Inferium Ore"
+PASS 2A2 give mysticalagriculture:deepslate_inferium_ore names it "Deepslate Inferium Ore"
+PASS 2A2 give mysticalagriculture:soulium_ore names it "Soulium Ore"
+PASS 2A2 give mysticalagriculture:soulstone names it "Soulstone"
+PASS 2A2 give mysticalagriculture:soulstone_cobble names it "Cobbled Soulstone"
+PASS 2A2 give mysticalagriculture:prosperity_block names it "Prosperity Block"
+PASS 2A2 give mysticalagriculture:inferium_block names it "Inferium Block"
+PASS 2A2 give mysticalagriculture:soulium_block names it "Soulium Block"
+PASS 2A2 give mysticalagriculture:prosperity_ingot_block names it "Prosperity Ingot Block"
+PASS 2A2 give mysticalagriculture:inferium_ingot_block names it "Inferium Ingot Block"
+PASS 2A2 give mysticalagriculture:soulium_ingot_block names it "Soulium Ingot Block"
+PASS 2A2 give mysticalagriculture:prosperity_gemstone_block names it "Prosperity Gemstone Block"
+PASS 2A2 give mysticalagriculture:inferium_gemstone_block names it "Inferium Gemstone Block"
+PASS 2A2 give mysticalagriculture:soulium_gemstone_block names it "Soulium Gemstone Block"
+PASS 2A2 give mysticalagriculture:inferium_farmland names it "Inferium Farmland"
+PASS 2A2 give mysticalagriculture:prosperity_shard names it "Prosperity Shard"
+PASS 2A2 give mysticalagriculture:prosperity_nugget names it "Prosperity Nugget"
+PASS 2A2 give mysticalagriculture:prosperity_gemstone names it "Prosperity Gemstone"
+PASS 2A2 give mysticalagriculture:inferium_nugget names it "Inferium Nugget"
+PASS 2A2 give mysticalagriculture:inferium_gemstone names it "Inferium Gemstone"
+PASS 2A2 give mysticalagriculture:soulium_dust names it "Soulium Dust"
+PASS 2A2 give mysticalagriculture:soulium_ingot names it "Soulium Ingot"
+PASS 2A2 give mysticalagriculture:soulium_nugget names it "Soulium Nugget"
+PASS 2A2 give mysticalagriculture:soulium_gemstone names it "Soulium Gemstone"
+PASS 2A2 give mysticalagriculture:fertilized_essence names it "Fertilized Essence"
+PASS 2A2 give mysticalagriculture:mystical_fertilizer names it "Mystical Fertilizer"
+PASS 2A2 give mysticalagriculture:infusion_crystal names it "Infusion Crystal"
+PASS 2A2 give mysticalagriculture:master_infusion_crystal names it "Master Infusion Crystal"
+PASS 2A2 control: give minecraft:stick names it "Stick"
+== dry-out (z 30; random_tick_speed 1000)
+PASS 2F2 inferium farmland at moisture 7 with no water dries to moisture 0 (=mysticalagriculture:inferium_farmland[moisture=0])
+PASS 2F2 inferium farmland at moisture 0 with no water stays farmland (=mysticalagriculture:inferium_farmland[moisture=0])
+PASS 2F2 control: vanilla farmland at moisture 0 with no crop turns to dirt (=minecraft:dirt)
+PASS 2F2 inferium farmland 3 blocks from water is wetted to 7 (=mysticalagriculture:inferium_farmland[moisture=7])
+PASS 2F2 a solid block set above inferium farmland turns it to dirt (=minecraft:dirt)
+== farmland block: planting (z 20)
+PASS 2F1 inferium seeds plant on inferium farmland (=mysticalagriculture:inferium_crop[age=0])
+PASS 2F1 wheat seeds plant on inferium farmland (=minecraft:wheat[age=0])
+PASS 2F1 control: inferium seeds on stone place nothing (=yes)
+== trample (z 40, survival)
+PASS 2F3 a survival player landing from 4 blocks leaves inferium farmland (=mysticalagriculture:inferium_farmland[moisture=7])
+PASS 2F3 control: the same landing tramples vanilla farmland to dirt (=minecraft:dirt)
+== essence conversion (z 60, survival)
+PASS 2F5 essence on vanilla farmland makes inferium farmland, moisture kept (=mysticalagriculture:inferium_farmland[moisture=5])
+PASS 2F5 the conversion spends one essence (3 -> 2) (=2)
+PASS 2F5 control: essence on inferium farmland leaves it (=mysticalagriculture:inferium_farmland[moisture=5])
+FAIL 2F5 control: essence on inferium farmland is not spent (stays 3) [NEGATIVE=1]: got [3], want [2]
+PASS 2F5 control: essence on dirt leaves it (=minecraft:dirt)
+PASS 2F5 control: essence on dirt is not spent (stays 3) (=3)
+== farmland drops (z 50)
+PASS 2F4 80 broken inferium farmland drop 80 dirt (=80)
+PASS 2F4 80 broken inferium farmland drop 6..36 essence (p 0.25) (=30, want 6..36)
+PASS 2F4 broken inferium farmland drop no farmland (=0)
+  break 90 99 50: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_farmland[moisture=7]","drops":{"mysticalagriculture:inferium_farmland":1},"held":{"components":"{\"minecraft:damage\":1,\"minecraf
+PASS 2F4 a silk-touch shovel drops the inferium farmland itself, no dirt (=1 0)
+== harvest on inferium farmland (x 0..19, z 70..79; control x 30..49)
+PASS 2D5 200 ripe crops on inferium farmland drop exactly 200 essence (=200)
+PASS 2D5 200 ripe crops on inferium farmland drop 200 + 16..68 seeds (p 0.2) (=235, want 216..268)
+PASS 2D5 control: 200 ripe crops on vanilla farmland drop 200 essence (=200)
+PASS 2D5 control: 200 ripe crops on vanilla farmland drop exactly 200 seeds (=200)
+  break 60 100 70: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":1,"mysticalagriculture:inferium_seeds":1},"held":null,"items_left_on_
+PASS 2D5 a ripe crop on inferium farmland broken by hand drops 1 essence (=1)
+  break 62 100 70: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":1,"mysticalagriculture:inferium_seeds":1},"held":{"count":1,"item":"m
+PASS 2D5 a ripe crop on inferium farmland broken by hand drops 1 essence (=1)
+  break 64 100 70: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":1,"mysticalagriculture:inferium_seeds":1},"held":null,"items_left_on_
+PASS 2D5 a ripe crop on inferium farmland broken by hand drops 1 essence (=1)
+  break 66 100 70: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":1,"mysticalagriculture:inferium_seeds":1},"held":{"count":1,"item":"m
+PASS 2D5 a ripe crop on inferium farmland broken by hand drops 1 essence (=1)
+  break 68 100 70: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_crop[age=7]","drops":{"mysticalagriculture:inferium_essence":1,"mysticalagriculture:inferium_seeds":2},"held":{"count":2,"item":"m
+PASS 2D5 a ripe crop on inferium farmland broken by hand drops 1 essence (=1)
+== tool tiers (x 0, z 10, survival)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minecraft:wood
+PASS 2B1 wooden_pickaxe breaks prosperity_ore (=yes)
+PASS 2B1 wooden_pickaxe on prosperity_ore drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"mine
+PASS 2B1 wooden_pickaxe breaks deepslate_prosperity_ore (=yes)
+PASS 2B1 wooden_pickaxe on deepslate_prosperity_ore drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minecraft:wooden
+PASS 2B2 wooden_pickaxe breaks inferium_ore (=yes)
+PASS 2B2 wooden_pickaxe on inferium_ore drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minecr
+PASS 2B2 wooden_pickaxe breaks deepslate_inferium_ore (=yes)
+PASS 2B2 wooden_pickaxe on deepslate_inferium_ore drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+PASS 2B3 wooden_pickaxe breaks soulium_ore (=yes)
+PASS 2B3 wooden_pickaxe on soulium_ore drops mysticalagriculture:soulium_dust 1..3 (=2, want 1..3)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{},"held":null,"items_left_on_ground":0,"ok":true,"on_ground":[],"picked_up":{},"pos":[0,100,10],"ticks":306}
+PASS 2B3 hand breaks soulium_ore (=yes)
+PASS 2B3 hand on soulium_ore drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_block","drops":{"mysticalagriculture:prosperity_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"
+PASS 2B5 wooden_pickaxe breaks prosperity_block (=yes)
+PASS 2B5 wooden_pickaxe on prosperity_block drops mysticalagriculture:prosperity_block 1..1 (=1, want 1..1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_block","drops":{"mysticalagriculture:inferium_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+PASS 2B5 wooden_pickaxe breaks inferium_block (=yes)
+PASS 2B5 wooden_pickaxe on inferium_block drops mysticalagriculture:inferium_block 1..1 (=1, want 1..1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_block","drops":{"mysticalagriculture:soulium_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabi
+PASS 2B5 wooden_pickaxe breaks soulium_block (=yes)
+PASS 2B5 wooden_pickaxe on soulium_block drops mysticalagriculture:soulium_block 1..1 (=1, want 1..1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ingot_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minecr
+PASS 2B6 wooden_pickaxe breaks prosperity_ingot_block (=yes)
+PASS 2B6 wooden_pickaxe on prosperity_ingot_block drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ingot_block","drops":{"mysticalagriculture:prosperity_ingot_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,
+PASS 2B6 stone_pickaxe breaks prosperity_ingot_block (=yes)
+PASS 2B6 stone_pickaxe on prosperity_ingot_block drops mysticalagriculture:prosperity_ingot_block 1..1 (=1, want 1..1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ingot_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minecraf
+PASS 2B6 wooden_pickaxe breaks inferium_ingot_block (=yes)
+PASS 2B6 wooden_pickaxe on inferium_ingot_block drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ingot_block","drops":{"mysticalagriculture:inferium_ingot_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+PASS 2B6 stone_pickaxe breaks inferium_ingot_block (=yes)
+PASS 2B6 stone_pickaxe on inferium_ingot_block drops mysticalagriculture:inferium_ingot_block 1..1 (=1, want 1..1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ingot_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minecraft
+PASS 2B6 wooden_pickaxe breaks soulium_ingot_block (=yes)
+PASS 2B6 wooden_pickaxe on soulium_ingot_block drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ingot_block","drops":{"mysticalagriculture:soulium_ingot_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+PASS 2B6 stone_pickaxe breaks soulium_ingot_block (=yes)
+PASS 2B6 stone_pickaxe on soulium_ingot_block drops mysticalagriculture:soulium_ingot_block 1..1 (=1, want 1..1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_gemstone_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"min
+PASS 2B7 wooden_pickaxe breaks prosperity_gemstone_block (=yes)
+PASS 2B7 wooden_pickaxe on prosperity_gemstone_block drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_gemstone_block","drops":{"mysticalagriculture:prosperity_gemstone_block":1},"held":{"components":"{\"minecraft:damage\":1}","cou
+PASS 2B7 iron_pickaxe breaks prosperity_gemstone_block (=yes)
+PASS 2B7 iron_pickaxe on prosperity_gemstone_block drops mysticalagriculture:prosperity_gemstone_block 1..1 (=1, want 1..1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_gemstone_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minec
+PASS 2B7 wooden_pickaxe breaks inferium_gemstone_block (=yes)
+PASS 2B7 wooden_pickaxe on inferium_gemstone_block drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_gemstone_block","drops":{"mysticalagriculture:inferium_gemstone_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":
+PASS 2B7 iron_pickaxe breaks inferium_gemstone_block (=yes)
+PASS 2B7 iron_pickaxe on inferium_gemstone_block drops mysticalagriculture:inferium_gemstone_block 1..1 (=1, want 1..1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_gemstone_block","drops":{},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durability_left":58,"item":"minecr
+PASS 2B7 wooden_pickaxe breaks soulium_gemstone_block (=yes)
+PASS 2B7 wooden_pickaxe on soulium_gemstone_block drops mysticalagriculture: 0..0 (=0, want 0..0)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_gemstone_block","drops":{"mysticalagriculture:soulium_gemstone_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,
+PASS 2B7 iron_pickaxe breaks soulium_gemstone_block (=yes)
+PASS 2B7 iron_pickaxe on soulium_gemstone_block drops mysticalagriculture:soulium_gemstone_block 1..1 (=1, want 1..1)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+PASS 2B2 stone_pickaxe breaks inferium_ore (=yes)
+PASS 2B2 stone_pickaxe on inferium_ore drops mysticalagriculture:inferium_essence 2..4 (=2, want 2..4)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+PASS 2B2 stone_pickaxe breaks deepslate_inferium_ore (=yes)
+PASS 2B2 stone_pickaxe on deepslate_inferium_ore drops mysticalagriculture:inferium_essence 2..4 (=2, want 2..4)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+PASS 2B1 iron_pickaxe breaks prosperity_ore (=yes)
+PASS 2B1 iron_pickaxe on prosperity_ore drops mysticalagriculture:prosperity_shard 1..4 (=4, want 1..4)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+PASS 2B1 iron_pickaxe breaks deepslate_prosperity_ore (=yes)
+PASS 2B1 iron_pickaxe on deepslate_prosperity_ore drops mysticalagriculture:prosperity_shard 1..4 (=2, want 1..4)
+  break 0 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulstone","drops":{"mysticalagriculture:soulstone_cobble":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabil
+PASS 2D4 wooden_pickaxe breaks soulstone (=yes)
+PASS 2D4 wooden_pickaxe on soulstone drops mysticalagriculture:soulstone_cobble 1..1 (=1, want 1..1)
+== ore drops (x 10, z 10, survival, diamond pickaxe x10 each)
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"du
+  prosperity_ore x10: mysticalagriculture:prosperity_shard 1 4 3 4 3 4 4 4 1 1, breaks with experience 10
+PASS 2D1 prosperity_ore x10: the smallest mysticalagriculture:prosperity_shard drop (=1, want 1..4)
+PASS 2D1 prosperity_ore x10: the largest mysticalagriculture:prosperity_shard drop (=4, want 1..4)
+PASS 2D1 prosperity_ore x10: every break gives experience (=10)
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ore","drops":{"mysticalagriculture:prosperity_ore":1},"held":{"components":"{\"minecraft:damage\":1,\"minecraft:enchantments\":{
+PASS 2D1 silk touch on prosperity_ore drops the ore itself (=1)
+PASS 2D1 silk touch on prosperity_ore drops no mysticalagriculture:prosperity_shard (=0)
+PASS 2D1 silk touch on prosperity_ore gives no experience (=0)
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:prosperity_shard":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+  deepslate_prosperity_ore x10: mysticalagriculture:prosperity_shard 4 3 3 1 4 2 4 3 1 1, breaks with experience 10
+PASS 2D1 deepslate_prosperity_ore x10: the smallest mysticalagriculture:prosperity_shard drop (=1, want 1..4)
+PASS 2D1 deepslate_prosperity_ore x10: the largest mysticalagriculture:prosperity_shard drop (=4, want 1..4)
+PASS 2D1 deepslate_prosperity_ore x10: every break gives experience (=10)
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_prosperity_ore","drops":{"mysticalagriculture:deepslate_prosperity_ore":1},"held":{"components":"{\"minecraft:damage\":1,\"minecr
+PASS 2D1 silk touch on deepslate_prosperity_ore drops the ore itself (=1)
+PASS 2D1 silk touch on deepslate_prosperity_ore drops no mysticalagriculture:prosperity_shard (=0)
+PASS 2D1 silk touch on deepslate_prosperity_ore gives no experience (=0)
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_essence":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+  inferium_ore x10: mysticalagriculture:inferium_essence 2 4 3 3 2 3 3 3 4 4, breaks with experience 10
+PASS 2D2 inferium_ore x10: the smallest mysticalagriculture:inferium_essence drop (=2, want 2..4)
+PASS 2D2 inferium_ore x10: the largest mysticalagriculture:inferium_essence drop (=4, want 2..4)
+PASS 2D2 inferium_ore x10: every break gives experience (=10)
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ore","drops":{"mysticalagriculture:inferium_ore":1},"held":{"components":"{\"minecraft:damage\":1,\"minecraft:enchantments\":{\"mi
+PASS 2D2 silk touch on inferium_ore drops the ore itself (=1)
+PASS 2D2 silk touch on inferium_ore drops no mysticalagriculture:inferium_essence (=0)
+PASS 2D2 silk touch on inferium_ore gives no experience (=0)
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:inferium_essence":4},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+  deepslate_inferium_ore x10: mysticalagriculture:inferium_essence 3 3 3 3 4 2 2 2 4 4, breaks with experience 10
+PASS 2D2 deepslate_inferium_ore x10: the smallest mysticalagriculture:inferium_essence drop (=2, want 2..4)
+PASS 2D2 deepslate_inferium_ore x10: the largest mysticalagriculture:inferium_essence drop (=4, want 2..4)
+PASS 2D2 deepslate_inferium_ore x10: every break gives experience (=10)
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:deepslate_inferium_ore","drops":{"mysticalagriculture:deepslate_inferium_ore":1},"held":{"components":"{\"minecraft:damage\":1,\"minecraft:
+PASS 2D2 silk touch on deepslate_inferium_ore drops the ore itself (=1)
+PASS 2D2 silk touch on deepslate_inferium_ore drops no mysticalagriculture:inferium_essence (=0)
+PASS 2D2 silk touch on deepslate_inferium_ore gives no experience (=0)
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":2},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_dust":3},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabilit
+  soulium_ore x10: mysticalagriculture:soulium_dust 2 2 2 2 1 2 3 3 1 3, breaks with experience 10
+PASS 2D3 soulium_ore x10: the smallest mysticalagriculture:soulium_dust drop (=1, want 1..3)
+PASS 2D3 soulium_ore x10: the largest mysticalagriculture:soulium_dust drop (=3, want 1..3)
+PASS 2D3 soulium_ore x10: every break gives experience (=10)
+  break 10 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ore","drops":{"mysticalagriculture:soulium_ore":1},"held":{"components":"{\"minecraft:damage\":1,\"minecraft:enchantments\":{\"mine
+PASS 2D3 silk touch on soulium_ore drops the ore itself (=1)
+PASS 2D3 silk touch on soulium_ore drops no mysticalagriculture:soulium_dust (=0)
+PASS 2D3 silk touch on soulium_ore gives no experience (=0)
+== soulstone and storage blocks (x 20, z 10, survival)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulstone","drops":{"mysticalagriculture:soulstone":1},"held":{"components":"{\"minecraft:damage\":1,\"minecraft:enchantments\":{\"minecraf
+PASS 2D4 silk touch on soulstone drops soulstone, no cobble (=1 0)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulstone","drops":{"mysticalagriculture:soulstone_cobble":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabil
+PASS 2D4 a pickaxe on soulstone drops 1 cobbled soulstone, no soulstone (=1 0)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulstone_cobble","drops":{"mysticalagriculture:soulstone_cobble":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"
+PASS 2D4 a pickaxe on soulstone_cobble drops itself x1 (=1)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_block","drops":{"mysticalagriculture:prosperity_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"
+PASS 2D4 a pickaxe on prosperity_block drops itself x1 (=1)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_block","drops":{"mysticalagriculture:inferium_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"dura
+PASS 2D4 a pickaxe on inferium_block drops itself x1 (=1)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_block","drops":{"mysticalagriculture:soulium_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damage":1,"durabi
+PASS 2D4 a pickaxe on soulium_block drops itself x1 (=1)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_ingot_block","drops":{"mysticalagriculture:prosperity_ingot_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,
+PASS 2D4 a pickaxe on prosperity_ingot_block drops itself x1 (=1)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_ingot_block","drops":{"mysticalagriculture:inferium_ingot_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"dam
+PASS 2D4 a pickaxe on inferium_ingot_block drops itself x1 (=1)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_ingot_block","drops":{"mysticalagriculture:soulium_ingot_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,"damag
+PASS 2D4 a pickaxe on soulium_ingot_block drops itself x1 (=1)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:prosperity_gemstone_block","drops":{"mysticalagriculture:prosperity_gemstone_block":1},"held":{"components":"{\"minecraft:damage\":1}","cou
+PASS 2D4 a pickaxe on prosperity_gemstone_block drops itself x1 (=1)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:inferium_gemstone_block","drops":{"mysticalagriculture:inferium_gemstone_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":
+PASS 2D4 a pickaxe on inferium_gemstone_block drops itself x1 (=1)
+  break 20 100 10: {"block":"minecraft:air","block_before":"mysticalagriculture:soulium_gemstone_block","drops":{"mysticalagriculture:soulium_gemstone_block":1},"held":{"components":"{\"minecraft:damage\":1}","count":1,
+PASS 2D4 a pickaxe on soulium_gemstone_block drops itself x1 (=1)
+== fertilized essence (z 86, survival)
+PASS 2G1 fertilized essence grows a young inferium crop 2..5 ages (=3, want 2..5)
+PASS 2G1 the essence is spent on the young crop (8 -> 7) (=7)
+PASS 2G1 fertilized essence on an age-5 crop caps at age 7 (=7)
+PASS 2G1 the essence is spent on the age-5 crop (8 -> 7) (=7)
+PASS 2G1 fertilized essence leaves a ripe crop at age 7 (=7)
+PASS 2G1 the ripe crop takes no essence (stays 8) (=8)
+PASS 2G1 fertilized essence grows wheat 2..5 ages, as bone meal (=3, want 2..5)
+PASS 2G1 the essence is spent on wheat (8 -> 7) (=7)
+PASS 2G1 control: bone meal leaves a young inferium crop at age 0 (=0)
+PASS 2G1 control: the bone meal is spent on the young crop (8 -> 7) (=7)
+  2G1(d) contested probe (F2): fertilized essence on an oak sapling with room, up to 10 uses
+  uses (use:block:essence left): 1:oak_sapling[stage=0]:9 2:oak_sapling[stage=1]:8 3:oak_log[axis=y]:7
+PASS 2G1 the sapling became a tree within 10 uses
+PASS 2G1 fertilized essence spent on the sapling equals the uses until the tree (bone_meal true on a valid target) (=3)
+== mystical fertilizer (z 92, survival)
+PASS 2G2 mystical fertilizer ripens a young inferium crop at once (=7)
+PASS 2G2 one is spent on the inferium crop (8 -> 7) (=7)
+PASS 2G2 mystical fertilizer ripens wheat at once (age 7) (=7)
+PASS 2G2 one is spent on wheat (8 -> 7) (=7)
+PASS 2G2 mystical fertilizer ripens beetroots at once (age 3) (=3)
+PASS 2G2 one is spent on beetroots (8 -> 7) (=7)
+  above the fertilized grass block: [minecraft:tall_grass[half=lower]]
+PASS 2G2 mystical fertilizer on a grass block grows a plant above it, as bone meal (=yes)
+PASS 2G2 one is spent on the grass block (8 -> 7) (=7)
+PASS 2G2 control: a ripe crop takes no mystical fertilizer (stays 8) (=8)
+PASS 2G2 control: stone takes no mystical fertilizer (stays 8) (=8)
+== sapling (D-MA2-A (a): Engine-blocked, the workaround recorded)
+  oak sapling after one mystical fertilizer: minecraft:oak_sapling[stage=0], fertilizer left 8
+SKIP 2G3 mystical fertilizer grows a sapling into a tree at once: Engine-blocked (F1): the workaround holds, the sapling is unchanged and nothing is spent
+== recipes (crafting table at 88 100 96)
+PASS 2R1 prosperity_ingot makes mysticalagriculture:prosperity_ingot x1 (=mysticalagriculture:prosperity_ingot x1)
+PASS 2R1 prosperity_ingot: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R1 prosperity_gemstone makes mysticalagriculture:prosperity_gemstone x1 (=mysticalagriculture:prosperity_gemstone x1)
+PASS 2R1 prosperity_gemstone: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R1 prosperity_block makes mysticalagriculture:prosperity_block x1 (=mysticalagriculture:prosperity_block x1)
+PASS 2R1 prosperity_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R1 prosperity_block_uncraft makes mysticalagriculture:prosperity_shard x9 (=mysticalagriculture:prosperity_shard x9)
+PASS 2R1 prosperity_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R1 prosperity_ingot_block makes mysticalagriculture:prosperity_ingot_block x1 (=mysticalagriculture:prosperity_ingot_block x1)
+PASS 2R1 prosperity_ingot_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R1 prosperity_ingot_block_uncraft makes mysticalagriculture:prosperity_ingot x9 (=mysticalagriculture:prosperity_ingot x9)
+PASS 2R1 prosperity_ingot_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R1 prosperity_gemstone_block makes mysticalagriculture:prosperity_gemstone_block x1 (=mysticalagriculture:prosperity_gemstone_block x1)
+PASS 2R1 prosperity_gemstone_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R1 prosperity_gemstone_block_uncraft makes mysticalagriculture:prosperity_gemstone x9 (=mysticalagriculture:prosperity_gemstone x9)
+PASS 2R1 prosperity_gemstone_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R1 prosperity_ingot_recraft makes mysticalagriculture:prosperity_ingot x1 (=mysticalagriculture:prosperity_ingot x1)
+PASS 2R1 prosperity_ingot_recraft: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R1 prosperity_ingot_uncraft makes mysticalagriculture:prosperity_nugget x9 (=mysticalagriculture:prosperity_nugget x9)
+PASS 2R1 prosperity_ingot_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R1 control: prosperity_ingot with a stick for its first ingredient makes nothing (=empty)
+PASS 2R2 inferium_block makes mysticalagriculture:inferium_block x1 (=mysticalagriculture:inferium_block x1)
+PASS 2R2 inferium_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R2 inferium_block_uncraft makes mysticalagriculture:inferium_essence x9 (=mysticalagriculture:inferium_essence x9)
+PASS 2R2 inferium_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R2 inferium_ingot_block makes mysticalagriculture:inferium_ingot_block x1 (=mysticalagriculture:inferium_ingot_block x1)
+PASS 2R2 inferium_ingot_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R2 inferium_ingot_block_uncraft makes mysticalagriculture:inferium_ingot x9 (=mysticalagriculture:inferium_ingot x9)
+PASS 2R2 inferium_ingot_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R2 inferium_ingot_recraft makes mysticalagriculture:inferium_ingot x1 (=mysticalagriculture:inferium_ingot x1)
+PASS 2R2 inferium_ingot_recraft: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R2 inferium_ingot_uncraft makes mysticalagriculture:inferium_nugget x9 (=mysticalagriculture:inferium_nugget x9)
+PASS 2R2 inferium_ingot_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R2 inferium_gemstone makes mysticalagriculture:inferium_gemstone x1 (=mysticalagriculture:inferium_gemstone x1)
+PASS 2R2 inferium_gemstone: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R2 inferium_gemstone_block makes mysticalagriculture:inferium_gemstone_block x1 (=mysticalagriculture:inferium_gemstone_block x1)
+PASS 2R2 inferium_gemstone_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R2 inferium_gemstone_block_uncraft makes mysticalagriculture:inferium_gemstone x9 (=mysticalagriculture:inferium_gemstone x9)
+PASS 2R2 inferium_gemstone_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R2 control: inferium_block with a stick for its first ingredient makes nothing (=empty)
+PASS 2R3 soulium_block makes mysticalagriculture:soulium_block x1 (=mysticalagriculture:soulium_block x1)
+PASS 2R3 soulium_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R3 soulium_block_uncraft makes mysticalagriculture:soulium_dust x9 (=mysticalagriculture:soulium_dust x9)
+PASS 2R3 soulium_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R3 soulium_ingot makes mysticalagriculture:soulium_ingot x1 (=mysticalagriculture:soulium_ingot x1)
+PASS 2R3 soulium_ingot: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R3 soulium_ingot_recraft makes mysticalagriculture:soulium_ingot x1 (=mysticalagriculture:soulium_ingot x1)
+PASS 2R3 soulium_ingot_recraft: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R3 soulium_ingot_uncraft makes mysticalagriculture:soulium_nugget x9 (=mysticalagriculture:soulium_nugget x9)
+PASS 2R3 soulium_ingot_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R3 soulium_ingot_block makes mysticalagriculture:soulium_ingot_block x1 (=mysticalagriculture:soulium_ingot_block x1)
+PASS 2R3 soulium_ingot_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R3 soulium_ingot_block_uncraft makes mysticalagriculture:soulium_ingot x9 (=mysticalagriculture:soulium_ingot x9)
+PASS 2R3 soulium_ingot_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R3 soulium_gemstone makes mysticalagriculture:soulium_gemstone x1 (=mysticalagriculture:soulium_gemstone x1)
+PASS 2R3 soulium_gemstone: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R3 soulium_gemstone_block makes mysticalagriculture:soulium_gemstone_block x1 (=mysticalagriculture:soulium_gemstone_block x1)
+PASS 2R3 soulium_gemstone_block: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R3 soulium_gemstone_block_uncraft makes mysticalagriculture:soulium_gemstone x9 (=mysticalagriculture:soulium_gemstone x9)
+PASS 2R3 soulium_gemstone_block_uncraft: the result reaches the inventory and the inputs are consumed (=made=9 left=0)
+PASS 2R3 control: soulium_block with a stick for its first ingredient makes nothing (=empty)
+PASS 2R5 infusion_crystal makes mysticalagriculture:infusion_crystal x1 (=mysticalagriculture:infusion_crystal x1)
+PASS 2R5 infusion_crystal: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R5 control: infusion_crystal with a stick for its first ingredient makes nothing (=empty)
+PASS 2R6 mystical_fertilizer makes mysticalagriculture:mystical_fertilizer x4 (=mysticalagriculture:mystical_fertilizer x4)
+PASS 2R6 mystical_fertilizer: the result reaches the inventory and the inputs are consumed (=made=4 left=0)
+PASS 2R6 mystical_fertilizer_better makes mysticalagriculture:mystical_fertilizer x8 (=mysticalagriculture:mystical_fertilizer x8)
+PASS 2R6 mystical_fertilizer_better: the result reaches the inventory and the inputs are consumed (=made=8 left=0)
+PASS 2R6 control: mystical_fertilizer with a stick for its first ingredient makes nothing (=empty)
+PASS 2R7 inferium_farmland makes mysticalagriculture:inferium_farmland x1 (=mysticalagriculture:inferium_farmland x1)
+PASS 2R7 inferium_farmland: the result reaches the inventory and the inputs are consumed (=made=1 left=0)
+PASS 2R7 control: inferium_farmland with a stick for its first ingredient makes nothing (=empty)
+== smelting (furnaces at z 96)
+PASS 2R1 prosperity ore smelts to a prosperity shard (#c:ores/prosperity) (=mysticalagriculture:prosperity_shard x1)
+PASS 2R2 deepslate inferium ore smelts to inferium essence (#c:ores/inferium) (=mysticalagriculture:inferium_essence x1)
+PASS 2R3 soulium ore smelts to soulium dust (#c:ores/soulium) (=mysticalagriculture:soulium_dust x1)
+PASS 2R4 cobbled soulstone smelts to soulstone (=mysticalagriculture:soulstone x1)
+PASS 2R4 control: cobblestone smelts to stone in the same 220 ticks (=minecraft:stone x1)
+== farmland_till (the hoe takes 1 damage)
+PASS 2R8 a wooden hoe + dirt make farmland (=minecraft:farmland x1)
+PASS 2R8 the hoe stays in the grid with damage 1 (=minecraft:wooden_hoe d=1 e=no)
+PASS 2R8 the crafted farmland reaches the inventory (=1)
+PASS 2R8 a wooden hoe + essence + dirt make inferium farmland (=mysticalagriculture:inferium_farmland x1)
+PASS 2R8 the hoe stays in the grid with damage 1 (inferium farmland) (=minecraft:wooden_hoe d=1 e=no)
+PASS 2R8 a hoe at damage 58 + dirt make farmland (=minecraft:farmland x1)
+PASS 2R8 a hoe at damage 58 (max 59) is used up by the craft (=empty)
+PASS 2R8 control: essence + dirt with no hoe make nothing (=empty)
+== crystal remainder (world pack ma2probe)
+PASS 2T4 a crystal at damage 0 + a stick match the probe recipe through #mysticalagriculture:infusion_crystals (=minecraft:paper x1)
+PASS 2X1 the crystal at damage 0 comes back at damage 1, bare (=mysticalagriculture:infusion_crystal d=1 e=no)
+PASS 2T4 a crystal at damage 998 + a stick match the probe recipe through #mysticalagriculture:infusion_crystals (=minecraft:paper x1)
+PASS 2X1 the crystal at damage 998 comes back at 999 (=mysticalagriculture:infusion_crystal d=999 e=no)
+PASS 2T4 a crystal at damage 999 + a stick match the probe recipe through #mysticalagriculture:infusion_crystals (=minecraft:paper x1)
+PASS 2X1 the crystal at damage 999 is used up (no crystal comes back) (=empty)
+PASS 2T4 the master crystal + a stick match the probe recipe through #mysticalagriculture:infusion_crystals (=minecraft:paper x1)
+PASS 2X2 the master crystal comes back undamaged (=mysticalagriculture:master_infusion_crystal d=0 e=no)
+PASS 2T4 a crystal with Unbreaking III at damage 500 + a stick match the probe recipe through #mysticalagriculture:infusion_crystals (=minecraft:paper x1)
+PASS 2X1 Unbreaking III: the remainder is damage 0 or 501 and bare (D-MA2-B, 9.0.12)
+PASS 2X1 control: a diamond + a stick make nothing (=empty)
+== tints (farmland x 41..56, z 60..69 seen from above; hotbar slots in the inventory screen)
+  screenshot: tests/results/ma2-farmland-tint.png
+  vanilla farmland patch mean RGB 83 46 17; inferium farmland patch mean RGB 38 26 2
+PASS 2K1 control: the vanilla farmland patch is brown (R > G) (=yes)
+PASS 2K1 the inferium farmland patch is the vanilla patch times 0x748E00 (=yes)
+  inferium / vanilla patch per channel: yes
+  screenshot: tests/results/ma2-hotbar-tint.png
+  crystal at damage 0 RGB 34 144 144 (cyan 110); at damage 900 RGB 133 144 144 (cyan 11)
+  inferium farmland item RGB 44 39 1; vanilla farmland item RGB 97 70 49
+PASS 2K2 a fresh crystal is cyan ((G+B)/2 - R > 60) (=yes)
+PASS 2K2 a crystal at damage 900 is greyer than a fresh one (=yes)
+PASS 2K1 the inferium farmland item is the vanilla item times 0x748E00 (=yes)
+PASS 2K1 control: the vanilla farmland item is brown (R > G) (=yes)
+  bar-coloured pixels under the pickaxe 54, under the crystal at damage 900 0
+PASS 2I7 control: a wooden pickaxe at damage 30 shows a durability bar (=54, want 1..100000)
+PASS 2I7 a crystal at damage 900 shows no durability bar (=0)
+== creative tab
+  the mysticalagriculture tab is at 182,70 on page 2
+PASS 2N1 control: the Building Blocks tab (first item minecraft:oak_log) is found (=yes)
+PASS 2N1 a creative tab lists this mod's items (=found)
+PASS 2N1 the tab lists the 34 ids in the 9.0.12 order (=mysticalagriculture:prosperity_block mysticalagriculture:inferium_block mysticalagriculture:soulium_block mysticalagriculture:prosperity_ingot_block mysticalagriculture:inferium_ingot_block mysticalagriculture:soulium_ingot_block mysticalagriculture:prosperity_gemstone_block mysticalagriculture:inferium_gemstone_block mysticalagriculture:soulium_gemstone_block mysticalagriculture:inferium_farmland mysticalagriculture:prosperity_ore mysticalagriculture:deepslate_prosperity_ore mysticalagriculture:inferium_ore mysticalagriculture:deepslate_inferium_ore mysticalagriculture:soulium_ore mysticalagriculture:soulstone mysticalagriculture:soulstone_cobble mysticalagriculture:prosperity_shard mysticalagriculture:inferium_essence mysticalagriculture:prosperity_ingot mysticalagriculture:inferium_ingot mysticalagriculture:soulium_ingot mysticalagriculture:prosperity_nugget mysticalagriculture:inferium_nugget mysticalagriculture:soulium_nugget mysticalagriculture:prosperity_gemstone mysticalagriculture:inferium_gemstone mysticalagriculture:soulium_gemstone mysticalagriculture:soulium_dust mysticalagriculture:infusion_crystal mysticalagriculture:master_infusion_crystal mysticalagriculture:fertilized_essence mysticalagriculture:mystical_fertilizer mysticalagriculture:inferium_seeds)
+PASS 2N1 the tab title key itemGroup.mysticalagriculture reads "Mystical Agriculture"
+== features, deterministic (9-cubes at z 18 and x 40..84, a 21-cube at x 40 z 28, the control at x 70 z 30)
+PASS 2W1 place feature mysticalagriculture:inferium_ore in a stone cube runs (=true)
+PASS 2W1 the stone cube holds 1..30 inferium_ore (=4, want 1..30)
+PASS 2W1 the stone cube holds no deepslate_inferium_ore (=0)
+PASS 2W1 place feature mysticalagriculture:inferium_ore in a deepslate cube runs (=true)
+PASS 2W1 the deepslate cube holds 1..30 deepslate_inferium_ore (=6, want 1..30)
+PASS 2W1 the deepslate cube holds no inferium_ore (=0)
+PASS 2W2 place feature mysticalagriculture:prosperity_ore in a stone cube runs (=true)
+PASS 2W2 the stone cube holds 1..30 prosperity_ore (=4, want 1..30)
+PASS 2W2 the stone cube holds no deepslate_prosperity_ore (=0)
+PASS 2W2 place feature mysticalagriculture:prosperity_ore in a deepslate cube runs (=true)
+PASS 2W2 the deepslate cube holds 1..30 deepslate_prosperity_ore (=10, want 1..30)
+PASS 2W2 the deepslate cube holds no prosperity_ore (=0)
+  netherrack cube after 10 soulstone features: soulstone 1491, soulium ore 71
+PASS 2W3 the netherrack cube holds soulstone (=1491, want 1..9261)
+PASS 2W3 soulium ore is 2%..9% of the placed soulstone blocks (per mille of 1562) (=45, want 20..90)
+PASS 2W3 control: the soulstone feature writes nothing into a stone cube (=0 0)
+== nether (4x4 chunks at 0 0, y 0..127)
+  nether 64x128x64: soulstone 18620, soulium ore 978, netherrack 194587
+PASS 2W4 control: the nether census sees netherrack (=194587, want 1..999999999)
+PASS 2W4 nether biomes generate soulstone (=18620, want 1..999999999)
+PASS 2W3 nether soulium ore is 2%..9% of the soulstone clusters (per mille of 19598) (=49, want 20..90)
+== phase B: vanilla terrain, seed 1
+  y -64..-1: inferium 8 + deepslate 344, prosperity 1 + deepslate 652, soulium 0, iron 345
+  y 0..31: inferium 422 + deepslate 78, prosperity 236 + deepslate 43, soulium 0, iron 727
+  y 32..71: inferium 75 + deepslate 0, prosperity 0 + deepslate 0, soulium 0, iron 53
+  y 72..199: inferium 0 + deepslate 0, prosperity 0 + deepslate 0, soulium 0, iron 0
+  y 200..319: inferium 0 + deepslate 0, prosperity 0 + deepslate 0, soulium 0, iron 0
+PASS 2W4 control: vanilla iron ore generates in the same chunks (=1125, want 1..999999999)
+PASS 2W4 inferium ore (both) generates in the overworld (=927, want 1..999999999)
+PASS 2W1 no inferium ore at y 72 and above (=0)
+PASS 2W2 prosperity ore (both) generates in the overworld (=932, want 1..999999999)
+PASS 2W2 no prosperity ore at y 32 and above (=0)
+PASS 2W1 deepslate inferium ore generates below y 0 (=344, want 1..999999999)
+PASS 2W2 deepslate prosperity ore generates below y 0 (=652, want 1..999999999)
+PASS 2W4 no soulium ore in the overworld (=0)
+== assets (game log scan after quit, both launches)
+PASS 2A1 control: the game log names the mod as started (=2, want 1..99)
+PASS 2A1 no missing model, texture or blockstate line names the mod (=0)
+== rows (## Slice 2:)
+ROW 2B1    ok       pass=10 fail=0 skip=0
+ROW 2B2    ok       pass=10 fail=0 skip=0
+ROW 2B3    ok       pass=5 fail=0 skip=0
+ROW 2B4    ok       pass=2 fail=0 skip=0
+ROW 2B5    ok       pass=9 fail=0 skip=0
+ROW 2B6    ok       pass=15 fail=0 skip=0
+ROW 2B7    ok       pass=15 fail=0 skip=0
+ROW 2D1    ok       pass=12 fail=0 skip=0
+ROW 2D2    ok       pass=12 fail=0 skip=0
+ROW 2D3    ok       pass=6 fail=0 skip=0
+ROW 2D4    ok       pass=14 fail=0 skip=0
+ROW 2D5    ok       pass=9 fail=0 skip=0
+ROW 2I1    ok       pass=1 fail=0 skip=0
+ROW 2I2    ok       pass=2 fail=0 skip=0
+ROW 2I3    ok       pass=2 fail=0 skip=0
+ROW 2I4    ok       pass=4 fail=0 skip=0
+ROW 2I5    ok       pass=1 fail=0 skip=0
+ROW 2I6    ok       pass=1 fail=0 skip=0
+ROW 2I7    ok       pass=5 fail=0 skip=0
+ROW 2I8    ok       pass=3 fail=0 skip=0
+ROW 2R1    ok       pass=22 fail=0 skip=0
+ROW 2R2    ok       pass=20 fail=0 skip=0
+ROW 2R3    ok       pass=22 fail=0 skip=0
+ROW 2R4    ok       pass=2 fail=0 skip=0
+ROW 2R5    ok       pass=3 fail=0 skip=0
+ROW 2R6    ok       pass=5 fail=0 skip=0
+ROW 2R7    ok       pass=3 fail=0 skip=0
+ROW 2R8    ok       pass=8 fail=0 skip=0
+ROW 2X1    ok       pass=5 fail=0 skip=0
+ROW 2X2    ok       pass=1 fail=0 skip=0
+ROW 2F1    ok       pass=12 fail=0 skip=0
+ROW 2F2    ok       pass=5 fail=0 skip=0
+ROW 2F3    ok       pass=2 fail=0 skip=0
+ROW 2F4    ok       pass=4 fail=0 skip=0
+ROW 2F5    FAIL     pass=5 fail=1 skip=0
+ROW 2G1    ok       pass=12 fail=0 skip=0
+ROW 2G2    ok       pass=10 fail=0 skip=0
+ROW 2G3    skipped  pass=0 fail=0 skip=1
+ROW 2W1    ok       pass=8 fail=0 skip=0
+ROW 2W2    ok       pass=9 fail=0 skip=0
+ROW 2W3    ok       pass=4 fail=0 skip=0
+ROW 2W4    ok       pass=5 fail=0 skip=0
+ROW 2T1    ok       pass=27 fail=0 skip=0
+ROW 2T2    ok       pass=63 fail=0 skip=0
+ROW 2T3    ok       pass=5 fail=0 skip=0
+ROW 2T4    ok       pass=8 fail=0 skip=0
+ROW 2K1    ok       pass=4 fail=0 skip=0
+ROW 2K2    ok       pass=2 fail=0 skip=0
+ROW 2N1    ok       pass=4 fail=0 skip=0
+ROW 2A1    ok       pass=2 fail=0 skip=0
+ROW 2A2    ok       pass=31 fail=0 skip=0
+INJECT NEGATIVE=1 armed=1 failed=1
+RESULT pass=451 fail=1 skip=1
