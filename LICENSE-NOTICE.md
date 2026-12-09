@@ -15,14 +15,25 @@ This mod is MIT. [LICENSE](LICENSE) carries the MIT permission text and the orig
 - `assets/` and `data/` are the Horizon port's carried content: Mystical Agriculture's own textures, models,
   language file, recipes and loot, and the block and item declarations that name vanilla templates. The Horizon
   port read them from the Mystical Agriculture 8.0.29 jar, which declares `license="MIT"`.
+- Slice 2 (ores, materials, farmland, fertilizers and crystals) is carried from Mystical Agriculture 9.0.12 at commit
+  `c1597f2` of its `26.1` branch (MIT): the block and item models, textures, blockstates and item definitions are
+  byte-identical (SHA-256 pinned in `tools/carry_content.py`), and the recipes, loot tables, tags, worldgen and
+  language entries are rewritten from the same values in Minecraft 26.3's data dialect.
 - `src/runtime.rs` is the Horizon port's clean-room Rust rewrite of the inferium crop's drop rules, unchanged.
 - `tools/` and `docs/horizon/` are the Horizon port's tooling and notes, kept in the repository only.
 - The Sunrise glue and seam in `src/lib.rs`, `src/support.rs`, and `src/seam.rs`, the manifest and the build setup are the Sunrise port's.
 
 ## Cucumber
 
-Nothing from BlakeBr0's Cucumber library is carried. If a Cucumber recipe type or helper is implemented here later,
-this section will credit it (Cucumber by BlakeBr0, MIT, branch `26.1`).
+Cucumber by BlakeBr0 (<https://github.com/BlakeBr0/Cucumber>, branch `26.1`, commit `4f284ff`, MIT) is the library
+behind Mystical Agriculture's ore blocks, reusable items and colour helpers. This port does not carry its code. It
+re-implements, in Sunrise data and Rust, the behaviour Mystical Agriculture 9.0.12 takes from it:
+
+- `BaseOreBlock`: the ore experience ranges, expressed through the vanilla ore templates named in `data/*/sunrise/block/`.
+- `BaseReusableItem`: the infusion crystals' use count, crafting remainder and tooltips.
+- `ColorHelper`: the infusion crystal's saturation tint.
+- `assets/mysticalagriculture/lang/en_us.json` carries three of Cucumber's English strings
+  (`tooltip.cucumber.uses_left`, `tooltip.cucumber.one_use_left`, `tooltip.cucumber.unlimited_uses`).
 
 ## Minecraft
 
