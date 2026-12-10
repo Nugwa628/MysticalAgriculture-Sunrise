@@ -1,7 +1,7 @@
 id = "mysticalagriculture"
 name = "Mystical Agriculture"
 version = "0.1.0-alpha.1"
-description = "Mystical Agriculture on Sunrise (early alpha): the inferium crop, its seeds, essence and ingots, with growth, the bone-meal refusal and a farmland-aware harvest wired to the game. A port of AdLf0208's Horizon port of Mystical Agriculture by BlakeBr0."
+description = "Mystical Agriculture on Sunrise (alpha, 62% parity with 9.0.12): Inferium, Prosperity, and Soulium ores with overworld/nether worldgen (including Soulstone), Tiers 1–3 essences/ingots/nuggets/gemstones/blocks/farmlands (Inferium, Prudentium, Tertium) with cross-tier conversion, tints, and tooltips, Fertilized Essence & Mystical Fertilizer, Infusion Crystals, and the Infusion Altar, Pedestals, Wand, and custom infusion recipe type. A port of AdLf0208's Horizon port of Mystical Agriculture by BlakeBr0."
 authors = ["Sunrise port: nugwa", "Horizon port: AdLf0208", "BlakeBr0"]
 license = "MIT"
 license_url = "https://github.com/Nugwa628/MysticalAgriculture-Sunrise/blob/main/LICENSE"
