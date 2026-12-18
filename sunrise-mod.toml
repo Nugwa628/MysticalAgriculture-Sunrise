@@ -14,5 +14,5 @@ side = "both"
 
 [native]
 game = "26.3"
-# Pinned to Sunrise Dev 2026-12-02 (814d486), the pin the Botania and Avaritia ports use.
-sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
+# Pinned to Sunrise main (608da278572, includes #8317 core triad refactor).
+sunrise = "608da278572b173ce8ad16035da8e1691347cd08"

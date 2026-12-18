@@ -182,7 +182,10 @@ fn spend(host: &mut dyn ServerHost, event: &UseOnEvent<'_>) {
     if player.is_creative(&*host) == Some(true) {
         return;
     }
-    let _ = LivingRef::new(player.entity()).set_hand_item(
+    let Some(body) = player.body(&*host) else {
+        return;
+    };
+    let _ = LivingRef::new(body.entity()).set_hand_item(
         host,
         event.hand,
         event.stack.clone().shrink(1),

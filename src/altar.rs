@@ -535,14 +535,14 @@ fn apply(
             if !matches!(written, Ok(true)) {
                 return None;
             }
-            let living = host.living(player.entity())?;
+            let living = host.living(player.body(&*host)?.entity())?;
             let _ = living.set_hand_item(host, click.hand, held.clone().shrink(1));
             let at = centre(click.pos, 0.5);
             level.play_sound(host, PICKUP_SOUND, at, SoundSource::Blocks, 1.0, 1.0, None);
         }
         Click::Extract(slot) => {
             let stack = entity.item_slot(&*host, slot).ok()??;
-            let [x, y, z] = player.entity().position(&*host)?;
+            let [x, y, z] = player.body(&*host)?.entity().position(&*host)?;
             if !matches!(level.spawn_item(host, x, y, z, stack, 0), Ok(Some(_))) {
                 return None;
             }

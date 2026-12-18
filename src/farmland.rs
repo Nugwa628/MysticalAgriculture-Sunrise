@@ -191,9 +191,10 @@ fn convert(host: &mut dyn ServerHost, event: &UseOnEvent<'_>, target: Target) {
     );
     if let Some(player) = host.player(event.player)
         && player.has_infinite_materials(host) != Some(true)
+        && let Some(body) = player.body(host)
     {
         // The hand write refuses only for a stale player, who has nothing left to spend.
-        let _ = LivingRef::new(player.entity()).set_hand_item(
+        let _ = LivingRef::new(body.entity()).set_hand_item(
             host,
             event.hand,
             event.stack.clone().shrink(1),
